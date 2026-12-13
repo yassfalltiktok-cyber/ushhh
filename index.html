@@ -41,6 +41,7 @@ input,select{min-height:44px;border-radius:10px;border:1.5px solid var(--line);b
 pre,.scroll{overflow-x:auto}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 .slog{font-family:Fredoka,system-ui,sans-serif;font-weight:600;font-size:19px;color:#ff4f7b;margin:-4px 0 12px;letter-spacing:.2px}
+.dish{position:relative;border-radius:16px;overflow:hidden;aspect-ratio:16/9;margin:10px 0 8px;background:#16161a}.dish img{width:100%;height:100%;object-fit:cover;display:block}.dish span{position:absolute;left:10px;bottom:8px;font-size:12px;padding:3px 9px;border-radius:99px;background:rgba(10,10,12,.7);color:#fff}
 </style>
 </head>
 <body>
@@ -845,9 +846,14 @@ function recipe(M,meal){
    title=(pr?(P?P[2]:pr.f.n):'Bol')+(c?', '+lc(c):'')+(c2?' et '+lc(c2):'');
   }
  }
- return{title:title.charAt(0).toUpperCase()+title.slice(1),t,st};
+ const pid=pr&&pr.f.id,cid=c1&&c1.f.id;let img;
+ if(meal.t==='snack')img=pid&&/whey|poisprot/.test(pid)?'shake':'yaourt';
+ else if(meal.t==='bf')img=!c1?(pid&&PLATIMG.has(pid)?pid:'skyr'):cid==='avoine'?'porridge':cid==='pain'?(pid==='oeuf'?'oeuf':'tartines'):'galettes';
+ else img=pid&&PLATIMG.has(pid)?pid:pid&&/skyr|fblanc|grec/.test(pid)?'skyr':'lentilles';
+ return{title:title.charAt(0).toUpperCase()+title.slice(1),t,st,img};
 }
-function recipeHTML(M,meal){if(!M.its.length)return'';const R=recipe(M,meal);return`<details class="rc"><summary>Recette : ${esc(R.title)} · ${R.t||2} min</summary><ol>${R.st.map(s=>`<li>${esc(s)}</li>`).join('')}</ol><p class="note">Quantités calculées pour ta cible. Poids crus, sauf quand « cuit » est précisé. Herbes, épices, citron, vinaigre, ail : à volonté. Sauce, sucre, fromage en plus : à peser dans le journal.</p></details>`}
+const PLATIMG=new Set(['poulet','dinde','boeuf5','steak','canard','agneau','porc','saumon','cabillaud','thon','crevette','oeuf','blanc','tofu','tempeh','seitan']);
+function recipeHTML(M,meal){if(!M.its.length)return'';const R=recipe(M,meal);return`<div class="dish"><img src="img/ex/plat_${R.img}.jpg" alt="${esc(R.title)}" loading="lazy"><span>À quoi ça ressemble</span></div><details class="rc"><summary>Recette : ${esc(R.title)} · ${R.t||2} min</summary><ol>${R.st.map(s=>`<li>${esc(s)}</li>`).join('')}</ol><p class="note">Quantités calculées pour ta cible. Poids crus, sauf quand « cuit » est précisé. Herbes, épices, citron, vinaigre, ail : à volonté. Sauce, sucre, fromage en plus : à peser dans le journal.</p></details>`}
 
 /* ---------- Schémas d’exercices ---------- */
 const BASE='H60,20 N60,30 P60,62 K60,85 A60,108 E60,46 W60,62';
