@@ -40,6 +40,7 @@ input,select{min-height:44px;border-radius:10px;border:1.5px solid var(--line);b
 .card{background:var(--card);border-radius:18px;padding:18px}.grid{display:grid;gap:16px}
 pre,.scroll{overflow-x:auto}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.slog{font-family:Fredoka,system-ui,sans-serif;font-weight:600;font-size:19px;color:#ff4f7b;margin:-4px 0 12px;letter-spacing:.2px}
 </style>
 </head>
 <body>
@@ -301,7 +302,7 @@ details{margin-top:14px}summary{cursor:pointer;font-weight:600;min-height:44px;d
 .seg button{border:0;border-radius:0}.seg button[aria-pressed=true]{background:var(--blue);color:#fff}
 </style>
 <section class="v" id="v-sport"><div class="wrap">
-<div class="hero"><img src="img/bouger.jpg" alt="Séance à la maison, cage de musculation" loading="lazy"><span>Bouger, en silence.</span></div>
+<div class="hero"><img src="img/bouger.jpg" alt="Séance à la maison, cage de musculation" loading="lazy"><span>Travaille en silence.<br>Laisse parler tes résultats.</span></div>
 <h1 id="sTitle">Sport</h1>
 <p class="mut" id="sSub"></p>
 <div class="card">
@@ -313,7 +314,7 @@ details{margin-top:14px}summary{cursor:pointer;font-weight:600;min-height:44px;d
 </div>
 <div id="sList"></div>
 <h2 style="margin-top:28px">Pilates guidé</h2>
-<div class="hero" style="margin-top:10px"><img src="img/pilates.jpg" alt="Pilates au sol" loading="lazy"><span>Pilates, sur ton tapis.</span></div>
+<div class="hero" style="margin-top:10px"><img src="img/ex/pilates2.jpg" alt="Pilates au sol" loading="lazy"><span>Pilates, sur ton tapis.</span></div>
 <p class="mut">Sur tapis, minuté pas à pas. Le finisher recommandé du jour est en rose.</p>
 <div class="pil" id="sPil"></div>
 <h2 style="margin-top:28px">Corde à sauter guidée</h2>
@@ -328,6 +329,7 @@ details{margin-top:14px}summary{cursor:pointer;font-weight:600;min-height:44px;d
 <section class="v" id="v-progres"><div class="wrap">
 <nav class="seg" aria-label="Moi"><a href="#progres" class="on">Progrès</a><a href="#bilan">Mon bilan</a></nav>
 <h1 id="pTitle">Progrès</h1>
+<p class="slog">Moins tu en dis, plus tu avances.</p>
 <p class="mut">Pèse-toi le matin, à jeun, après les toilettes. Le poids saute de 1 à 2 kg d’un jour à l’autre (eau, sel, cycle) : seule la tendance compte. <span class="sample" id="pSample">Pesées d’exemple</span></p>
 <div class="cols">
  <div class="card"><svg id="chart" role="img" aria-label="Courbe du poids et de sa tendance"></svg>
@@ -964,7 +966,7 @@ const pilTpl=n=>(PILFIG.find(([p])=>n.startsWith(p))||[])[1];
 const PILVID={'Aiguille':'thread the needle pilates','Pont une jambe':'single leg glute bridge','Pont fessier':'pilates shoulder bridge','Clam':'clamshell exercise','Élévation latérale':'side lying leg lift pilates','Pigeon':'pigeon stretch','Chat-vache':'cat cow stretch','Posture de l’enfant':'child pose stretch','Mermaid':'pilates mermaid stretch','Enroulé debout':'pilates standing roll down','Planche':'forearm plank','Teaser':'pilates teaser preparation'};
 function vidURL(n){const b=n.replace(/\s*—.*$/,'');const k=Object.keys(PILVID).find(p=>b.startsWith(p));return'https://www.youtube.com/results?search_query='+encodeURIComponent(k?PILVID[k]:b+' pilates')}
 function pilFig(n){const t=pilTpl(n);return t?figBlock(t,[]):''}
-const EXIMG={sq:2,ht:2,bul:2,rdl:2,kick:2,sumo:2,abd:2,step:2,pthr:2,lext:2,lcurl:2,lp:2,bench:2,incdb:2,fly:2,pomp:2,lmp:2,pull:2,trac:2,lat:2,row:2,crow:2,tbar:2,face:2,shr:2,ohp:2,latd:2,yr:2,curl:2,tri:2,ham:2,calf:1,latc:1,rfly:1};
+const EXIMG={sq:2,ht:2,bul:2,rdl:2,kick:2,sumo:2,abd:2,step:2,pthr:2,lext:2,lcurl:2,lp:2,bench:2,incdb:2,fly:2,pomp:2,lmp:2,pull:2,trac:2,lat:2,row:2,crow:2,tbar:2,face:2,shr:2,ohp:2,latd:2,yr:2,curl:2,tri:2,ham:2,calf:1,latc:2,rfly:2,sk:2,ccurl:2,dips:2,hlr:2,rot:2,swing:2,burp:2,thr:2,mc:2,rope:2};
 function figs(id,name,alt){if(!alt&&EXIMG[id]){const vid=`<a class="small vid" href="https://www.youtube.com/results?search_query=${encodeURIComponent(name+' exercice technique')}" target="_blank" rel="noopener">Voir des démonstrations vidéo</a>`;return`<div class="anat"><img src="img/ex/${id}_a.jpg" alt="${esc(name)} : départ" loading="lazy">${EXIMG[id]>1?`<img class="b" src="img/ex/${id}_b.jpg" alt="${esc(name)} : arrivée" loading="lazy">`:''}<span>Rose : muscles visés · bleu : muscles d’appoint</span></div>`+vid}const m=alt?FIGALT[name]:FIGMAP[id];const vid=`<a class="small vid" href="https://www.youtube.com/results?search_query=${encodeURIComponent(name+' exercice technique')}" target="_blank" rel="noopener">Voir des démonstrations vidéo</a>`;if(!m)return'<div>'+vid+'</div>';const[t,...pr]=m.split(' ');return figBlock(t,pr)+vid}
 
 
