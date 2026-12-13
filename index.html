@@ -48,6 +48,7 @@ pre,.scroll{overflow-x:auto}
 #splash{position:fixed;inset:0;z-index:200;background:#0a0a0c;color:#f5f3f0;display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:calc(64px + env(safe-area-inset-top)) 32px calc(40px + env(safe-area-inset-bottom));text-align:center;font-family:Inter,system-ui,sans-serif;transition:opacity .45s ease}
 #splash.out{opacity:0;pointer-events:none}
 #splash .top{display:flex;flex-direction:column;align-items:center;gap:22px;max-width:340px;margin:auto 0}
+#splash .ph{width:140px;height:140px;border-radius:50%;object-fit:cover;border:3px solid #ff4f7b;box-shadow:0 0 0 6px rgba(34,199,187,.18);animation:spIn .7s ease both}
 #splash .ic{width:104px;height:104px;border-radius:26px;background:#ff4f7b;display:flex;align-items:center;justify-content:center;position:relative;animation:spIn .7s ease both}
 #splash .ic span{font-family:Fredoka,sans-serif;font-weight:700;font-size:76px;line-height:1;color:#0a0a0c}
 #splash .ic i{position:absolute;left:49px;top:28px;width:7px;height:52px;border-radius:4px;background:#fff}
@@ -63,7 +64,7 @@ pre,.scroll{overflow-x:auto}
 @media (prefers-reduced-motion:reduce){#splash *{animation:none!important}}
 </style>
 <div class="top">
-<div class="ic"><span>U</span><i></i></div>
+<img class="ph" src="img/coach.jpg" alt="Ta coach Ushhh" width="140" height="140">
 <div class="lg"><span class="u">U</span>sh<span class="h2">h</span><span class="h3">h</span></div>
 <p class="tag">Construis-toi<br>en silence.</p>
 <p class="sub">Ton programme sport et diète. Tes chiffres restent sur ton téléphone, personne d’autre ne les voit.</p>
@@ -85,21 +86,22 @@ header{background:#0a0a0c;color:#f5f3f0;position:relative;padding-bottom:0}heade
 header .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-block:14px}
 .logo{font-family:Fredoka,sans-serif;font-weight:700;font-size:32px;letter-spacing:0}.logo .lu{color:#ff4f7b}
 .logo b{color:var(--sun);margin-left:-8px}
-nav.tabs{position:fixed;inset:auto 0 0 0;z-index:20;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));background:var(--bg);border-top:1.5px solid var(--line);padding:4px 4px calc(4px + env(safe-area-inset-bottom))}
+nav.tabs{position:fixed;inset:auto 0 0 0;z-index:20;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));background:var(--bg);border-top:1.5px solid var(--line);padding:4px 4px calc(4px + env(safe-area-inset-bottom))}
 nav.tabs a{display:flex;flex-direction:column;align-items:center;gap:2px;padding:6px 0;color:var(--mut);text-decoration:none;font-size:13px;font-weight:600;border-radius:10px;min-height:52px;justify-content:center}
 nav.tabs a svg{width:22px;height:22px}
 nav.tabs a[aria-current=page]{color:var(--blue);background:var(--card)}
 @media(min-width:900px){body{padding-bottom:0}nav.tabs{position:sticky;top:0;inset:auto;display:flex;justify-content:center;gap:6px;border-top:0;border-bottom:1.5px solid var(--line)}nav.tabs a{flex-direction:row;padding:6px 16px;font-size:15px;gap:8px}}
+.hero{position:relative;border-radius:20px;overflow:hidden;margin:0 0 18px;aspect-ratio:16/9;background:#16161a}.hero img{width:100%;height:100%;object-fit:cover;display:block}.hero::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,transparent 55%,rgba(10,10,12,.85))}.hero span{position:absolute;left:16px;bottom:12px;z-index:1;font-family:Fredoka,sans-serif;font-weight:600;font-size:18px;color:#f5f3f0}
+.coach{display:flex;gap:14px;align-items:center;background:var(--card);border-radius:18px;padding:12px 14px;margin:0 0 16px}.coach img{width:58px;height:58px;border-radius:50%;object-fit:cover;border:2px solid #ff4f7b;flex:none}.coach b{display:block;font-size:13px;color:#ff4f7b;font-weight:700;letter-spacing:.02em}.coach p{margin:2px 0 0;font-size:15px;line-height:1.4}
+.seg{display:flex;width:100%;box-sizing:border-box;gap:6px;background:var(--card);border-radius:14px;padding:4px;margin:0 0 18px}.seg a{flex:1 1 0;white-space:nowrap;text-align:center;padding:10px 6px;border-radius:11px;color:var(--mut);text-decoration:none;font-weight:600;font-size:14px}.seg a.on{background:#ff4f7b;color:#0a0a0c}
 section.v{display:none;padding:22px 0 40px}section.v.on{display:block}
 </style>
 <header><div class="wrap"><div class="logo" aria-label="Ushhh"><span class="lu">U</span>sh<span style="font-size:.75em;opacity:.6">h</span><span style="font-size:.55em;opacity:.3">h</span></div><div class="small" id="hdrSum" style="text-align:right"></div></div></header>
 <nav class="tabs" aria-label="Sections">
-<a href="#aujourdhui"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Jour</a>
-<a href="#bilan"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>Bilan</a>
-<a href="#diete"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 11h16a8 8 0 0 1-16 0zM12 3c0 3 3 3 3 6"/></svg>Diète</a>
-<a href="#journal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 3h12l2 2v16H5zM9 8h6M9 12h6M9 16h4"/></svg>Journal</a>
-<a href="#sport"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 12h20M5 8v8M8 6v12M16 6v12M19 8v8"/></svg>Sport</a>
-<a href="#progres"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 17l6-6 4 4 8-8M15 7h6v6"/></svg>Progrès</a>
+<a href="#aujourdhui" data-g="aujourdhui"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Aujourd’hui</a>
+<a href="#sport" data-g="sport"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 12h20M5 8v8M8 6v12M16 6v12M19 8v8"/></svg>Bouger</a>
+<a href="#diete" data-g="diete"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 11h16a8 8 0 0 1-16 0zM12 3c0 3 3 3 3 6"/></svg>Manger</a>
+<a href="#progres" data-g="progres"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>Moi</a>
 </nav>
 
 <main>
@@ -129,6 +131,7 @@ section.v{display:none;padding:22px 0 40px}section.v.on{display:block}
 <section class="v" id="v-aujourdhui"><div class="wrap">
 <div id="tBan"></div><h1 id="tTitle">Aujourd’hui</h1>
 <p class="mut" id="tSub"></p>
+<div class="coach"><img src="img/coach.jpg" alt="" width="58" height="58"><div><b>TA COACH</b><p>On fait simple aujourd’hui : dis-moi ta batterie, je m’occupe du reste. Personne n’a besoin de savoir.</p></div></div>
 <div class="batt card" id="tBatt"></div>
 <div class="card cyc" id="tCyc"></div>
 <div class="hero">
@@ -196,6 +199,7 @@ fieldset{border:0;padding:0;margin:0 0 22px}legend{font-family:Fredoka,sans-seri
 .sample{display:inline-block;font-size:13px;background:color-mix(in srgb,var(--pink) 14%,transparent);color:var(--pink);padding:2px 10px;border-radius:999px;font-weight:600}
 </style>
 <section class="v" id="v-bilan"><div class="wrap">
+<nav class="seg" aria-label="Moi"><a href="#progres">Progrès</a><a href="#bilan" class="on">Mon bilan</a></nav>
 <div class="wiz" id="bForm"></div>
 </div></section>
 
@@ -214,7 +218,9 @@ fieldset{border:0;padding:0;margin:0 0 22px}legend{font-family:Fredoka,sans-seri
 .days button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 </style>
 <section class="v" id="v-diete"><div class="wrap">
-<h1>Diète</h1>
+<nav class="seg" aria-label="Manger"><a href="#diete" class="on">Plan &amp; recettes</a><a href="#journal">Journal</a></nav>
+<div class="hero"><img src="img/manger.jpg" alt="Préparation des Tupperware de la semaine" loading="lazy"><span>Tes repas, préparés d’avance.</span></div>
+<h1>Manger</h1>
 <p class="mut">Les menus sont générés par l’app : elle part de ton bilan (calories, macros), de la méthode choisie et de tes filtres (allergies, régime, aliments exclus), puis calcule les grammes de chaque aliment et la recette qui va avec. Ce que tu manges vraiment se note dans le Journal. Les trois méthodes visent le même total sur la semaine : prends celle que tu tiendras.</p>
 <div class="plans" id="dPlans"></div>
 <div class="card" style="margin-top:18px">
@@ -238,8 +244,9 @@ fieldset{border:0;padding:0;margin:0 0 22px}legend{font-family:Fredoka,sans-seri
 details{margin-top:14px}summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:center}
 </style>
 <section class="v" id="v-journal"><div class="wrap">
+<nav class="seg" aria-label="Manger"><a href="#diete">Plan &amp; recettes</a><a href="#journal" class="on">Journal</a></nav>
 <h1>Journal</h1>
-<p class="mut">Pèse, cherche, ajoute. Ou valide d’un geste un repas du plan dans l’onglet Diète.</p>
+<p class="mut">Pèse, cherche, ajoute. Ou valide d’un geste un repas du plan dans l’onglet Manger.</p>
 <div class="cols">
 <div>
  <div class="card">
@@ -281,6 +288,7 @@ details{margin-top:14px}summary{cursor:pointer;font-weight:600;min-height:44px;d
 .seg button{border:0;border-radius:0}.seg button[aria-pressed=true]{background:var(--blue);color:#fff}
 </style>
 <section class="v" id="v-sport"><div class="wrap">
+<div class="hero"><img src="img/bouger.jpg" alt="Séance à la maison, cage de musculation" loading="lazy"><span>Bouger, en silence.</span></div>
 <h1 id="sTitle">Sport</h1>
 <p class="mut" id="sSub"></p>
 <div class="card">
@@ -292,6 +300,7 @@ details{margin-top:14px}summary{cursor:pointer;font-weight:600;min-height:44px;d
 </div>
 <div id="sList"></div>
 <h2 style="margin-top:28px">Pilates guidé</h2>
+<div class="hero" style="margin-top:10px"><img src="img/pilates.jpg" alt="Pilates au sol" loading="lazy"><span>Pilates, sur ton tapis.</span></div>
 <p class="mut">Sur tapis, minuté pas à pas. Le finisher recommandé du jour est en rose.</p>
 <div class="pil" id="sPil"></div>
 <h2 style="margin-top:28px">Corde à sauter guidée</h2>
@@ -304,6 +313,7 @@ details{margin-top:14px}summary{cursor:pointer;font-weight:600;min-height:44px;d
 .tbl{width:100%;border-collapse:collapse;font-size:15px}.tbl td,.tbl th{padding:6px 8px;border-bottom:1px solid var(--line);text-align:left}
 </style>
 <section class="v" id="v-progres"><div class="wrap">
+<nav class="seg" aria-label="Moi"><a href="#progres" class="on">Progrès</a><a href="#bilan">Mon bilan</a></nav>
 <h1 id="pTitle">Progrès</h1>
 <p class="mut">Pèse-toi le matin, à jeun, après les toilettes. Le poids saute de 1 à 2 kg d’un jour à l’autre (eau, sel, cycle) : seule la tendance compte. <span class="sample" id="pSample">Pesées d’exemple</span></p>
 <div class="cols">
@@ -525,7 +535,7 @@ function calc(){
  if(+p.alcool>=7)f.push(['',`${p.alcool} verres d’alcool par semaine ≈ ${fmt(p.alcool*120)} kcal sans protéines, et un sommeil moins réparateur.`]);
  if(+p.soda>=3)f.push(['',`${p.soda} sodas par semaine ≈ ${fmt(p.soda*140)} kcal. Passer en version zéro est le gain le plus facile ici.`]);
  if(p.grig==='souvent')f.push(['o','Tu grignotes souvent : les plans A et C intègrent une collation planifiée à 17 h pour casser ce moment.']);
- if(+p.jours===7)f.push(['o','7 séances sur 7 : le dimanche est volontairement léger (HIIT court + Pilates). Si la fatigue s’accumule, passe en mode 6 jours dans l’onglet Sport.']);
+ if(+p.jours===7)f.push(['o','7 séances sur 7 : le dimanche est volontairement léger (HIIT court + Pilates). Si la fatigue s’accumule, passe en mode 6 jours dans l’onglet Bouger.']);
  const rec=+p.repas<=2?'B':p.grig==='souvent'?(+p.jours>=6?'C':'A'):+p.jours>=6?'C':'A';
  return{bmr,tdee,reel,k,P,L,G,water,bmi,bmiT,minW,floor,rate,weeks,goal,f,rec};
 }
@@ -660,7 +670,7 @@ function renderBilanOut(){
  const c=calc(),p=S.p,el=$('#bOut');if(!el)return;
  el.innerHTML=`<p class="mut">${p.prenom?esc(p.prenom)+', voici':'Voici'} ce que tes réponses donnent.</p>
  <div class="big"><div><b>${fmt(c.k)}</b><span class="small mut">kcal / jour en moyenne</span></div><div><b>${c.P} g</b><span class="small mut">protéines</span></div><div><b>${c.G} g</b><span class="small mut">glucides</span></div><div><b>${c.L} g</b><span class="small mut">lipides</span></div><div><b>${String(c.water).replace('.',',')} L</b><span class="small mut">d’eau / jour</span></div><div><b>${c.weeks?c.weeks+' sem.':'—'}</b><span class="small mut">${c.weeks?'pour '+fmt(c.goal)+' kg à '+Math.abs(c.rate).toFixed(2).replace('.',',')+' kg/sem':'objectif atteint ou maintien'}</span></div></div>
- <p class="small mut" style="margin-top:12px">Métabolisme de base ${fmt(c.bmr)} kcal · dépense totale ${c.reel?'mesurée':'estimée'} ${fmt(c.tdee)} kcal · IMC ${c.bmi.toFixed(1).replace('.',',')} → ${c.bmiT.toFixed(1).replace('.',',')}. L’estimation peut se tromper de ±10 % : après 2 à 3 semaines de journal et de pesées, l’onglet Progrès la recalcule sur tes vrais chiffres.</p>
+ <p class="small mut" style="margin-top:12px">Métabolisme de base ${fmt(c.bmr)} kcal · dépense totale ${c.reel?'mesurée':'estimée'} ${fmt(c.tdee)} kcal · IMC ${c.bmi.toFixed(1).replace('.',',')} → ${c.bmiT.toFixed(1).replace('.',',')}. L’estimation peut se tromper de ±10 % : après 2 à 3 semaines de journal et de pesées, l’onglet Moi (Progrès) la recalcule sur tes vrais chiffres.</p>
  <h3 style="margin-top:14px">Ce qui ressort</h3>${c.f.map(([l,t])=>`<div class="flag ${l}">${esc(t)}</div>`).join('')||'<p class="mut">Rien de bloquant.</p>'}
  <h3 style="margin-top:14px">Méthode conseillée</h3><p><b>${PLANS[c.rec].n}</b> — ${esc(PLANS[c.rec].who)}</p>`;
 }
@@ -1135,7 +1145,7 @@ function route(){
  const v=VIEWS.includes(location.hash.slice(1))?location.hash.slice(1):'aujourdhui';
  VIEWS.forEach(x=>$('#v-'+x).classList.toggle('on',x===v));
  $('#sosBtn').style.display=v==='bilan'?'none':'';
- document.querySelectorAll('nav.tabs a').forEach(a=>{if(a.getAttribute('href')==='#'+v)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
+ const G={journal:'diete',bilan:'progres'}[v]||v;document.querySelectorAll('nav.tabs a').forEach(a=>{if(a.dataset.g===G)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
  if(v==='aujourdhui')renderToday();if(v==='bilan')renderBilanForm();if(v==='diete')renderDiet();if(v==='journal'){if(!$('#jDate').value)$('#jDate').value=TODAY;renderJournal()}if(v==='sport')renderSport();if(v==='progres')renderProg();
  renderToday();window.scrollTo(0,0);
 }
