@@ -170,6 +170,7 @@ section.v{display:none;padding:22px 0 40px}section.v.on{display:block}
 </div>
 <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));margin-top:18px">
  <div class="card"><h3>Eau</h3><div class="water" id="tWater"></div><div class="chips" style="margin-top:10px"><button id="w250">+ 250 ml</button><button id="w500">+ 500 ml</button><button id="wm">− 250 ml</button></div></div>
+ <div class="card" id="tSupp"></div>
  <div class="card"><h3>Prochain repas du plan</h3><div id="tNext"></div></div>
  <div class="card"><h3>Couleurs de l’app</h3><p class="small mut" style="margin:0 0 10px">Touche une palette pour l’essayer : tout change tout de suite.</p><div class="pals" id="tPal"></div></div>
 </div>
@@ -260,9 +261,10 @@ fieldset{border:0;padding:0;margin:0 0 22px}legend{font-family:Fredoka,sans-seri
 .sok{margin-top:2px}
 </style>
 <section class="v" id="v-diete"><div class="wrap">
-<nav class="seg" aria-label="Manger"><a href="#diete" class="on">Plan &amp; recettes</a><a href="#journal">Journal</a></nav>
+<nav class="seg" aria-label="Manger"><a href="#diete" class="on">Plan &amp; recettes</a><a href="#journal">Journal</a><a href="#shop">Shop</a></nav>
 <div class="hero"><img src="img/manger.jpg" alt="Préparation des Tupperware de la semaine" loading="lazy"><span>Tes repas, préparés d’avance.</span></div>
 <h1>Manger</h1>
+<a class="shopcta" href="#shop"><img src="img/coach.jpg" alt=""><span><b>Mon Shop</b><span class="small mut">Mes compléments et mes packs, ce que je prends vraiment</span></span><span style="margin-left:auto;font-size:24px;color:#ffd23f">›</span></a>
 <p class="mut">Les menus sont générés par l’app : elle part de ton bilan (calories, macros), de la méthode choisie et de tes filtres (allergies, régime, aliments exclus), puis calcule les grammes de chaque aliment et la recette qui va avec. Ce que tu manges vraiment se note dans le Journal. Les trois méthodes visent le même total sur la semaine : prends celle que tu tiendras.</p>
 <div class="plans" id="dPlans"></div>
 <div class="card" style="margin-top:18px">
@@ -286,7 +288,7 @@ fieldset{border:0;padding:0;margin:0 0 22px}legend{font-family:Fredoka,sans-seri
 details{margin-top:14px}summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:center}
 </style>
 <section class="v" id="v-journal"><div class="wrap">
-<nav class="seg" aria-label="Manger"><a href="#diete">Plan &amp; recettes</a><a href="#journal" class="on">Journal</a></nav>
+<nav class="seg" aria-label="Manger"><a href="#diete">Plan &amp; recettes</a><a href="#journal" class="on">Journal</a><a href="#shop">Shop</a></nav>
 <h1>Journal</h1>
 <p class="mut">Pèse, cherche, ajoute. Ou valide d’un geste un repas du plan dans l’onglet Manger.</p>
 <div class="cols">
@@ -352,6 +354,29 @@ details{margin-top:14px}summary{cursor:pointer;font-weight:600;min-height:44px;d
 .sec.ph>summary b{color:#fff}.sec.ph>summary small{color:#d8d4d0}
 .sec.ph>summary::after{position:absolute;right:14px;bottom:18px;width:34px;height:34px;border-radius:50%;background:var(--c);color:#0a0a0c;display:flex;align-items:center;justify-content:center}
 .sec.ph[open]>summary{margin-bottom:12px}
+.prof{display:flex;flex-direction:column;align-items:center;text-align:center;gap:6px;padding:22px 16px 18px;margin-top:14px}
+.av{position:relative;width:112px;height:112px;border-radius:50%;padding:4px;background:conic-gradient(#ff4f7b,#22c7bb,#ff4f7b);border:0;cursor:pointer}
+.av>span{display:flex;width:100%;height:100%;border-radius:50%;border:4px solid var(--card);overflow:hidden;background:#1d1d22;align-items:center;justify-content:center;font:600 40px Fredoka,sans-serif;color:#fff}
+.av img{width:100%;height:100%;object-fit:cover}
+.av i{position:absolute;right:2px;bottom:4px;width:32px;height:32px;border-radius:50%;background:#ff4f7b;color:#fff;font-style:normal;font-size:20px;line-height:32px;border:3px solid var(--card)}
+.prof h2{margin:6px 0 0;font-family:Fredoka,sans-serif;font-size:26px}
+.prof .tags{display:flex;gap:6px;flex-wrap:wrap;justify-content:center}.prof .tags span{font-size:13px;padding:4px 10px;border-radius:99px;background:color-mix(in srgb,var(--c,#ff4f7b) 18%,transparent);color:#fff}
+.kpi{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;width:100%;margin-top:12px}.kpi div{background:var(--bg);border-radius:14px;padding:10px 4px}.kpi b{display:block;font:600 22px Fredoka,sans-serif}.kpi small{font-size:12px;color:var(--mut)}
+.goal{width:100%;margin-top:12px;text-align:left}.goal .bar{height:10px;border-radius:6px;background:#26262b;overflow:hidden;margin:6px 0 4px}.goal .bar i{display:block;height:100%;background:linear-gradient(90deg,#ff4f7b,#22c7bb)}
+.prof .lk{font-size:13px;color:var(--mut);background:none;border:0;text-decoration:underline;min-height:36px}
+.shead{display:flex;gap:14px;align-items:center;margin-top:14px}.shead img{width:72px;height:72px;border-radius:50%;object-fit:cover;border:3px solid #ff4f7b}.shead h1{margin:0}.shead p{margin:2px 0 0}
+.pubb{margin-top:12px;border-left:4px solid #ffd23f;background:color-mix(in srgb,#ffd23f 10%,var(--card));border-radius:12px;padding:10px 12px;font-size:14px}.pubb b{display:block;color:#ffd23f}
+.pack{border:2px solid var(--c);border-radius:20px;padding:16px;margin-top:16px;background:color-mix(in srgb,var(--c) 8%,var(--card))}.pack h2{margin:0;font-family:Fredoka,sans-serif}.pack .pr{font:600 22px Fredoka,sans-serif;color:var(--c)}.pack ul{margin:8px 0;padding-left:18px}.pack .why{font-size:14px}
+.pcat{margin-top:22px;font-family:Fredoka,sans-serif;font-size:20px;display:flex;gap:8px;align-items:center}.pcat i{width:10px;height:10px;border-radius:50%;background:var(--c)}
+.pim{position:relative;border-radius:14px;overflow:hidden;margin-bottom:10px}.pim img{display:block;width:100%;aspect-ratio:16/8;object-fit:cover}.pim span{position:absolute;right:8px;bottom:6px;font-size:11px;color:#d8d4d0;background:rgba(10,10,12,.6);padding:2px 7px;border-radius:7px}.prod{display:block;background:var(--card);border-radius:16px;padding:12px;margin-top:10px}.prod .ic{width:56px;height:56px;border-radius:14px;background:color-mix(in srgb,var(--c) 22%,#0a0a0c);display:flex;align-items:center;justify-content:center;font:600 18px Fredoka,sans-serif;color:var(--c)}
+.prod h3{margin:0;font-size:17px}.prod .sub{font-size:13px;color:var(--mut)}.prod p{margin:6px 0;font-size:14px}.prod .chips{display:flex;gap:6px;flex-wrap:wrap}.prod .chips span{font-size:12px;padding:3px 8px;border-radius:99px;background:#1d1d22}
+.amz{display:inline-flex;align-items:center;gap:6px;margin-top:8px;background:#ffd23f;color:#0a0a0c;font-weight:700;border-radius:12px;padding:9px 14px;text-decoration:none;min-height:40px}
+.plan{display:grid;grid-template-columns:auto 1fr;gap:6px 12px;font-size:14px}.plan b{color:#22c7bb}
+.shopcta{display:flex;align-items:center;gap:12px;margin-top:14px;padding:14px;border-radius:18px;border:2px solid #ffd23f;background:color-mix(in srgb,#ffd23f 8%,var(--card));text-decoration:none;color:inherit}.shopcta img{width:52px;height:52px;border-radius:50%;object-fit:cover}.shopcta b{display:block;font-family:Fredoka,sans-serif;font-size:18px}
+.smom{margin-top:10px}.smom h4{margin:0 0 6px;font-size:14px;color:#22c7bb;text-transform:uppercase;letter-spacing:.04em}
+.sitem{display:flex;align-items:center;gap:10px;padding:8px 0;border-top:1px solid #26262b}.sitem:first-of-type{border-top:0}.sitem .tx{flex:1}.sitem small{display:block;color:var(--mut);font-size:12.5px}
+.sitem button{width:34px;height:34px;min-height:0;border-radius:50%;border:2px solid #ff4f7b;background:none;color:#fff;font-size:16px;padding:0}.sitem button.on{background:#ff4f7b}
+.sitem.ok .tx b{text-decoration:line-through;opacity:.6}
 .sec[open]{padding-bottom:14px}.sec .card{background:var(--bg)}.sec .card.rec{background:#ff4f7b}
 .wkh{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:8px}.wkh b{font-family:Fredoka,sans-serif;font-size:17px}.wkh button{min-height:34px;padding:4px 12px;font-size:13px;border-radius:99px}
 .calg.wk .cd{aspect-ratio:auto;min-height:54px}.calg.wk .cd.sel{outline:3px solid #ff4f7b;outline-offset:2px}.calg.wk .cd.td:not(.sel){box-shadow:none}.calm{margin-top:14px;padding-top:12px;border-top:1px solid var(--line)}
@@ -449,7 +474,9 @@ nav.tabs a.scanb[aria-current=page]{background:transparent}nav.tabs a.scanb[aria
 </div></section>
 <section class="v" id="v-progres"><div class="wrap">
 <nav class="seg" aria-label="Moi"><a href="#progres" class="on">Progrès</a><a href="#bilan">Mon bilan</a></nav>
-<h1 id="pTitle">Progrès</h1>
+<div class="card prof" id="pProf"></div>
+<input type="file" id="pPic" accept="image/*" hidden>
+<h1 id="pTitle" style="margin-top:22px">Mes progrès</h1>
 <p class="slog">Moins tu en dis, plus tu avances.</p>
 <p class="mut">Pèse-toi le matin, à jeun, après les toilettes. Le poids saute de 1 à 2 kg d’un jour à l’autre (eau, sel, cycle) : seule la tendance compte. <span class="sample" id="pSample">Pesées d’exemple</span></p>
 <div class="cols">
@@ -458,6 +485,14 @@ nav.tabs a.scanb[aria-current=page]{background:transparent}nav.tabs a.scanb[aria
  </div>
  <div class="card" id="pOut"></div>
 </div>
+</div></section>
+<section class="v" id="v-shop"><div class="wrap">
+<nav class="seg" aria-label="Manger"><a href="#diete">Plan &amp; recettes</a><a href="#journal">Journal</a><a href="#shop" class="on">Shop</a></nav>
+<div class="shead"><img src="img/coach.jpg" alt=""><div><h1>Mon Shop</h1><p class="mut">Les compléments que je prends et que je conseille. Rien de plus.</p></div></div>
+<div class="pubb"><b>Publicité · liens affiliés</b> Si tu achètes via ces liens, je touche une petite commission, sans surcoût pour toi. Je ne recommande que ce que j’utilise.</div>
+<div class="card" id="shopRoutine" style="margin-top:14px"></div>
+<div id="shopOut"></div>
+<div class="card small mut" style="margin-top:16px"><b>Ce n’est pas un avis médical.</b> Mon expérience personnelle, pas celle d’une nutritionniste. Les compléments ne remplacent pas une alimentation variée. Demande l’avis de ton médecin si tu es enceinte ou allaites, si tu prends un traitement ou si tu as un problème de santé. Respecte la dose indiquée sur l’emballage.</div>
 </div></section>
 <footer class="wrap" style="padding:24px 18px 40px;font-size:14px;color:var(--mut)">
 <details><summary>Confidentialité, mentions et avertissement</summary>
@@ -730,7 +765,8 @@ function bars(el,e,T){
 function weekNote(A){if(Math.abs(A.ratio-1)<.01)return'Semaine dans les clous : cible du jour inchangée.';return A.ratio<1?`Tu as dépassé plus tôt dans la semaine : la cible du jour baisse de ${fmt(A.base-A.k)} kcal pour rééquilibrer en douceur (plafond −12 %).`:`Tu as mangé moins plus tôt dans la semaine : la cible du jour remonte de ${fmt(A.k-A.base)} kcal, pour éviter la fringale de rattrapage.`}
 const typeTxt={H:'jour haut en glucides',M:'jour moyen',B:'jour bas en glucides'};
 
-function renderToday(){
+function renderToday(){try{renderSuppToday()}catch(e){}
+
  const A=adjusted(TODAY),e=eaten(TODAY)||{k:0,P:0,G:0,L:0},i=wi(TODAY),D=EX[dayKey(i)];
  $('#tBan').innerHTML=S.bdone?'':`<div class="banner"><span>Les chiffres affichés sont un exemple. Fais ton bilan en 2 minutes pour avoir ton plan.</span><button id="tGoB">Faire mon bilan</button></div>`;const gb=$('#tGoB');if(gb)gb.onclick=()=>{S.bstep=0;save();location.hash='bilan'};
  $('#tTitle').textContent=(S.p.prenom?S.p.prenom+', ':'')+JOURS[i].toLowerCase()+' : '+D.t.toLowerCase();
@@ -753,6 +789,7 @@ function renderToday(){
  const hs=$('#hdrSum');hs.innerHTML=`<b>${fmt(A.k)}</b> kcal aujourd’hui<br>${esc(D.t)}`;
 }
 function water(d){const was=S.water[TODAY]||0;S.water[TODAY]=Math.max(0,was+d);save();if(d>0)glou();renderToday()}
+function drop(){try{ac=ac||new AudioContext();const t=ac.currentTime,o=ac.createOscillator(),g=ac.createGain();o.type='sine';o.frequency.setValueAtTime(1150,t);o.frequency.exponentialRampToValueAtTime(380,t+.11);o.frequency.exponentialRampToValueAtTime(720,t+.2);g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.16,t+.008);g.gain.exponentialRampToValueAtTime(.001,t+.26);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+.3)}catch(e){}}
 function glou(){try{ac=ac||new AudioContext();const t0=ac.currentTime;for(let k=0;k<6;k++){const t=t0+k*.085+Math.random()*.03,o=ac.createOscillator(),g=ac.createGain(),f=260+Math.random()*180;o.type='sine';o.frequency.setValueAtTime(f,t);o.frequency.exponentialRampToValueAtTime(f*2.6,t+.07);g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.09,t+.01);g.gain.exponentialRampToValueAtTime(.0001,t+.09);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+.1)}}catch(e){}}
 $('#tWater').addEventListener('click',e=>{const b=e.target.closest('[data-btl]');if(!b)return;const k=+b.dataset.btl,ml=S.water[TODAY]||0,full=(k+1)*500;water(ml>=full?k*500-ml:full-ml)});
 function logMeal(d,mi,M){(S.j[d]=S.j[d]||[]).push(...M.its.map(x=>({f:x.f.id,g:x.g,m:mi})));save()}
@@ -774,6 +811,7 @@ grig:['Le grignotage, chez toi…','ch',[['rarement','Rarement'],['parfois','Par
 alcool:['Verres d’alcool par semaine','num',null,'verres',0,50],soda:['Sodas sucrés par semaine','num',null,'canettes',0,50],
 lieu:['Où vas-tu t’entraîner ?','ch',[['salle','En salle de sport'],['cage','À la maison, avec une cage ou des machines'],['maison','À la maison, sans machine'],['dehors','Surtout dehors (parc, rue, montagne)']]],
 mat:['Ce que tu as sous la main','multi',[['halteres','Haltères'],['kb','Kettlebell'],['elastique','Élastiques ou mini-bands'],['corde','Corde à sauter'],['tapis','Tapis de sol'],['banc','Banc ou chaise solide'],['tapisc','Tapis de course'],['velo','Vélo d’appartement']]],
+supp:['Les compléments que tu prends (ou que tu veux prendre)','multi',[['prot','Protéine'],['crea','Créatine'],['omg','Oméga 3'],['vitd','Vitamine D3'],['multi','Multivitamines'],['coll','Collagène'],['pre','Pré-workout'],['mag','Magnésium']]],
 course:['Courir, pour toi, c’est…','ch',[['non','Je ne sais pas courir, je m’essouffle tout de suite'],['peu','Je cours un peu, pas longtemps'],['oui','Je cours sans problème']]],
 niv:['Ton niveau en sport','ch',[['deb','Je reprends'],['inter','Intermédiaire'],['av','Avancée']]],
 jours:['Combien de jours d’entraînement ?','ch',[[4,'4 jours'],[5,'5 jours'],[6,'6 jours + 1 repos actif'],[7,'7 jours']]],
@@ -788,7 +826,7 @@ const STEPS=[
 {t:'Ta journée type',s:'Ce qui fait bouger ta dépense en dehors du sport.',f:['job','pas']},
 {t:'Tes habitudes',s:'Pas de jugement : c’est ce qui nous dit où gagner le plus facilement.',f:['sommeil','eau','repas','grig','alcool','soda']},
 {t:'Ton entraînement',s:'Le programme s’adapte à l’endroit où tu t’entraînes, à ton matériel et à ton rythme.',f:['lieu','mat','niv','jours','duree','course']},
-{t:'Ce que tu manges',s:'Tes menus ne proposeront que ce qui te convient.',f:['regime','excl','exclTxt']},
+{t:'Ce que tu manges',s:'Tes menus ne proposeront que ce qui te convient.',f:['regime','excl','exclTxt','supp']},
 {t:'Allergies',s:'Coche tout ce qui te concerne. Rien ? Passe directement.',f:['allerg']},
 {t:'Ton plan est prêt',s:'',f:[]}];
 const VS=()=>STEPS.filter(st=>!st.c||st.c());
@@ -1502,6 +1540,7 @@ function drawChart(){
  +`<text x="40" y="${H-6}" font-size="12" fill="var(--mut)">${pd(T[0][0]).toLocaleDateString('fr-FR',{day:'numeric',month:'short'})}</text><text x="${W-8}" y="${H-6}" text-anchor="end" font-size="12" fill="var(--mut)">${pd(T[T.length-1][0]).toLocaleDateString('fr-FR',{day:'numeric',month:'short'})}</text>`;
 }
 function renderProg(){
+ renderProf();
  $('#pSample').style.display=S.sample&&S.w.length?'':'none';
  drawChart();
  const T=trend(),c=calc();let html='<h3>Ce que disent tes chiffres</h3>';const cyT=cyc(TODAY);if(cyT&&cyT.pms)html+='<div class="flag o">Tu es dans les jours où la rétention d’eau est fréquente. Les bandes colorées sur la courbe montrent tes règles : juge ta tendance dans une semaine, pas aujourd’hui.</div>';
@@ -1519,6 +1558,24 @@ function renderProg(){
  $('#pOut').innerHTML=html;
  const ap=$('#pApply');if(ap)ap.onclick=()=>{const m=ap.previousElementSibling.querySelector('b').textContent.replace(/\D/g,'');S.p.tdeeReel=+m;save();ap.textContent='Plan recalculé';ap.disabled=true};
 }
+
+function renderProf(){const el=$('#pProf');if(!el)return;const P=S.p,nm=(P.prenom||'').trim(),T=trend(),fx=n=>String(Math.round(n*10)/10).replace('.',',');
+ const BUT={perte:'Perdre du gras',recompo:'Me sculpter',muscle:'Prendre du muscle'},NIV={deb:'Je reprends',inter:'Intermédiaire',av:'Avancée'};
+ const m0=TODAY.slice(0,7);let ses=0;for(let d=1;d<=31;d++){const ds=m0+'-'+String(d).padStart(2,'0');if(ds>TODAY)break;if(didMain(ds))ses++}
+ let st=0;for(let k=0;k<400;k++){const ds=addD(TODAY,-k),X=S.dn[ds]||{};if(didMain(ds)||Object.keys(X).length)st++;else if(k>0)break}
+ const real=!S.sample&&T.length,cur=real?T[T.length-1][2]:null,first=real?T[0][1]:null,cb=+P.cible;
+ let goal='';if(real&&cb&&first!==cb){const tot=Math.abs(first-cb),left=Math.abs(cur-cb),pc=Math.max(0,Math.min(100,Math.round((1-left/tot)*100)));
+  goal=`<div class="goal"><div style="display:flex;justify-content:space-between" class="small"><span>Départ ${fx(first)} kg</span><b>${pc} %</b><span>Objectif ${fx(cb)} kg</span></div><div class="bar"><i style="width:${pc}%"></i></div><p class="small mut" style="margin:0">Encore ${fx(left)} kg sur ta tendance.</p></div>`}
+ const diff=real?cur-first:null;
+ el.innerHTML=`<button class="av" id="pAv" aria-label="${S.avatar?'Changer':'Ajouter'} ma photo de profil"><span>${S.avatar?`<img src="${S.avatar}" alt="Ma photo de profil">`:(nm?esc(nm[0].toUpperCase()):'<svg viewBox="0 0 24 24" width="56" height="56" fill="none" stroke="#bbb" stroke-width="1.6"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>')}</span><i>${S.avatar?'✎':'+'}</i></button>
+ <h2>${nm?esc(nm):'Mon profil'}</h2>${S.avatar?'':'<p class="small mut" style="margin:0">Touche le rond pour ajouter ta photo</p>'}
+ <div class="tags"><span>${BUT[P.but]||'Mon objectif'}</span><span style="--c:#22c7bb">${P.jours} séances / semaine</span><span style="--c:#8b7cff">${NIV[P.niv]||''}</span></div>
+ <div class="kpi"><div><b>${ses}</b><small>séance${ses>1?'s':''} ce mois</small></div><div><b>${st}</b><small>jour${st>1?'s':''} d’affilée</small></div><div><b>${real?(diff>0?'+':'')+fx(diff):'–'}</b><small>${real?'kg depuis le début':'pèse-toi pour commencer'}</small></div></div>
+ ${goal}
+ <div>${S.avatar?'<button class="lk" id="pAvDel">Retirer la photo</button> · ':''}<a class="lk" href="#bilan">Modifier mon bilan</a></div>
+ <p class="small mut" style="margin:2px 0 0">Ta photo reste sur ton téléphone, elle n’est envoyée nulle part.</p>`;
+ $('#pAv').onclick=()=>$('#pPic').click();const d=$('#pAvDel');if(d)d.onclick=()=>{delete S.avatar;save();renderProf()}}
+$('#pPic').addEventListener('change',e=>{const f=e.target.files&&e.target.files[0];if(!f)return;const im=new Image(),u=URL.createObjectURL(f);im.onload=()=>{const z=Math.min(im.width,im.height),c=document.createElement('canvas');c.width=c.height=320;c.getContext('2d').drawImage(im,(im.width-z)/2,(im.height-z)/2,z,z,0,0,320,320);URL.revokeObjectURL(u);try{S.avatar=c.toDataURL('image/jpeg',.85);save()}catch(err){}renderProf();e.target.value=''};im.src=u});
 $('#pAdd').onclick=()=>{const v=+String($('#pW').value).replace(',','.');if(!(v>25&&v<350))return;if(S.sample){S.w=[];S.sample=false}S.w=S.w.filter(r=>r[0]!==TODAY);S.w.push([TODAY,v]);S.p.poids=v;save();$('#pW').value='';renderProg()};
 $('#pOut').addEventListener('click',e=>{const b=e.target.closest('[data-wd]');if(!b)return;S.w=S.w.filter(r=>r[0]!==b.dataset.wd);save();renderProg()});
 const ro=new ResizeObserver(()=>{if($('#v-progres').classList.contains('on'))drawChart()});ro.observe($('#chart'));
@@ -1551,7 +1608,7 @@ function periodStart(d){const p=S.p;if(p.cycL&&p.cycL!==d)S.cycH.push(p.cycL);S.
 $('#tCyc').addEventListener('click',e=>{if(e.target.id==='cycNow')periodStart(TODAY);else if(e.target.id==='cycSet'){const v=$('#cycIn').value;if(v){S.p.cycL=v;save();route()}}});
 
 /* ---------- Batterie du jour + SOS ---------- */
-if(!S.batt)S.batt={};if(!S.notes)S.notes={};if(!S.full)S.full={};if(!S.dn)S.dn={};if(!S.p.lieu)S.p.lieu='cage';if(!S.p.mat)S.p.mat=['halteres','elastique','tapis','banc'];if(!S.p.course)S.p.course='peu';if(!S.run)S.run={w:0,s:0,on:false};applyLieu(false);
+if(!S.batt)S.batt={};if(!S.notes)S.notes={};if(!S.full)S.full={};if(!S.dn)S.dn={};if(!S.p.lieu)S.p.lieu='cage';if(!S.p.mat)S.p.mat=['halteres','elastique','tapis','banc'];if(!S.p.supp)S.p.supp=[];if(!S.p.course)S.p.course='peu';if(!S.run)S.run={w:0,s:0,on:false};applyLieu(false);
 const BATT=[['pleine','Pleine',100],['moyenne','Moyenne',55],['vide','Vide',15]];
 const battMsg={pleine:'Belle énergie : séance complète au programme.',moyenne:'Énergie moyenne : fais la séance, et autorise-toi à enlever une série si ça tire.',vide:'Batterie vide : aujourd’hui, on fait la version minimum. Pas zéro, pas trop. Mange normalement, ton corps en a besoin.'};
 function renderBatt(){const b=S.batt[TODAY];$('#tBatt').innerHTML=`<div><b>Comment est ta batterie aujourd’hui ?</b><div class="small mut">${b?battMsg[b]:'Un geste, et la séance du jour s’adapte.'}</div></div><div class="opts" role="radiogroup">${BATT.map(([k,l,p])=>`<button type="button" role="radio" data-batt="${k}" aria-pressed="${b===k}" aria-checked="${b===k}"><span class="bi"><i style="width:calc(${p}% - 4px)"></i></span>${l}</button>`).join('')}</div>`}
@@ -1588,15 +1645,56 @@ $('#sos').addEventListener('click',e=>{const b=e.target.closest('[data-sos]');if
  else if(k==='mob'){sosClose();const p=PIL.find(x=>x.id==='mob');run(p.l.map(([n,s,c])=>({n,s,c,fig:pilFig(n),v:vidURL(n)})),p.n)}
  else sosStep(k)});
 
+
+
+/* ---------- Ma routine compléments ---------- */
+const SUPP=[['prot','Protéine','apres','Après la séance, ou avec un repas pauvre en protéines les jours de repos. Seulement si tu n’atteins pas ta cible.'],['crea','Créatine','apres','3 g, tous les jours, même les jours de repos. Le moment importe peu : l’important, c’est la régularité.'],['omg','Oméga 3','matin','Avec le petit-déjeuner : un repas avec un peu de gras aide à l’absorber.'],['vitd','Vitamine D3','matin','Avec un repas qui contient du gras.'],['multi','Multivitamines','matin','Avec le petit-déjeuner, pour éviter les nausées.'],['coll','Collagène','matin','Dans un verre d’eau ou un café, quand tu veux.'],['pre','Pré-workout','avant','30 min avant la séance, seulement les jours d’entraînement, et jamais après 16 h.'],['mag','Magnésium','soir','Le soir, avec le dîner ou avant de dormir.']];
+const SMOM=[['matin','Le matin'],['avant','30 min avant la séance'],['apres','Après la séance'],['soir','Le soir']];
+function suppPlan(){const sel=S.p.supp||[],train=dayKey(wi(TODAY))!=='repos',out={};SUPP.forEach(([k,n,m,w])=>{if(!sel.includes(k))return;if(k==='pre'&&!train)return;let mm=m;if(!train&&m==='apres')mm='matin';(out[mm]=out[mm]||[]).push([k,n,w])});return{out,train,sel}}
+function suppWarn(sel){const w=[];if(sel.includes('multi')&&(sel.includes('vitd')||sel.includes('mag')))w.push('Ta multivitamine contient déjà de la vitamine D et du magnésium : regarde l’étiquette pour ne pas doubler les doses.');if(sel.includes('pre'))w.push('Pré-workout : pas de café le même jour s’il contient plus de 200 mg de caféine.');return w}
+function suppListHTML(withTicks){const {out,train,sel}=suppPlan(),D=(S.p.suppDone||{})[TODAY]||{};if(!sel.length)return'';return SMOM.filter(([m])=>out[m]).map(([m,l])=>`<div class="smom"><h4>${m==='apres'&&!train?'Avec un repas':l}</h4>${out[m].map(([k,n,w])=>`<div class="sitem${D[k]?' ok':''}"><div class="tx"><b>${n}</b><small>${w}</small></div>${withTicks?`<button data-sd="${k}" class="${D[k]?'on':''}" aria-label="${D[k]?'Fait':'Marquer comme pris'} : ${n}">${D[k]?'✓':''}</button>`:''}</div>`).join('')}</div>`).join('')+suppWarn(sel).map(x=>`<p class="small mut" style="margin:8px 0 0">⚠ ${x}</p>`).join('')}
+function renderSuppToday(){const el=$('#tSupp');if(!el)return;const sel=S.p.supp||[];if(!sel.length){el.innerHTML='<h3>Mes compléments</h3><p class="small mut" style="margin:0 0 8px">Dis à l’app ce que tu prends : elle te fait ton ordre de prise du jour.</p><a class="lk" href="#shop">Choisir mes compléments ›</a>';return}
+ const D=(S.p.suppDone||{})[TODAY]||{},n=Object.values(suppPlan().out).flat().length,d=Object.values(suppPlan().out).flat().filter(x=>D[x[0]]).length;
+ el.innerHTML=`<h3>Mes compléments du jour <span class="small mut">${d} / ${n}</span></h3>${dayKey(wi(TODAY))==='repos'?'<p class="small mut" style="margin:0">Jour de repos : pas de pré-workout, la créatine continue.</p>':''}${suppListHTML(true)}<p style="margin:8px 0 0"><a class="lk" href="#shop">Modifier ma liste</a></p>`}
+function renderShopRoutine(){const el=$('#shopRoutine');if(!el)return;const sel=S.p.supp||[];
+ el.innerHTML=`<h3 style="margin-top:0">Ma routine compléments</h3><p class="small mut" style="margin:0 0 10px">Coche ce que tu prends déjà (ou ce que tu vas prendre) : l’app te donne l’ordre de prise et te le rappelle chaque jour dans « Aujourd’hui ».</p><div class="ck">${SUPP.map(([k,n])=>`<label><input type="checkbox" data-sp="${k}" ${sel.includes(k)?'checked':''}>${n}</label>`).join('')}</div>${sel.length?`<div style="margin-top:8px">${suppListHTML(false)}</div>`:''}`}
+document.addEventListener('change',e=>{const L=e.target.closest('[data-l="supp"]');if(L&&L.checked)drop();});
+document.addEventListener('change',e=>{const c=e.target.closest('[data-sp]');if(!c)return;const k=c.dataset.sp;S.p.supp=(S.p.supp||[]).filter(x=>x!==k);if(c.checked){S.p.supp.push(k);drop()}save();renderShopRoutine()});
+document.addEventListener('click',e=>{const b=e.target.closest('[data-sd]');if(!b)return;S.p.suppDone=S.p.suppDone||{};const D=S.p.suppDone[TODAY]=S.p.suppDone[TODAY]||{};D[b.dataset.sd]=D[b.dataset.sd]?0:1;if(D[b.dataset.sd])drop();for(const d in S.p.suppDone)if(d<addD(TODAY,-14))delete S.p.suppDone[d];save();renderSuppToday()});
+/* ---------- Mon Shop ---------- */
+const AMZ_TAG='';const amz=u=>AMZ_TAG?u+(u.includes('?')?'&':'?')+'tag='+AMZ_TAG:u;const amzS=q=>amz('https://www.amazon.es/s?k='+encodeURIComponent(q));
+const PROD={
+ iso:{im:'shop_prot',c:'#ff4f7b',ic:'P',n:'Amix IsoPrime CFM',f:'Isolat de whey · pot de 2 kg',px:'≈ 100–130 € (2 mois)',why:'Isolat à 90 % de protéines, très peu de glucides et de graisses. Le meilleur prix par gramme de protéine de la marque, avec la même matière première que les gammes plus chères.',how:'1 dose (35 g) après la séance, seulement si tu n’atteins pas ta cible de protéines avec tes repas.',claim:'Les protéines contribuent à augmenter et à maintenir la masse musculaire.',u:'https://www.amazon.es/dp/B00DH77N8U'},
+ hydro:{im:'shop_prot',c:'#ff4f7b',ic:'P+',n:'Amix HydroPure Whey',f:'Isolat hydrolysé · 1,6 kg · option premium',px:'≈ 105–120 €',why:'Pour celles qui digèrent mal les protéines de lait. Même teneur en protéines, digérée plus vite. Plus chère : ce n’est pas indispensable.',how:'Comme l’IsoPrime : 1 dose après la séance si besoin.',claim:'Les protéines contribuent à maintenir la masse musculaire.',u:'https://www.amazon.es/dp/B0193P6LQ4'},
+ crea:{im:'shop_crea',c:'#22c7bb',ic:'Cr',n:'Amix Creatine Creapure',f:'Créatine monohydrate · 300 g',px:'≈ 34–37 € (3 mois)',why:'Le complément sportif le plus étudié. Le label Creapure garantit une créatine pure, contrôlée en Allemagne.',how:'3 g par jour, tous les jours, même les jours de repos. Pas besoin de phase de charge.',claim:'La créatine augmente la performance physique lors d’exercices successifs, courts et de haute intensité (3 g par jour).',u:'https://www.amazon.es/dp/B086HPSSP3'},
+ omg:{im:'shop_omg',c:'#4da3ff',ic:'Ω3',n:'Omegor Vitality 1000',f:'Oméga 3 certifié IFOS · forme triglycérides',px:'≈ 1 mois par boîte de 30',why:'Utile si tu manges du poisson gras moins de 2 fois par semaine. Certification IFOS : pureté, fraîcheur et dosage vérifiés.',how:'1 capsule par jour, au petit-déjeuner.',claim:'L’EPA et le DHA contribuent au fonctionnement normal du cœur (250 mg par jour).',u:'https://www.amazon.es/dp/B07HXF8WNK'},
+ vitd:{im:'shop_vitd',c:'#ffd23f',ic:'D3',n:'Vitamine D3 · 1 000 à 2 000 UI',f:'Produit exact à valider',px:'≈ 8–15 €',why:'Beaucoup de personnes en Espagne manquent de vitamine D, même au soleil. Une dose modérée, sans mégadose. Le mieux : faire doser sa vitamine D par une prise de sang.',how:'1 par jour avec un repas qui contient du gras.',claim:'La vitamine D contribue au maintien d’une fonction musculaire normale.',u:amzS('vitamina D3 2000 UI')},
+ mag:{im:'shop_mag',c:'#8b7cff',ic:'Mg',n:'HSN Bisglycinate de magnésium',f:'120 gélules végétales',px:'≈ 2 mois',why:'Une forme de magnésium bien tolérée par l’estomac. Ce n’est pas un booster de performance : c’est une base, surtout si tu manges peu de légumes verts, de fruits à coque et de céréales complètes.',how:'1 gélule le soir (la demi-dose de la boîte suffit en général).',claim:'Le magnésium contribue à réduire la fatigue.',u:'https://www.amazon.es/dp/B01BCCP44G'},
+ moon:{im:'shop_pre',c:'#ff9f43',ic:'⚡',n:'Zoomad Labs Moonstruck',f:'Pré-workout fort · 300 mg de caféine par dose de 19 g',px:'≈ 25 séances',why:'Celui que j’utilise. Caféine, citrulline et bêta-alanine pour des séances intenses.',how:'Commence par une demi-dose (150 mg de caféine), 30 min avant la séance. Jamais après 16 h, pas de café le même jour.',chips:['Fort','300 mg caféine'],u:amzS('Zoomad Labs Moonstruck pre entreno')},
+ onpre:{im:'shop_pre',c:'#ff9f43',ic:'⚡',n:'Optimum Nutrition Platinum Pre-Workout',f:'Pré-workout modéré · 200 mg de caféine',px:'≈ 20 séances',why:'La version plus douce : assez pour être concentrée, sans dépasser 200 mg en une prise.',how:'1 dose 30 min avant la séance, avant 16 h.',chips:['Modéré','200 mg caféine'],u:amzS('Optimum Nutrition Platinum Pre-Workout')},
+ coll:{im:'shop_coll',c:'#ff7aa2',ic:'Co',n:'Collagène marin hydrolysé',f:'Poudre ou gélules · marque à confirmer',px:'≈ 1 mois',why:'Je le prends en plus de mes protéines. Attention : le collagène ne compte presque pas pour tes muscles (il manque d’acides aminés clés), il ne remplace pas la whey.',how:'La dose indiquée sur l’emballage, souvent 5 à 10 g par jour, dans de l’eau ou un café.',claim:'Pour un effet sur la peau ou les articulations, les études sont encourageantes mais encore limitées : c’est un choix personnel.',u:amzS('colageno marino hidrolizado')},
+ multi:{im:'shop_multi',c:'#ffd23f',ic:'MV',n:'Solgar Female Multiple',f:'Multivitamines et minéraux pour femmes · 120 comprimés',px:'≈ 37–43 € (4 mois)',why:'Ma cure de vitamines du moment. 27 nutriments dont le fer, la vitamine D et le magnésium. Si tu la prends, pas besoin de rajouter la vitamine D3 et le magnésium du pack : demande-moi ou regarde l’étiquette pour ne pas doubler.',how:'1 comprimé par jour avec un repas.',claim:'Le fer contribue à réduire la fatigue. Le fer est déconseillé sans avis médical aux hommes, aux femmes ménopausées et en cas de surcharge en fer.',u:'https://www.amazon.es/dp/B00028Q6G2'},
+ zero:{im:'shop_pre',c:'#ff9f43',ic:'0',n:'Zoomad Labs Moonstruck II Zero',f:'Pré-workout sans caféine et sans sucre',px:'≈ 30 séances',why:'Pour s’entraîner le soir ou si tu supportes mal la caféine.',how:'1 dose 30 min avant la séance.',chips:['Sans caféine'],u:amzS('Moonstruck II Zero')}};
+function prodHTML(k){const P=PROD[k];return`<div class="prod" style="--c:${P.c}"><div class="pim"><img src="img/${P.im}.jpg" alt="" loading="lazy"><span>Illustration</span></div><div><h3>${P.n}</h3><div class="sub">${P.f} · ${P.px}</div>${P.chips?`<div class="chips">${P.chips.map(x=>`<span>${x}</span>`).join('')}</div>`:''}<p><b>Pourquoi je le prends :</b> ${P.why}</p><p><b>Comment :</b> ${P.how}</p>${P.claim?`<p class="small mut">${P.claim}</p>`:''}<a class="amz" href="${P.u}" target="_blank" rel="sponsored noopener nofollow">Voir sur Amazon ›</a></div></div>`}
+function renderShop(){renderShopRoutine();$('#shopOut').innerHTML=`
+ <div class="pack" style="--c:#ff4f7b"><div class="pim"><img src="img/shop_pack1.jpg" alt="" loading="lazy"><span>Illustration</span></div><h2>Pack Essentiel</h2><div class="pr">≈ 80–90 € / mois</div><ul><li>Protéine Amix IsoPrime CFM</li><li>Créatine Creapure</li></ul><p class="why"><b>Pourquoi :</b> ce sont les deux compléments qui comptent vraiment pour progresser à l’entraînement. Tout le reste vient après. Si tu ne prends que deux choses, prends celles-là.</p></div>
+ <div class="pack" style="--c:#22c7bb"><div class="pim"><img src="img/shop_pack2.jpg" alt="" loading="lazy"><span>Illustration</span></div><h2>Pack Complet</h2><div class="pr">≈ 100–115 € / mois</div><ul><li>Pack Essentiel</li><li>Oméga 3 IFOS</li><li>Vitamine D3</li><li>Magnésium bisglycinate</li><li>+ 1 pré-workout au choix les jours d’entraînement</li><li>Extras possibles : collagène, multivitamines</li></ul><p class="why"><b>Pourquoi :</b> l’Essentiel pour le muscle, plus une base santé pour les manques les plus fréquents. Pas de brûleur de graisse, pas de promesse miracle.</p></div>
+ <div class="card" style="margin-top:16px"><h3 style="margin-top:0">Ma journée type</h3><div class="plan"><b>Matin</b><span>Oméga 3 + vitamine D3, avec le petit-déjeuner</span><b>30 min avant</b><span>Pré-workout (jours d’entraînement)</span><b>Après</b><span>Protéine + créatine (créatine aussi les jours de repos)</span><b>Soir</b><span>Magnésium</span></div></div>
+ <div class="pcat" style="--c:#ff4f7b"><i></i>Protéines</div>${prodHTML('iso')}${prodHTML('hydro')}
+ <div class="pcat" style="--c:#22c7bb"><i></i>Force</div>${prodHTML('crea')}
+ <div class="pcat" style="--c:#4da3ff"><i></i>Santé de base</div>${prodHTML('omg')}${prodHTML('vitd')}${prodHTML('mag')}
+ <div class="pcat" style="--c:#ff9f43"><i></i>Pré-workout · 3 niveaux</div>${prodHTML('moon')}${prodHTML('onpre')}${prodHTML('zero')}
+ <div class="pcat" style="--c:#ff7aa2"><i></i>Extras · ce que je prends en plus</div><p class="small mut" style="margin:4px 0 0">Pas indispensables pour progresser, mais je les aime. À ajouter à n’importe quel pack.</p>${prodHTML('coll')}${prodHTML('multi')}
+ <details class="card" style="margin-top:16px"><summary><b>Ce que je ne mets pas dans le pack</b></summary><p class="small" style="margin:8px 0 0"><b>BCAA :</b> inutiles si tu manges assez de protéines (l’app te donne ta cible). <b>Brûleurs de graisse :</b> risques réels et promesses non autorisées. <b>Fer :</b> seulement si une prise de sang montre un manque ; en prendre sans raison peut être dangereux.</p></details>`}
 /* ---------- Navigation ---------- */
-const VIEWS=['aujourdhui','bilan','diete','journal','sport','progres','scan'];
+const VIEWS=['aujourdhui','bilan','diete','journal','sport','progres','scan','shop'];
 function route(){
  const v=VIEWS.includes(location.hash.slice(1))?location.hash.slice(1):'aujourdhui';
  VIEWS.forEach(x=>$('#v-'+x).classList.toggle('on',x===v));
  $('#sosBtn').style.display=v==='bilan'?'none':'';
- const G={journal:'diete',bilan:'progres'}[v]||v;document.querySelectorAll('nav.tabs a').forEach(a=>{if(a.dataset.g===G)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
+ const G={journal:'diete',bilan:'progres',shop:'diete'}[v]||v;document.querySelectorAll('nav.tabs a').forEach(a=>{if(a.dataset.g===G)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
  if(v!=='scan')scStop();if(v==='scan')renderScanHist();
- if(v==='aujourdhui')renderToday();if(v==='bilan')renderBilanForm();if(v==='diete')renderDiet();if(v==='journal'){if(!$('#jDate').value)$('#jDate').value=TODAY;renderJournal()}if(v==='sport')renderSport();if(v==='progres')renderProg();
+ if(v==='aujourdhui')renderToday();if(v==='bilan')renderBilanForm();if(v==='diete')renderDiet();if(v==='journal'){if(!$('#jDate').value)$('#jDate').value=TODAY;renderJournal()}if(v==='sport')renderSport();if(v==='progres')renderProg();if(v==='shop')renderShop();
  renderToday();window.scrollTo(0,0);
 }
 
