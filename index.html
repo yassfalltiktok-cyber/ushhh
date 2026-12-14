@@ -49,42 +49,40 @@ pre,.scroll{overflow-x:auto}
 <body>
 <div id="splash" role="dialog" aria-label="Ushhh">
 <style>
-#splash{position:fixed;inset:0;z-index:200;background:#0b0b0e;color:#fbf3f5;display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:calc(56px + env(safe-area-inset-top)) 32px calc(36px + env(safe-area-inset-bottom));text-align:center;font-family:Inter,system-ui,sans-serif;transition:opacity .5s ease;overflow:hidden}
+#splash{position:fixed;inset:0;z-index:200;background:#0b0b0e;color:#fbf3f5;display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:calc(56px + env(safe-area-inset-top)) 32px calc(36px + env(safe-area-inset-bottom));text-align:center;font-family:Inter,system-ui,sans-serif;transition:opacity .7s ease;overflow:hidden}
 #splash::before{content:'';position:absolute;left:50%;top:38%;width:520px;height:520px;transform:translate(-50%,-50%);background:radial-gradient(circle,rgba(255,79,123,.22),transparent 62%);pointer-events:none}
 #splash.out{opacity:0;pointer-events:none}
-#splash .top{position:relative;display:flex;flex-direction:column;align-items:center;gap:18px;max-width:340px;margin:auto 0}
+#splash .top{position:relative;display:flex;flex-direction:column;align-items:center;gap:16px;max-width:340px;margin:auto 0}
 #splash .ph{width:132px;height:132px;border-radius:50%;object-fit:cover;border:3px solid #ff4f7b;box-shadow:0 0 0 7px rgba(255,79,123,.14);animation:spIn .7s ease both}
-#splash .inf{width:84px;height:44px;margin-top:4px}
-#splash .inf path{stroke-dasharray:260;stroke-dashoffset:260;animation:spDraw 1.3s .15s cubic-bezier(.6,.1,.2,1) forwards}
+#splash .inf{width:120px;height:62px}
+#splash .inf path{stroke-dasharray:260;stroke-dashoffset:260;animation:spDraw 1.6s .15s cubic-bezier(.6,.1,.2,1) forwards}
 #splash .lg{font-family:Unbounded,Inter,sans-serif;font-weight:800;font-size:54px;line-height:1;letter-spacing:-.03em;animation:spIn .7s .35s ease both}
 #splash .lg i{font-style:normal}#splash .lg .ha{color:#ff4f7b}#splash .lg .hb{color:#ff4f7b80}#splash .lg .dt{color:#ff4f7b}
-#splash .tag{margin:4px 0 0;font-family:'DM Serif Display',Georgia,serif;font-style:italic;font-size:27px;line-height:1.2;animation:spIn .7s .5s ease both}
-#splash .sub{margin:0;font-size:15px;line-height:1.5;color:#a9a0a4;animation:spIn .7s .65s ease both}
-#splash .bot{position:relative;display:flex;flex-direction:column;gap:12px;width:100%;max-width:340px;animation:spIn .7s .8s ease both}
-#splash button{min-height:56px;border:0;border-radius:16px;background:#ff4f7b;color:#160a0e;font-family:Inter,sans-serif;font-size:17px;font-weight:700;cursor:pointer}
+#splash .tag{margin:10px 0 0;font-family:'DM Serif Display',Georgia,serif;font-style:italic;font-size:28px;line-height:1.2;animation:spIn .9s 1.2s ease both}
+#splash .sub{margin:0;font-size:12px;line-height:1.5;color:#a9a0a4;letter-spacing:.22em;text-transform:uppercase;animation:spIn .9s 1.45s ease both}
+#splash .bot{position:relative;display:flex;flex-direction:column;gap:12px;width:100%;max-width:260px;animation:spIn .9s 1.7s ease both}
+#splash button{min-height:54px;border:1.5px solid rgba(251,243,245,.35);border-radius:999px;background:transparent;color:#fbf3f5;font-family:Inter,sans-serif;font-size:15px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;cursor:pointer}#splash button:active{background:#ff4f7b;border-color:#ff4f7b;color:#160a0e}
 #splash .url{font-size:13px;color:#a9a0a4;letter-spacing:.04em}
-#splash.back .ph,#splash.back .tag,#splash.back .sub,#splash.back .bot{display:none}
-#splash.back .inf{width:120px;height:62px}
+#splash.back .bot{display:none}
 @keyframes spIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
 @keyframes spDraw{to{stroke-dashoffset:0}}
 @media (prefers-reduced-motion:reduce){#splash *{animation:none!important}#splash .inf path{stroke-dashoffset:0}}
 </style>
 <div class="top">
-<img class="ph" src="img/coach.jpg" alt="Ta coach Ushhh" width="132" height="132">
 <svg class="inf" viewBox="4 26 92 48" aria-hidden="true"><defs><linearGradient id="spG" x1="0" x2="1"><stop offset=".35" stop-color="#ff4f7b"/><stop offset="1" stop-color="#ff4f7b" stop-opacity=".15"/></linearGradient></defs><path d="M50 50C42 38 35 32 26 32a18 18 0 0 0 0 36c9 0 16-6 24-18s15-18 24-18a18 18 0 0 1 0 36c-9 0-16-6-24-18z" fill="none" stroke="url(#spG)" stroke-width="9" stroke-linecap="round"/></svg>
 <div class="lg">ush<i class="ha">h</i><i class="hb">h</i><span class="dt">.</span></div>
-<p class="tag">Travaille en silence.<br>Laisse parler tes résultats.</p>
-<p class="sub">Ton programme sport et diète. Tes chiffres restent sur ton téléphone, personne d’autre ne les voit.</p>
+<p class="tag" id="spHi">Bienvenue.</p>
+<p class="sub" id="spLine">Travaille en silence.</p>
 </div>
-<div class="bot"><button id="spGo">Commencer en silence</button><span class="url">ushhh.com</span></div>
+<div class="bot"><button id="spGo">Entrer</button></div>
 </div>
 <script>
 (function(){var sp=document.getElementById('splash'),done=false;
-try{done=!!(JSON.parse(localStorage.getItem('cadence.v1')||'{}').bdone)}catch(e){}
-function close(){if(sp.classList.contains('out'))return;sp.classList.add('out');setTimeout(function(){sp.remove()},550)}
+var nm='';try{var st=JSON.parse(localStorage.getItem('cadence.v1')||'{}');done=!!st.bdone;nm=((st.p||{}).prenom||'').trim()}catch(e){}
+function close(){if(sp.classList.contains('out'))return;sp.classList.add('out');setTimeout(function(){sp.remove()},750)}
 var b=document.getElementById('spGo');
-if(done){sp.classList.add('back');setTimeout(close,1700)}
-b.onclick=function(){location.hash='bilan';close()};})();
+if(done){sp.classList.add('back');var hi=document.getElementById('spHi');hi.textContent=nm?'Bon retour, '+nm+'.':'Bon retour.';var L=['Keep your dreams quiet.','Travaille en silence.','Moins tu en dis, plus tu avances.','Keep it quiet.','Laisse parler tes résultats.','Silent work. Loud results.'];document.getElementById('spLine').textContent=L[Math.floor(Math.random()*L.length)];setTimeout(close,3400);sp.addEventListener('click',close)}
+b.onclick=function(e){e.stopPropagation();location.hash='bilan';close()};})();
 </script>
 
 <style>
