@@ -897,7 +897,7 @@ function renderDiet(){
  $('#dTitle').textContent='Menu du '+JOURS[wi(d)].toLowerCase();
  $('#dSub').textContent=`${fmt(T.k)} kcal · P ${T.P} g · G ${T.G} g · L ${T.L} g · séance ${EX[dayKey(wi(d))].t.toLowerCase()}${p.plan==='C'?' ('+typeTxt[T.t]+')':''}. Change un aliment avec « Autre » : les grammes se recalculent.`;
  let tot={k:0,P:0,G:0,L:0};
- renderShop();
+ renderAchats();
  $('#dMeals').innerHTML=P.m.map((m,mi)=>{const M=buildMeal(d,mi,m,T);for(const k in tot)tot[k]+=M.t[k];return`<div class="meal"><header><h3 style="margin:0">${m.n} <span class="mut small">${m.h}</span></h3><span class="small"><b>${fmt(M.t.k)}</b> kcal · P ${fmt(M.t.P)} · G ${fmt(M.t.G)} · L ${fmt(M.t.L)}</span></header>${M.its.map(x=>`<div class="it"><span class="g">${x.g} g</span><span>${esc(x.f.n)}</span><button data-sw="${M.key}|${x.s}">Autre</button></div>`).join('')||'<p class="warn">Aucun aliment compatible avec tes filtres pour ce repas : ajoute un aliment perso dans le Journal.</p>'}${recipeHTML(M,m)}<button style="margin-top:6px" data-eat="${mi}" data-d="${d}">Je l’ai mangé → Journal</button></div>`}).join('')
  +`<p class="small"><b>Total du menu : ${fmt(tot.k)} kcal</b> · P ${fmt(tot.P)} g · G ${fmt(tot.G)} g · L ${fmt(tot.L)} g</p>`;
 }
@@ -926,7 +926,7 @@ function buyLine(f,g){
  return[f.n,kg(r5(g))];
 }
 function shopAgg(start,n,onlyMain){const agg={},P=PLANS[S.p.plan];for(let i=0;i<n;i++){const d=addD(start,i),T=dayTarget(d);P.m.forEach((m,mi)=>{if(onlyMain&&m.t!=='main')return;for(const x of buildMeal(d,mi,m,T).its)agg[x.f.id]=(agg[x.f.id]||0)+x.g})}return agg}
-function renderShop(){
+function renderAchats(){
  const n=S.shopN,mon=addD(TODAY,-wi(TODAY)),agg=shopAgg(TODAY,n),groups=RAY.map(()=>[]);
  for(const[id,g]of Object.entries(agg)){const f=food(id);if(f)groups[rayon(f)].push([f,...buyLine(f,g)])}
  if(!S.shopD||addD(S.shopD,3)<=TODAY)S.shopD=TODAY;const SK=S.shopD+'|'+n+'|',ck=k=>S.shop[SK+k];
@@ -955,8 +955,8 @@ function renderShop(){
  ${lines||'<p class="warn">Aucun aliment compatible : vérifie tes filtres dans le Bilan.</p>'}${prep}`;
 }
 function shopText(){const n=S.shopN,agg=shopAgg(TODAY,n),G=RAY.map(()=>[]);for(const[id,g]of Object.entries(agg)){const f=food(id);if(f)G[rayon(f)].push(buyLine(f,g))}return`Courses diète — ${n} jours\n`+G.map((L,r)=>L.length?`\n${RAY[r]}\n`+L.map(([a,b])=>`☐ ${a} — ${b}`).join('\n'):'').join('')}
-$('#v-diete').addEventListener('change',e=>{const t=e.target;if(t.dataset.shop){S.shop[S.shopD+'|'+S.shopN+'|'+t.dataset.shop]=t.checked;save();t.closest('.si').classList.toggle('on',t.checked);clearTimeout(window._shT);window._shT=setTimeout(renderShop,450)}else if(t.id==='shB'){S.batch=t.checked;save();renderDiet()}});
-$('#v-diete').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.shn){S.shopN=+b.dataset.shn;save();renderShop()}else if(b.id==='shClr'){for(const k in S.shop)if(k.startsWith(S.shopD+'|'+S.shopN+'|'))delete S.shop[k];S.shopD=TODAY;save();renderShop()}else if(b.id==='shCopy'){navigator.clipboard.writeText(shopText()).then(()=>{b.textContent='Liste copiée'},()=>{b.textContent='Copie refusée'})}});
+$('#v-diete').addEventListener('change',e=>{const t=e.target;if(t.dataset.shop){S.shop[S.shopD+'|'+S.shopN+'|'+t.dataset.shop]=t.checked;save();t.closest('.si').classList.toggle('on',t.checked);clearTimeout(window._shT);window._shT=setTimeout(renderAchats,450)}else if(t.id==='shB'){S.batch=t.checked;save();renderDiet()}});
+$('#v-diete').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.shn){S.shopN=+b.dataset.shn;save();renderAchats()}else if(b.id==='shClr'){for(const k in S.shop)if(k.startsWith(S.shopD+'|'+S.shopN+'|'))delete S.shop[k];S.shopD=TODAY;save();renderAchats()}else if(b.id==='shCopy'){navigator.clipboard.writeText(shopText()).then(()=>{b.textContent='Liste copiée'},()=>{b.textContent='Copie refusée'})}});
 
 /* ---------- Journal ---------- */
 let jSel=null;
@@ -1742,11 +1742,14 @@ const MCOL_LBL={noir:'Intérieur noir',rose:'Intérieur rose',toute:'Toute noire
 function mugCol(k){const c=((S.mugCol||{})[k])||'noir';return (c==='toute'&&!MUG_NOIRE[k])?'noir':c}
 function mugSrc(i,c){return `img/mug_${i+1}${c==='rose'?'_rose':c==='toute'?'_noire':''}.jpg`}
 function mugHTML(i){const [k,n,t]=MUGS[i],on=!!(S.mugWish||{})[k],c=mugCol(k),cols=['noir','rose'].concat(MUG_NOIRE[k]?['toute']:[]);return `<div class="mugc" data-mk="${k}"><img src="${mugSrc(i,c)}" alt="Tasse ${esc(n)}, ${MCOL_LBL[c]}" loading="lazy" width="520" height="520"><b>${esc(n)}</b><div class="mprice">${MUG_PRICE}</div><div class="mcol" role="group" aria-label="Couleur">${cols.map(x=>`<button type="button" data-mc="${x}" aria-label="${MCOL_LBL[x]}" aria-pressed="${c===x}"></button>`).join('')}<span>${MCOL_LBL[c]}</span></div><small>${esc(t)}</small>${SHOP_OPEN&&mugBuy(k)?`<a class="mbuy" data-buy="${k}" href="${mugBuy(k)}" target="_blank" rel="noopener">Commander</a>`:`<button type="button" data-mug="${k}" aria-pressed="${on}">${on?'Dans mes envies ✓':'Je la veux'}</button>`}</div>`}
+const BOTTLES=[['g-ushhh','Gourde ushhh.','La marque, à la verticale.','59966373363976','https://cdn.shopify.com/s/files/1/1085/0261/4280/files/stainless-steel-water-bottle-with-a-straw-lid-white-32-oz-front-6b203ab382b90.jpg?width=520'],['g-silence','Gourde Keep Silence','Keep your dreams quiet.','59966361272584','https://cdn.shopify.com/s/files/1/1085/0261/4280/files/stainless-steel-water-bottle-with-a-straw-lid-white-32-oz-front-6b2039cd1de63.jpg?width=520']];
+function bottleHTML(b){const[k,n,t,v,img]=b,on=!!(S.mugWish||{})[k];return `<div class="mugc" data-mk="${k}"><img src="${img}" alt="${esc(n)}" loading="lazy" width="520" height="520"><b>${esc(n)}</b><div class="mprice">34,90 €</div><small>${esc(t)} Inox isotherme 950 ml, paille et anse. Lavage à la main.</small>${SHOP_OPEN?`<a class="mbuy" href="${SHOP_URL}/cart/${v}:1" target="_blank" rel="noopener">Commander</a>`:`<button type="button" data-mug="${k}" aria-pressed="${on}">${on?'Dans mes envies ✓':'Je la veux'}</button>`}</div>`}
 function renderColl(){const el=$('#shopColl');if(!el)return;const n=Object.values(S.mugWish||{}).filter(Boolean).length;
 el.innerHTML=`<span class="coll-soon">${SHOP_OPEN?'Boutique ouverte':'Bientôt'}</span><h2 class="coll-h">La collection Ushhh</h2><p class="coll-p">Des tasses pour celles et ceux qui avancent en silence. Chaque tasse existe avec l’intérieur rose ou noir, et trois existent en version toute noire. ${SHOP_OPEN?'Choisis ta couleur, touche « Commander » : la tasse est fabriquée pour toi et livrée chez toi.':'La boutique ouvre bientôt : touche « Je la veux » sur tes préférées'+(COLL_FORM?', laisse ton e-mail et tu seras prévenu·e en premier':', elles restent gardées ici')+'.'}${n?` <b>${n} dans tes envies.</b>`:''}</p><p class="coll-ship">Tasse 11 oz (330 ml), ${MUG_PRICE} · livraison calculée au paiement (environ ${MUG_SHIP} en France).</p>
 <div class="coll-sec">Signature</div><div class="coll-g one">${[9].map(mugHTML).join('')}</div>
 <div class="coll-sec">Silence</div><div class="coll-g">${[0,1,2,3,4,5].map(mugHTML).join('')}</div>
-<div class="coll-sec">Grognon</div><div class="coll-g">${[6,7,8].map(mugHTML).join('')}</div>`}
+<div class="coll-sec">Grognon</div><div class="coll-g">${[6,7,8].map(mugHTML).join('')}</div>
+<div class="coll-sec">Gourdes</div><div class="coll-g">${BOTTLES.map(bottleHTML).join('')}</div>`}
 document.addEventListener('click',e=>{const t=e.target.closest('[data-st]');if(t){const c=t.dataset.st==='coll';document.querySelectorAll('.stog [data-st]').forEach(b=>b.setAttribute('aria-selected',b===t));$('#shopSupp').hidden=c;$('#shopColl').hidden=!c;$('#shopSub').textContent=c?'Les tasses Ushhh. Bientôt disponibles.':'Les compléments que je prends et que je conseille. Rien de plus.';if(c)renderColl();return}
 const mc=e.target.closest('[data-mc]');if(mc){const card=mc.closest('[data-mk]'),k=card.dataset.mk,i=MUGS.findIndex(x=>x[0]===k),c=mc.dataset.mc;S.mugCol=S.mugCol||{};S.mugCol[k]=c;save();const im=card.querySelector('img');im.src=mugSrc(i,c);im.alt=`Tasse ${MUGS[i][1]}, ${MCOL_LBL[c]}`;card.querySelectorAll('[data-mc]').forEach(b=>b.setAttribute('aria-pressed',b===mc));card.querySelector('.mcol span').textContent=MCOL_LBL[c];const bl=card.querySelector('[data-buy]');if(bl)bl.href=mugBuy(k);return}
 const m=e.target.closest('[data-mug]');if(!m)return;S.mugWish=S.mugWish||{};const k=m.dataset.mug,on=!S.mugWish[k];S.mugWish[k]=on;save();if(on&&typeof drop==='function')drop();
