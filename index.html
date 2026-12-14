@@ -66,6 +66,7 @@ pre,.scroll{overflow-x:auto}
 .pstat{border:1px solid var(--line);border-radius:14px;padding:12px 14px}.pstat p{margin:0 0 8px;font-size:14px}
 .pnote{margin-top:16px;border:1px solid var(--blue);border-radius:16px;padding:14px;font-size:14px;line-height:1.5}
 .ppill{background:none;border:1px solid var(--line);border-radius:99px;padding:6px 12px;font-size:12px;color:var(--ink);min-height:0}
+.pstart{border:1px solid var(--line);border-radius:16px;padding:14px;margin:12px 0;font-size:14px}.pstart.pbig{margin-top:16px}.pstart>b{display:block;font-size:15px;font-weight:700}.psg{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}.psg button{flex:1 1 40%;min-height:44px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font-size:14px}.psg button[aria-pressed=true]{background:var(--blue);color:var(--on);border-color:var(--blue)}.pstart .psd{display:flex;align-items:center;gap:8px;flex:1 1 100%;font-size:14px;color:var(--mut)}.pstart .psd input{flex:1;min-height:44px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:0 10px;font-size:16px}
 /* carte membre + compte */
 .mcw{perspective:1100px;width:min(340px,88vw);margin:2px auto 4px}
 .mcard{position:relative;width:100%;aspect-ratio:1.586/1;transform-style:preserve-3d;cursor:grab;touch-action:pan-y;user-select:none;-webkit-user-select:none;--sh:0}
@@ -482,7 +483,7 @@ details{margin-top:14px}summary{cursor:pointer;font-weight:600;min-height:44px;d
 </style>
 <section class="v" id="v-sport"><div class="wrap">
 <div class="hero"><img src="img/bouger.jpg" alt="Séance à la maison, cage de musculation" loading="lazy"><span>Travaille en silence.<br>Laisse parler tes résultats.</span></div>
-<h1 id="sTitle">Sport</h1>
+<div id="sStart"></div><h1 id="sTitle">Sport</h1>
 <div class="card cal" id="sCal"></div>
 <p class="mut" id="sSub"></p>
 <div class="card">
@@ -846,7 +847,7 @@ function renderToday(){try{renderSuppToday()}catch(e){}
  $('#ring').innerHTML=`<circle cx="60" cy="60" r="50" fill="none" stroke="var(--line)" stroke-width="12"/><circle cx="60" cy="60" r="50" fill="none" stroke="var(--blue)" stroke-width="12" stroke-linecap="round" stroke-dasharray="${C*frac} ${C}" transform="rotate(-90 60 60)"/><text x="60" y="58" text-anchor="middle" font-family="Fredoka, Inter, sans-serif" font-weight="900" font-size="26" fill="var(--ink)">${fmt(Math.abs(left))}</text><text x="60" y="76" text-anchor="middle" font-size="9.5" fill="var(--mut)">${left>=0?'kcal restantes':'kcal au-dessus'}</text>`;
  bars($('#tBars'),e,A);$('#tWeek').textContent=weekNote(A);
  const n=D.l.filter(x=>okReq(x[2])||x[7]).length;
- if(lowDay()){$('#tSess').innerHTML=`<div class="small" style="opacity:.85">Séance du jour · batterie vide</div><h2>Version minimum</h2><div>15 à 20 min : 3 exercices de ${esc(D.t.toLowerCase())} en 2 séries légères, ou 12 min de Pilates mobilité. C’est déjà gagné.</div><button id="goS">Ouvrir la version minimum</button>`;$('#goS').onclick=()=>{S.sday=i;save();location.hash='sport'}}else{
+ if(notStarted(TODAY)){$('#tSess').innerHTML=`<div class="small" style="opacity:.85">Ton programme sport</div><h2>Il commence ${esc(dLong(S.pstart))}</h2><div>D’ici là : marche 20 à 30 min par jour et prépare ta tenue. Ton plan alimentaire, lui, est déjà actif.</div><button data-ps="today">Commencer aujourd’hui</button> <button data-pschg="1">Changer la date</button>`}else if(lowDay()){$('#tSess').innerHTML=`<div class="small" style="opacity:.85">Séance du jour · batterie vide</div><h2>Version minimum</h2><div>15 à 20 min : 3 exercices de ${esc(D.t.toLowerCase())} en 2 séries légères, ou 12 min de Pilates mobilité. C’est déjà gagné.</div><button id="goS">Ouvrir la version minimum</button>`;$('#goS').onclick=()=>{S.sday=i;save();location.hash='sport'}}else{
  $('#tSess').innerHTML=`<div class="small" style="opacity:.85">Séance du jour</div><h2>${esc(D.t)}</h2><div>${esc(D.s)}</div><div class="chips"><span class="chip">${n} exercices</span><span class="chip">${S.p.duree} min</span><span class="chip">+ Échauffement 8 min</span><span class="chip">+ Abdos J${absIdx(i)+1} · ${esc(ABS[absIdx(i)].n)}</span>${dayKey(i)==='cardio'?'':`<span class="chip">+ ${runToday(i)?'Apprendre à courir':'Cardio doux '+cardioMin()+' min'}</span>`}<span class="chip">+ Retour au calme</span></div><button id="goS">Ouvrir ma séance complète</button>`;
  $('#goS').onclick=()=>{S.sday=i;save();location.hash='sport'};}
  const c=calc(),ml=S.water[TODAY]||0,g=Math.ceil(c.water*4);
@@ -928,7 +929,7 @@ function renderBilanOut(){
  <div class="big"><div><b>${fmt(c.k)}</b><span class="small mut">kcal / jour en moyenne</span></div><div><b>${c.P} g</b><span class="small mut">protéines</span></div><div><b>${c.G} g</b><span class="small mut">glucides</span></div><div><b>${c.L} g</b><span class="small mut">lipides</span></div><div><b>${String(c.water).replace('.',',')} L</b><span class="small mut">d’eau / jour</span></div><div><b>${c.weeks?c.weeks+' sem.':'—'}</b><span class="small mut">${c.weeks?'pour '+fmt(c.goal)+' kg à '+Math.abs(c.rate).toFixed(2).replace('.',',')+' kg/sem':'objectif atteint ou maintien'}</span></div></div>
  <p class="small mut" style="margin-top:12px">Métabolisme de base ${fmt(c.bmr)} kcal · dépense totale ${c.reel?'mesurée':'estimée'} ${fmt(c.tdee)} kcal · IMC ${c.bmi.toFixed(1).replace('.',',')} → ${c.bmiT.toFixed(1).replace('.',',')}. L’estimation peut se tromper de ±10 % : après 2 à 3 semaines de journal et de pesées, l’onglet Moi (Progrès) la recalcule sur tes vrais chiffres.</p>
  <h3 style="margin-top:14px">Ce qui ressort</h3>${c.f.map(([l,t])=>`<div class="flag ${l}">${esc(t)}</div>`).join('')||'<p class="mut">Rien de bloquant.</p>'}
- <h3 style="margin-top:14px">Méthode conseillée</h3><p><b>${PLANS[c.rec].n}</b> — ${esc(PLANS[c.rec].who)}</p>${premNoteHTML()}`;
+ <h3 style="margin-top:14px">Méthode conseillée</h3><p><b>${PLANS[c.rec].n}</b> — ${esc(PLANS[c.rec].who)}</p>${premNoteHTML()}${startPickHTML(true)}`;
 }
 $('#bForm').addEventListener('input',e=>{const t=e.target;if(t.dataset.k){S.p[t.dataset.k]=t.type==='number'?(t.value===''?'':+t.value):t.value;if(['poids','taille','age'].includes(t.dataset.k))S.p.tdeeReel=0}else if(t.dataset.l){const a=S.p[t.dataset.l];t.checked?a.push(t.value):a.splice(a.indexOf(t.value),1);if(t.dataset.l==='mat')applyLieu(true)}save();$('#bErr').textContent=''});
 $('#bForm').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
@@ -1500,7 +1501,7 @@ function suggestion(x){
  const inc=/poulie|haltère|latérale|curl|extension|kickback|abduction|oiseau|raise/i.test(x[1])?1:2.5;
  return`Dernière fois : ${esc(txt)} → <span class="sug">${all?`monte à ${String(kg+inc).replace('.',',')} kg`:`garde ${String(kg).replace('.',',')} kg, vise +1 rép.`}</span>`;
 }
-function renderSport(){
+function renderSport(){try{renderStart()}catch(e){}
  const i=S.sday??wi(TODAY),key=dayKey(i),D=EX[key],lv=S.p.niv;
  $('#sTitle').textContent=JOURS[i]+' — '+D.t;
  const cy=i===wi(TODAY)&&cyc(TODAY);
@@ -1777,6 +1778,16 @@ document.addEventListener('click',e=>{const m=e.target.closest('[data-menu]');if
  if(e.target.id==='mReset'){if(!resetArm){resetArm=true;e.target.textContent='Touche encore pour confirmer';return}try{localStorage.removeItem(KEY)}catch(err){}location.hash='bilan';location.reload()}});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('#menuSh').hidden)menuClose()});
 
+
+/* ---------- Date de début du programme sport ---------- */
+function notStarted(d){return !!(S.pstart&&d<S.pstart)}
+function dLong(d){const t=d===TODAY?'aujourd’hui':d===addD(TODAY,1)?'demain':pd(d).toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long'});return t}
+function nextMon(){const k=(7-wi(TODAY))%7||7;return addD(TODAY,k)}
+function startPickHTML(big){const cur=S.pstart||TODAY,mx=addD(TODAY,60);return`<div class="pstart${big?' pbig':''}"><b>Quand commences-tu le sport ?</b><div class="psg" role="group" aria-label="Début du programme"><button data-ps="today" aria-pressed="${!S.pstart||S.pstart<=TODAY}">Aujourd’hui</button><button data-ps="mon" aria-pressed="${S.pstart===nextMon()}">Lundi prochain</button><label class="psd">Autre date <input type="date" id="psDate" min="${TODAY}" max="${mx}" value="${cur>TODAY?cur:''}"></label></div><p class="small mut" style="margin:8px 0 0">${S.pstart&&S.pstart>TODAY?`Ton programme commence ${dLong(S.pstart)}. Ton plan alimentaire, lui, démarre dès maintenant.`:'Ton programme sport commence aujourd’hui.'}</p></div>`}
+function renderStart(){const el=$('#sStart');if(!el)return;el.innerHTML=notStarted(TODAY)||S._psEdit?startPickHTML(false):(S.pstart?`<p class="small mut" style="margin:0 0 6px">Programme commencé ${S.pstart===TODAY?'aujourd’hui':'le '+pd(S.pstart).toLocaleDateString('fr-FR',{day:'numeric',month:'long'})} · <button class="lk" data-pschg="1" style="min-height:0;padding:0">Modifier</button></p>`:'')}
+function setStart(d){S.pstart=d&&d>TODAY?d:TODAY;S._psEdit=false;save();try{renderBilanOut()}catch(e){}try{renderStart()}catch(e){}try{renderToday()}catch(e){}}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-ps],[data-pschg]');if(!b)return;if(b.dataset.pschg){S._psEdit=true;if(!location.hash.includes('sport'))location.hash='sport';else renderStart();return}const v=b.dataset.ps;setStart(v==='mon'?nextMon():TODAY)});
+document.addEventListener('change',e=>{if(e.target.id==='psDate'&&e.target.value)setStart(e.target.value)});
 /* ---------- Premium : essai + tarifs (paiement pas encore actif) ---------- */
 const PREM={live:false,trial:14,founders:20};
 if(S.bdone&&!S.trial0){S.trial0=TODAY;try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
