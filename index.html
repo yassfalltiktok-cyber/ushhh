@@ -60,6 +60,12 @@ pre,.scroll{overflow-x:auto}
 .slog{font-family:Fredoka,system-ui,sans-serif;font-weight:600;font-size:19px;color:var(--blue);margin:-4px 0 12px;letter-spacing:.2px}
 .dish{position:relative;border-radius:16px;overflow:hidden;aspect-ratio:16/9;margin:10px 0 8px;background:#16161a}.dish img{width:100%;height:100%;object-fit:cover;display:block}.dish span{position:absolute;left:10px;bottom:8px;font-size:12px;padding:3px 9px;border-radius:99px;background:rgba(10,10,12,.7);color:#fff}
 
+.prem h3{margin:18px 0 6px}.prem ul{padding-left:18px;margin:6px 0}.prem li{margin:4px 0;font-size:14px}
+.prices{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:16px 0 10px}.prices>div{border:1px solid var(--line);border-radius:16px;padding:14px;text-align:center;position:relative}.prices b{display:block;font:800 22px/1.1 Unbounded,Inter,sans-serif}.prices small{color:var(--mut);font-size:12px}.prices .best{border-color:var(--blue)}.prices .best span{position:absolute;top:-10px;left:50%;transform:translateX(-50%);background:var(--blue);color:var(--on);font-size:11px;font-weight:700;padding:3px 8px;border-radius:99px}
+.fond{border:1px dashed var(--blue);border-radius:14px;padding:12px 14px;font-size:14px;line-height:1.45;margin:6px 0}
+.pstat{border:1px solid var(--line);border-radius:14px;padding:12px 14px}.pstat p{margin:0 0 8px;font-size:14px}
+.pnote{margin-top:16px;border:1px solid var(--blue);border-radius:16px;padding:14px;font-size:14px;line-height:1.5}
+.ppill{background:none;border:1px solid var(--line);border-radius:99px;padding:6px 12px;font-size:12px;color:var(--ink);min-height:0}
 /* carte membre + compte */
 .mcw{perspective:1100px;width:min(340px,88vw);margin:2px auto 4px}
 .mcard{position:relative;width:100%;aspect-ratio:1.586/1;transform-style:preserve-3d;cursor:grab;touch-action:pan-y;user-select:none;-webkit-user-select:none;--sh:0}
@@ -833,7 +839,7 @@ const typeTxt={H:'jour haut en glucides',M:'jour moyen',B:'jour bas en glucides'
 function renderToday(){try{renderSuppToday()}catch(e){}
 
  const A=adjusted(TODAY),e=eaten(TODAY)||{k:0,P:0,G:0,L:0},i=wi(TODAY),D=EX[dayKey(i)];
- $('#tBan').innerHTML=S.bdone?'':`<div class="banner"><span>Les chiffres affichés sont un exemple. Fais ton bilan en 2 minutes pour avoir ton plan.</span><button id="tGoB">Faire mon bilan</button></div>`;const gb=$('#tGoB');if(gb)gb.onclick=()=>{S.bstep=0;save();location.hash='bilan'};
+ $('#tBan').innerHTML=S.bdone?premBanHTML():`<div class="banner"><span>Les chiffres affichés sont un exemple. Fais ton bilan en 2 minutes pour avoir ton plan.</span><button id="tGoB">Faire mon bilan</button></div>`;const gb=$('#tGoB');if(gb)gb.onclick=()=>{S.bstep=0;save();location.hash='bilan'};
  $('#tTitle').textContent=(S.p.prenom?S.p.prenom+', ':'')+JOURS[i].toLowerCase()+' : '+D.t.toLowerCase();
  $('#tSub').textContent=pd(TODAY).toLocaleDateString('fr-FR',{day:'numeric',month:'long'})+' · plan « '+PLANS[S.p.plan].n+' »'+(S.p.plan==='C'?' · '+typeTxt[A.t]:'');
  const left=A.k-e.k,frac=clamp(e.k/A.k,0,1),C=2*Math.PI*50;
@@ -922,13 +928,13 @@ function renderBilanOut(){
  <div class="big"><div><b>${fmt(c.k)}</b><span class="small mut">kcal / jour en moyenne</span></div><div><b>${c.P} g</b><span class="small mut">protéines</span></div><div><b>${c.G} g</b><span class="small mut">glucides</span></div><div><b>${c.L} g</b><span class="small mut">lipides</span></div><div><b>${String(c.water).replace('.',',')} L</b><span class="small mut">d’eau / jour</span></div><div><b>${c.weeks?c.weeks+' sem.':'—'}</b><span class="small mut">${c.weeks?'pour '+fmt(c.goal)+' kg à '+Math.abs(c.rate).toFixed(2).replace('.',',')+' kg/sem':'objectif atteint ou maintien'}</span></div></div>
  <p class="small mut" style="margin-top:12px">Métabolisme de base ${fmt(c.bmr)} kcal · dépense totale ${c.reel?'mesurée':'estimée'} ${fmt(c.tdee)} kcal · IMC ${c.bmi.toFixed(1).replace('.',',')} → ${c.bmiT.toFixed(1).replace('.',',')}. L’estimation peut se tromper de ±10 % : après 2 à 3 semaines de journal et de pesées, l’onglet Moi (Progrès) la recalcule sur tes vrais chiffres.</p>
  <h3 style="margin-top:14px">Ce qui ressort</h3>${c.f.map(([l,t])=>`<div class="flag ${l}">${esc(t)}</div>`).join('')||'<p class="mut">Rien de bloquant.</p>'}
- <h3 style="margin-top:14px">Méthode conseillée</h3><p><b>${PLANS[c.rec].n}</b> — ${esc(PLANS[c.rec].who)}</p>`;
+ <h3 style="margin-top:14px">Méthode conseillée</h3><p><b>${PLANS[c.rec].n}</b> — ${esc(PLANS[c.rec].who)}</p>${premNoteHTML()}`;
 }
 $('#bForm').addEventListener('input',e=>{const t=e.target;if(t.dataset.k){S.p[t.dataset.k]=t.type==='number'?(t.value===''?'':+t.value):t.value;if(['poids','taille','age'].includes(t.dataset.k))S.p.tdeeReel=0}else if(t.dataset.l){const a=S.p[t.dataset.l];t.checked?a.push(t.value):a.splice(a.indexOf(t.value),1);if(t.dataset.l==='mat')applyLieu(true)}save();$('#bErr').textContent=''});
 $('#bForm').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
  if(b.dataset.set){const o=FD[b.dataset.set][2],v=o.find(x=>String(x[0])===b.dataset.v)[0];S.p[b.dataset.set]=v;if(['sexe','job','pas','jours','duree'].includes(b.dataset.set))S.p.tdeeReel=0;save();if(b.dataset.set==='cyc'){renderBilanForm();return}if(b.dataset.set==='lieu'){applyLieu(true)}b.parentElement.querySelectorAll('button').forEach(x=>{const on=x===b;x.setAttribute('aria-pressed',on);x.setAttribute('aria-checked',on)})}
  else if(b.dataset.inc){const id=b.dataset.inc,[,,,,mn,mx]=FD[id];S.p[id]=clamp(Math.round(((+S.p[id]||0)+ +b.dataset.d)*100)/100,mn,mx);if(['poids','age'].includes(id))S.p.tdeeReel=0;save();b.parentElement.querySelector('input').value=S.p[id]}
- else if(b.id==='bNext'){const er=checkStep();if(er){$('#bErr').textContent=er;return}if(S.bstep===VS().length-2){S.sample=false;S.bdone=1;S.p.plan=calc().rec;applyLieu(true);if(S.p.course!=='oui'&&S.run)S.run.on=true}go(S.bstep+1)}
+ else if(b.id==='bNext'){const er=checkStep();if(er){$('#bErr').textContent=er;return}if(S.bstep===VS().length-2){S.sample=false;S.bdone=1;if(!S.trial0)S.trial0=TODAY;S.p.plan=calc().rec;applyLieu(true);if(S.p.course!=='oui'&&S.run)S.run.on=true}go(S.bstep+1)}
  else if(b.id==='bPrev')go(S.bstep-1);
  else if(b.id==='bEdit')go(0);
  else if(b.id==='bGo')location.hash='diete';
@@ -1737,10 +1743,17 @@ const LEGAL={
  aff:['Publicité et liens affiliés',`<p>Les boutons « Voir sur Amazon » du Shop sont des liens affiliés : si tu achètes après avoir cliqué, Ushhh touche une petite commission, sans aucun surcoût pour toi. Ces liens sont toujours signalés par la mention « Publicité · liens affiliés ».</p><p>Les produits sont choisis parce que la créatrice les utilise ou les recommande, pas parce qu’une marque paie pour être présente. Si un jour un partenariat avec une marque est rémunéré, il sera indiqué clairement.</p>`],
  ed:['Éditeur et contact',`<p>Ushhh · Marbella, Espagne.</p><p>Contact : hello@ushhh.com</p>`]};
 let resetArm=false;
-function menuMain(){resetArm=false;$('#mTitle').textContent='Menu';$('#mBody').innerHTML=`<button class="mit" data-mv="compte"><span>Mon compte ushhh.<small>${AU?esc(AU.email||'Connectée'):'Crée ton compte : sauvegarde, carte membre, commandes rapides'}</small></span></button><button class="mit" data-mv="amb"><span>Ambiance de l’app<small>Couleurs : Nuit rose, Cerise, Poudre…</small></span></button>${Object.entries(LEGAL).map(([k,[t]])=>`<button class="mit" data-mv="${k}"><span>${t}</span></button>`).join('')}<button class="mit" data-mv="reset"><span>Réinitialiser mes données<small>Tout effacer et recommencer à zéro</small></span></button>`}
+function menuMain(){resetArm=false;$('#mTitle').textContent='Menu';$('#mBody').innerHTML=`<button class="mit" data-mv="compte"><span>Mon compte ushhh.<small>${AU?esc(AU.email||'Connectée'):'Crée ton compte : sauvegarde, carte membre, commandes rapides'}</small></span></button><button class="mit" data-mv="prem"><span>Premium et tarifs<small>${premShort()}</small></span></button><button class="mit" data-mv="amb"><span>Ambiance de l’app<small>Couleurs : Nuit rose, Cerise, Poudre…</small></span></button>${Object.entries(LEGAL).map(([k,[t]])=>`<button class="mit" data-mv="${k}"><span>${t}</span></button>`).join('')}<button class="mit" data-mv="reset"><span>Réinitialiser mes données<small>Tout effacer et recommencer à zéro</small></span></button>`}
 function menuView(k){const B=$('#mBody');const back='<button class="mback" data-mv="main">‹ Retour</button>';
  if(k==='main')return menuMain();
  if(k==='compte'){$('#mTitle').textContent='Mon compte';B.innerHTML=back+'<div class="mbody acc" id="accB"></div>';accRender();return}
+ if(k==='prem'){$('#mTitle').textContent='Premium et tarifs';B.innerHTML=back+`<div class="mbody prem">${premStatusHTML()}
+<h3>Gratuit, pour toujours</h3><ul><li>Ton bilan : calories, macros, eau</li><li>Le journal alimentaire et les pesées</li><li>Ta carte membre et tes points</li><li>La boutique ushhh.</li></ul>
+<h3>Premium</h3><ul><li>Tes plans diète sur mesure, avec recettes et liste de courses</li><li>Le programme sport 7 jours et le Pilates guidé</li><li>Le recalibrage automatique de tes calories sur tes vrais chiffres</li><li>Le suivi de cycle avancé</li></ul>
+<div class="prices"><div><b>7,99 €</b><small>par mois</small></div><div class="best"><span>–48 %</span><b>49,99 €</b><small>par an, soit 4,17 €/mois</small></div></div>
+<div class="fond"><b>Offre Fondatrice · ${PREM.founders} places</b><br>Les ${PREM.founders} premiers abonnés gardent <b>3,99 €/mois</b> ou <b>29,99 €/an</b> à vie, tant que l’abonnement reste actif.</div>
+<h3>Comment ça se passe</h3><p class="small"><b>${PREM.trial} jours de Premium offerts</b> dès la fin de ton bilan, sans carte bancaire : rien n’est prélevé automatiquement. À la fin de l’essai, tu choisis : continuer en Premium, ou garder la version gratuite. Tes données restent dans tous les cas.</p>
+<p class="small mut">Prix TTC. Abonnement sans engagement, résiliable à tout moment en un geste ; il se renouvelle automatiquement à la fin de chaque période tant que tu ne l’as pas résilié. ${PREM.live?'':'<b>Pendant le lancement, Premium reste offert à tout le monde.</b> Les abonnements ouvriront en janvier 2027 ; tu seras prévenue dans l’app avant tout changement.'}</p></div>`;return}
  if(k==='pts'){$('#mTitle').textContent='Ta carte membre';B.innerHTML=back+`<div class="mbody">
 <p><b>Ta carte ushhh. récompense la régularité.</b> Pas besoin d’être parfaite : il suffit de revenir.</p>
 <h3 style="margin:18px 0 6px">Comment gagner des points</h3>
@@ -1756,13 +1769,23 @@ function menuView(k){const B=$('#mBody');const back='<button class="mback" data-
  if(k==='amb'){$('#mTitle').textContent='Ambiance';B.innerHTML=back+'<div class="mbody"><p>Touche une ambiance : toute l’app change tout de suite.</p><div class="pals" id="mPal"></div></div>';renderPal();return}
  if(k==='reset'){$('#mTitle').textContent='Réinitialiser';B.innerHTML=back+'<div class="mbody"><p>Ça efface <b>tout</b> sur ce téléphone : ton bilan, tes pesées, ton journal, tes séances, ta routine compléments et ta photo de profil. L’application repartira de zéro avec « Faisons connaissance ».</p><p>Cette action est définitive.</p></div><button class="dang" id="mReset">Tout effacer</button>';return}
  const [t,h]=LEGAL[k];$('#mTitle').textContent=t;B.innerHTML=back+`<div class="mbody">${h}<p class="small mut">Dernière mise à jour : décembre 2026.</p></div>`}
-function menuOpen(k){$('#menuSh').hidden=false;document.body.style.overflow='hidden';k==='legal'?menuView('cgu'):k==='compte'?menuView('compte'):k==='pts'?menuView('pts'):menuMain()}
+function menuOpen(k){$('#menuSh').hidden=false;document.body.style.overflow='hidden';k==='legal'?menuView('cgu'):k==='compte'?menuView('compte'):k==='pts'?menuView('pts'):k==='prem'?menuView('prem'):menuMain()}
 function menuClose(){$('#menuSh').hidden=true;document.body.style.overflow=''}
 document.addEventListener('click',e=>{const m=e.target.closest('[data-menu]');if(m){e.preventDefault();menuOpen(m.dataset.menu);return}
  const v=e.target.closest('[data-mv]');if(v){menuView(v.dataset.mv);$('#menuSh .mbox').scrollTop=0;return}
  if(e.target.id==='mClose'||e.target.id==='menuSh'){menuClose();return}
  if(e.target.id==='mReset'){if(!resetArm){resetArm=true;e.target.textContent='Touche encore pour confirmer';return}try{localStorage.removeItem(KEY)}catch(err){}location.hash='bilan';location.reload()}});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('#menuSh').hidden)menuClose()});
+
+/* ---------- Premium : essai + tarifs (paiement pas encore actif) ---------- */
+const PREM={live:false,trial:14,founders:20};
+if(S.bdone&&!S.trial0){S.trial0=TODAY;try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+function trialLeft(){if(!S.trial0)return null;const d=Math.round((pd(TODAY)-pd(S.trial0))/864e5);return Math.max(0,PREM.trial-d)}
+function premShort(){const t=trialLeft();if(t===null)return'14 jours offerts après ton bilan, puis dès 4,17 €/mois';if(t>0)return'Essai offert : encore '+t+' jour'+(t>1?'s':'');return PREM.live?'Essai terminé · dès 4,17 €/mois':'Offert pendant le lancement'}
+function premStatusHTML(){const t=trialLeft();const tx=t===null?'Fais ton bilan pour démarrer tes <b>'+PREM.trial+' jours de Premium offerts</b>.':t>0?'Ton essai Premium : <b>encore '+t+' jour'+(t>1?'s':'')+'</b> sur '+PREM.trial+'.':(PREM.live?'Ton essai Premium est terminé.':'Ton essai est terminé, mais <b>Premium reste offert pendant le lancement</b>.');const pc=t===null?0:Math.round((PREM.trial-t)/PREM.trial*100);return`<div class="pstat"><p>${tx}</p>${t!==null?`<div class="mc-bar"><i style="width:${Math.max(3,pc)}%"></i></div>`:''}</div>`}
+function premNoteHTML(){const t=trialLeft();return`<div class="pnote"><b>${t===null||t>=PREM.trial?`Tes ${PREM.trial} jours de Premium commencent maintenant.`:t>0?`Ton essai Premium : encore ${t} jour${t>1?'s':''}.`:(PREM.live?'Ton essai Premium est terminé.':'Premium reste offert pendant le lancement.')}</b> Plans sur mesure, recettes, programme sport et Pilates : tout est ouvert, sans carte bancaire. Ensuite, tu gardes l’essentiel gratuitement, ou tu continues Premium dès 4,17 €/mois. <button class="lk" data-menu="prem">Voir les tarifs</button></div>`}
+function premBanHTML(){const t=trialLeft();if(t===null||t>3)return'';try{if(localStorage.getItem('ushhh.pban')===TODAY)return''}catch(e){}const tx=t>0?`Ton essai Premium se termine dans ${t} jour${t>1?'s':''}.`:'Ton essai Premium est terminé.';return`<div class="banner"><span>${tx} ${PREM.live?'Continue dès 4,17 €/mois, ou garde la version gratuite.':'Pendant le lancement, Premium reste offert.'}</span><button data-menu="prem">Voir</button><button class="lk" id="pBanX" aria-label="Masquer">×</button></div>`}
+document.addEventListener('click',e=>{if(e.target.id==='pBanX'){try{localStorage.setItem('ushhh.pban',TODAY)}catch(err){}const b=e.target.closest('.banner');b&&b.remove()}});
 /* ---------- Compte ushhh. + carte membre ---------- */
 const SB_URL='https://qlpkkhxchopvrmmjvbnw.supabase.co',SB_KEY='sb_publishable_sOyIjSE4cuTZHSAjEqrjeQ_rK-a78Er',AKEY='ushhh.auth',MKEY='ushhh.mem';
 let AU=null,MEM=null,ACC={st:'mail',email:'',t0:0,busy:false,msg:'',bad:false,delArm:false};
@@ -1773,7 +1796,7 @@ async function sbAuth(path,body,tok){let r;try{r=await fetch(SB_URL+'/auth/v1/'+
 function auSet(j){const u=j.user||{};AU={at:j.access_token,rt:j.refresh_token,exp:Date.now()+((j.expires_in||3600)-90)*1000,uid:u.id||(AU&&AU.uid),email:u.email||(AU&&AU.email)};auSave()}
 async function auToken(){if(!AU)return null;if(Date.now()<AU.exp)return AU.at;try{auSet(await sbAuth('token?grant_type=refresh_token',{refresh_token:AU.rt}));return AU.at}catch(e){if(e.status>=400&&e.status<500){AU=null;MEM=null;auSave()}return null}}
 async function sbRest(path,opt){opt=opt||{};const t=await auToken();if(!t)throw new Error('Session expirée : reconnecte-toi.');let r;try{r=await fetch(SB_URL+'/rest/v1/'+path,{method:opt.method||'GET',body:opt.body,headers:{apikey:SB_KEY,Authorization:'Bearer '+t,'Content-Type':'application/json',Prefer:'return=representation'}})}catch(e){throw new Error(sbErr(0))}const tx=await r.text();let j=null;try{j=tx?JSON.parse(tx):null}catch(e){}if(!r.ok)throw new Error(sbErr(r.status,j));return j}
-const isBlank=x=>!x||!x.bdone||x.sample;
+const isBlank=x=>{if(!x)return true;const n=o=>Object.keys(o||{}).length;return !(x.bdone||n(x.j)||n(x.dn)||(!x.sample&&(x.w||[]).length)||((x.p||{}).prenom||'').trim())};
 const DKEY=/^\d{4}-\d\d-\d\d/;
 function mergeS(a,b){const nw=(b._t||0)>(a._t||0)?b:a,od=nw===a?b:a,o=JSON.parse(JSON.stringify(nw));
  for(const k of Object.keys(od)){const x=od[k],y=nw[k];if(x&&typeof x==='object'&&!Array.isArray(x)&&(!y||typeof y==='object')){const ks=Object.keys(x);if(ks.length&&ks.every(q=>DKEY.test(q)))o[k]=Object.assign({},x,y||{})}}
@@ -1802,7 +1825,7 @@ function cardHTML(){const on=!!(AU&&MEM),pts=on?MEM.pts:0,nm=(S.p.prenom||'').tr
  <div class="mc-b"><div class="mc-top"><span class="mc-lv">Mes points</span><span class="mc-lv">${L.n}</span></div>
  <div><div class="mc-pts"><b>${pts}</b><small>points</small></div><div class="mc-bar" style="margin-top:10px"><i style="width:${Math.max(3,pc)}%"></i></div><small>${N?`Encore ${N.min-pts} points pour le niveau ${N.n}.`:'Tu as atteint le niveau maximal.'}</small></div>
  <small class="mc-perk">${on?L.perk:'Crée ton compte pour activer ta carte et commencer à gagner des points.'}</small><i class="mc-sh"></i></div></div></div>
- <p class="mc-hint">Fais glisser ou touche la carte pour la retourner · <button class="lk" data-menu="pts" style="min-height:0;padding:0">Comment ça marche ?</button></p>
+ <p class="mc-hint"><button class="ppill" data-menu="prem">${premShort()}</button></p><p class="mc-hint">Fais glisser ou touche la carte pour la retourner · <button class="lk" data-menu="pts" style="min-height:0;padding:0">Comment ça marche ?</button></p>
  ${on?'':`<div class="mc-cta"><p><b>Crée ton compte ushhh.</b> Tes progrès sauvegardés, tes commandes plus rapides et ta carte membre activée. Pas de mot de passe : juste un code par e-mail.</p><button class="pri" data-menu="compte">Créer mon compte</button></div>`}
  <h2 style="margin:10px 0 0">${nm?esc(nm):'Mon profil'}</h2>`}
 function cardInit(){const c=$('#mCard');if(!c)return;let ry=0,rx=0,x0=null,y0=0,r0=0,mv=false;
