@@ -344,6 +344,14 @@ details{margin-top:14px}summary{cursor:pointer;font-weight:600;min-height:44px;d
 .sec{margin-top:16px;background:var(--card);border-radius:18px;padding:0 14px}.sec>summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:16px 2px}
 .sec>summary::-webkit-details-marker{display:none}.sec>summary::after{content:'›';font-size:24px;line-height:1;transition:transform .2s;color:#ff4f7b}.sec[open]>summary::after{transform:rotate(90deg)}
 .sec>summary span{display:flex;flex-direction:column;gap:2px}.sec>summary b{font-family:Fredoka,sans-serif;font-size:20px}.sec>summary small{font-size:13px;color:var(--mut)}
+.sec.ph{padding:0;overflow:hidden;border:2px solid var(--c)}
+.sec.ph>*:not(summary){margin-left:14px;margin-right:14px}
+.sec.ph>summary{position:relative;padding:0;display:block}
+.sec.ph>summary img{display:block;width:100%;aspect-ratio:16/7;object-fit:cover}
+.sec.ph>summary span{display:flex;background:color-mix(in srgb,var(--c) 14%,#0a0a0c);border-top:3px solid var(--c);padding:12px 60px 12px 16px}
+.sec.ph>summary b{color:#fff}.sec.ph>summary small{color:#d8d4d0}
+.sec.ph>summary::after{position:absolute;right:14px;bottom:18px;width:34px;height:34px;border-radius:50%;background:var(--c);color:#0a0a0c;display:flex;align-items:center;justify-content:center}
+.sec.ph[open]>summary{margin-bottom:12px}
 .sec[open]{padding-bottom:14px}.sec .card{background:var(--bg)}.sec .card.rec{background:#ff4f7b}
 .wkh{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:8px}.wkh b{font-family:Fredoka,sans-serif;font-size:17px}.wkh button{min-height:34px;padding:4px 12px;font-size:13px;border-radius:99px}
 .calg.wk .cd{aspect-ratio:auto;min-height:54px}.calg.wk .cd.sel{outline:3px solid #ff4f7b;outline-offset:2px}.calg.wk .cd.td:not(.sel){box-shadow:none}.calm{margin-top:14px;padding-top:12px;border-top:1px solid var(--line)}
@@ -380,25 +388,21 @@ details{margin-top:14px}summary{cursor:pointer;font-weight:600;min-height:44px;d
 <div class="card cal" id="sCal"></div>
 <p class="mut" id="sSub"></p>
 <div class="card">
- <div style="display:flex;gap:14px;flex-wrap:wrap;align-items:center;justify-content:space-between">
-  <div class="days" id="sDays" hidden></div>
-  <div style="display:flex;gap:10px;flex-wrap:wrap"><div class="seg" id="sMode"></div><div class="seg" id="sLvl"></div></div>
- </div>
+ <div style="display:none"><div class="days" id="sDays"></div><div class="seg" id="sMode"></div><div class="seg" id="sLvl"></div></div>
  <details><summary>Comment la charge progresse</summary><p class="small" style="margin:8px 0 0">Les séries se notent sur la date d’aujourd’hui. Double progression : quand toutes tes séries atteignent le haut de la fourchette de répétitions, la charge monte à la séance suivante.</p></details>
  <details><summary>Mon matériel (le programme s’adapte)</summary><div class="eq ck" id="sEq" style="margin-top:8px"></div><p class="note" id="sEqNote"></p></details>
 </div>
 <div id="sList"></div>
-<details class="sec" id="secAbs"><summary><span><b>Abdos du jour</b><small id="absSum"></small></span></summary>
+<details class="sec ph" id="secAbs" style="--c:#ff4f7b"><summary><img src="img/sec_abs.jpg" alt="" loading="lazy"><span><b>Abdos du jour</b><small id="absSum"></small></span></summary>
 <div id="sAbs"></div></details>
-<details class="sec"><summary><span><b>Élastiques</b><small id="elaSum"></small></span></summary>
+<details class="sec ph" style="--c:#22c7bb"><summary><img src="img/sec_ela.jpg" alt="" loading="lazy"><span><b>Élastiques</b><small id="elaSum"></small></span></summary>
 <p class="mut">Des séances courtes en plus de ta séance, avec un élastique long ou un mini-band. La séance conseillée pour aujourd’hui est en rose.</p>
 <div class="pil" id="sEla"></div></details>
-<details class="sec" id="secRun"><summary><span><b>Apprendre à courir</b><small id="runSum"></small></span></summary><div id="sRun"></div></details>
-<details class="sec"><summary><span><b>Pilates guidé</b><small id="pilSum"></small></span></summary>
-<div class="hero" style="margin-top:10px"><img src="img/ex/pilates2.jpg" alt="Pilates au sol" loading="lazy"><span>Pilates, sur ton tapis.</span></div>
+<details class="sec ph" id="secRun" style="--c:#2ee59d"><summary><img src="img/sec_run.jpg" alt="" loading="lazy"><span><b>Apprendre à courir</b><small id="runSum"></small></span></summary><div id="sRun"></div></details>
+<details class="sec ph" style="--c:#8b7cff"><summary><img src="img/sec_pil.jpg" alt="" loading="lazy"><span><b>Pilates guidé</b><small id="pilSum"></small></span></summary>
 <p class="mut">Sur tapis, minuté pas à pas. La séance en rose est ton retour au calme conseillé aujourd’hui.</p>
 <div class="pil" id="sPil"></div></details>
-<details class="sec"><summary><span><b>Corde à sauter guidée</b><small>3 séances minutées</small></span></summary>
+<details class="sec ph" style="--c:#ffd23f"><summary><img src="img/sec_rope.jpg" alt="" loading="lazy"><span><b>Corde à sauter guidée</b><small>3 séances minutées</small></span></summary>
 <p class="mut">Minutée pas à pas, comme le Pilates. Pas de corde ? Fais les mêmes mouvements en mimant la corde : le cardio est presque le même. Saute sur un sol amorti, avec des baskets, et commence par la séance découverte : mollets et tendons d’Achille s’habituent en 2 à 3 semaines.</p>
 <div class="pil" id="sRope"></div></details>
 </div></section>
