@@ -285,7 +285,7 @@ section.v{display:none;padding:22px 0 40px}section.v.on{display:block}
 <nav class="tabs" aria-label="Sections">
 <a href="#aujourdhui" data-g="aujourdhui"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Aujourd’hui</a>
 <a href="#sport" data-g="sport"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 12h20M5 8v8M8 6v12M16 6v12M19 8v8"/></svg>Bouger</a>
-<a href="#scan" data-g="scan" class="scanb" aria-label="Ushhh Scan"><span class="scc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 8V5a1 1 0 0 1 1-1h3M16 4h3a1 1 0 0 1 1 1v3M20 16v3a1 1 0 0 1-1 1h-3M8 20H5a1 1 0 0 1-1-1v-3M7 8v8M10 8v8M13 8v8M17 8v8"/></svg></span>Scan</a>
+<a href="#shop" data-g="shop" class="scanb" aria-label="Shop ushhh."><span class="scc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M5 8h14l-1.2 11.2a1 1 0 0 1-1 .8H7.2a1 1 0 0 1-1-.8z"/><path d="M9 8V6.5a3 3 0 0 1 6 0V8"/></svg></span>Shop</a>
 <a href="#diete" data-g="diete"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 11h16a8 8 0 0 1-16 0zM12 3c0 3 3 3 3 6"/></svg>Manger</a>
 <a href="#progres" data-g="progres"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>Moi</a>
 </nav>
@@ -466,6 +466,16 @@ details{margin-top:14px}summary{cursor:pointer;font-weight:600;min-height:44px;d
 <section class="v" id="v-courses"><div class="wrap">
 <nav class="seg" aria-label="Manger"><a href="#diete">Plan</a><a href="#recettes">Recettes</a><a href="#journal">Journal</a><a href="#courses" class="on">Courses</a></nav>
 <h1>Courses</h1>
+<details class="scanbox" id="scanBox"><summary class="scsum"><span class="scico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 8V5a1 1 0 0 1 1-1h3M16 4h3a1 1 0 0 1 1 1v3M20 16v3a1 1 0 0 1-1 1h-3M8 20H5a1 1 0 0 1-1-1v-3M7 8v8M10 8v8M13 8v8M17 8v8"/></svg></span><span class="sctx"><b><i>U</i>shhh Scan</b><small>Au magasin, scanne un produit : tu sais tout de suite s’il colle à ton objectif.</small></span><span class="scchev">›</span></summary><div class="card">
+ <div class="vf" id="scVF"><video id="scV" playsinline muted autoplay></video><div class="fr"></div><p id="scMsg">Vise le code-barres, il se lit tout seul.</p></div>
+ <div class="scrow"><button class="pri" id="scGo">Ouvrir la caméra</button><button id="scStopB" hidden>Arrêter</button></div>
+ <form id="scForm" autocomplete="off"><input id="scCode" inputmode="numeric" pattern="[0-9]*" placeholder="ou tape les chiffres du code-barres" aria-label="Code-barres"><button>Chercher</button></form>
+</div>
+<div id="scRes" class="scres" aria-live="polite"></div>
+<h3 style="margin-top:22px">Derniers scans</h3><div id="scHist" class="schist"></div>
+<p class="note" style="margin-top:16px">Données produits : Open Food Facts, base ouverte et collaborative (licence ODbL). Un produit introuvable n’est pas encore dans la base. La note Ushhh est calculée par l’app à partir de ces données et de ton objectif : c’est un repère, pas un avis médical.</p>
+</details>
+<h2 style="margin:22px 0 0;font-size:20px">Ta liste</h2>
 <div class="card" id="dShop" style="margin-top:12px"></div>
 </div></section>
 <section class="v" id="v-journal"><div class="wrap">
@@ -651,18 +661,7 @@ nav.tabs a.scanb[aria-current=page]{background:transparent}nav.tabs a.scanb[aria
 .schist button{display:flex;align-items:center;gap:10px;width:100%;text-align:left;background:var(--card);border:0;border-radius:14px;padding:8px 12px;margin-top:8px;min-height:52px}
 .schist i{flex:0 0 34px;height:34px;border-radius:50%;display:grid;place-items:center;font:700 14px Fredoka,sans-serif;font-style:normal;color:#0a0a0c}.schist span{flex:1}
 </style>
-<section class="v" id="v-scan"><div class="wrap">
-<h1 style="margin-top:8px"><span style="color:var(--blue)">U</span>shhh Scan</h1>
-<p class="mut">Au magasin, scanne le code-barres d’un produit : tu vois tout de suite s’il est bien composé et s’il colle à ton objectif.</p>
-<div class="card">
- <div class="vf" id="scVF"><video id="scV" playsinline muted autoplay></video><div class="fr"></div><p id="scMsg">Vise le code-barres, il se lit tout seul.</p></div>
- <div class="scrow"><button class="pri" id="scGo">Ouvrir la caméra</button><button id="scStopB" hidden>Arrêter</button></div>
- <form id="scForm" autocomplete="off"><input id="scCode" inputmode="numeric" pattern="[0-9]*" placeholder="ou tape les chiffres du code-barres" aria-label="Code-barres"><button>Chercher</button></form>
-</div>
-<div id="scRes" class="scres" aria-live="polite"></div>
-<h3 style="margin-top:22px">Derniers scans</h3><div id="scHist" class="schist"></div>
-<p class="note" style="margin-top:16px">Données produits : Open Food Facts, base ouverte et collaborative (licence ODbL). Un produit introuvable n’est pas encore dans la base. La note Ushhh est calculée par l’app à partir de ces données et de ton objectif : c’est un repère, pas un avis médical.</p>
-</div></section>
+<section class="v" id="v-scan"><div class="wrap"></div></section>
 <section class="v" id="v-progres"><div class="wrap">
 <div class="mrow"><nav class="seg" aria-label="Moi"><a href="#progres" class="on">Progrès</a><a href="#bilan">Mon bilan</a></nav><button class="burg" data-menu="main" aria-label="Menu : compte, confidentialité, réinitialiser">☰</button></div>
 <div class="card prof" id="pProf"></div>
@@ -678,15 +677,14 @@ nav.tabs a.scanb[aria-current=page]{background:transparent}nav.tabs a.scanb[aria
 </div>
 </div></section>
 <section class="v" id="v-shop"><div class="wrap">
-<nav class="seg" aria-label="Manger"><a href="#diete">Plan</a><a href="#recettes">Recettes</a><a href="#journal">Journal</a><a href="#courses">Courses</a></nav>
-<div class="shead"><img src="img/coach.jpg" alt=""><div><h1>Mon Shop</h1><p class="mut" id="shopSub">Les compléments que je prends et que je conseille. Rien de plus.</p></div></div>
-<div class="stog" role="tablist" aria-label="Shop"><button type="button" role="tab" data-st="supp" aria-selected="true">Compléments</button><button type="button" role="tab" data-st="coll" aria-selected="false">Collection Ushhh</button></div>
-<div id="shopSupp">
+<div class="shead"><img src="img/coach.jpg" alt=""><div><h1>Mon Shop</h1><p class="mut" id="shopSub">Tasses, gourdes et vêtements Ushhh.</p></div></div>
+<div class="stog" role="tablist" aria-label="Shop"><button type="button" role="tab" data-st="coll" aria-selected="true">Collection Ushhh</button><button type="button" role="tab" data-st="supp" aria-selected="false">Compléments</button></div>
+<div id="shopSupp" hidden>
 <details class="publ"><summary>Publicité · liens affiliés ⓘ</summary><p>Si tu achètes via ces liens, je touche une petite commission, sans surcoût pour toi. Je ne recommande que ce que j’utilise. <button class="lk" data-menu="legal" style="background:none;border:0;color:inherit;text-decoration:underline;padding:0">En savoir plus</button></p></details>
 <div id="shopOut"></div>
 <div class="card small mut" style="margin-top:16px"><b>Ce n’est pas un avis médical.</b> Mon expérience personnelle, pas celle d’une nutritionniste. Les compléments ne remplacent pas une alimentation variée. Demande l’avis de ton médecin si tu es enceinte ou allaites, si tu prends un traitement ou si tu as un problème de santé. Respecte la dose indiquée sur l’emballage.</div>
 </div>
-<div id="shopColl" hidden></div>
+<div id="shopColl"></div>
 </div></section>
 <footer class="wrap" style="padding:24px 18px 40px;font-size:14px;color:var(--mut)">
 <a class="sitebtn" href="https://shop.ushhh.com" target="_blank" rel="noopener"><small>Le site officiel de la marque</small><b>shop.ushhh.com</b><span>Toute la collection ushhh. ›</span></a>
@@ -2177,12 +2175,13 @@ function renderShop(){$('#shopOut').innerHTML=`
 /* ---------- Navigation ---------- */
 const VIEWS=['aujourdhui','bilan','diete','recettes','courses','journal','sport','progres','scan','shop'];
 function route(){
+ if(location.hash==='#scan'){history.replaceState(null,'','#courses')}
  const v=VIEWS.includes(location.hash.slice(1))?location.hash.slice(1):'aujourdhui';
  VIEWS.forEach(x=>$('#v-'+x).classList.toggle('on',x===v));
  $('#sosBtn').style.display=v==='bilan'?'none':'';document.body.classList.toggle('shopmode',v==='shop');
- const G={journal:'diete',recettes:'diete',courses:'diete',bilan:'progres',shop:'diete'}[v]||v;document.querySelectorAll('nav.tabs a').forEach(a=>{if(a.dataset.g===G)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
- if(v!=='scan')scStop();if(v==='scan')renderScanHist();
- if(v==='aujourdhui')renderToday();if(v==='bilan')renderBilanForm();if(v==='diete'||v==='courses')renderDiet();if(v==='recettes')renderRecettes();if(v==='journal'){if(!$('#jDate').value)$('#jDate').value=TODAY;renderJournal()}if(v==='sport')renderSport();if(v==='progres')renderProg();if(v==='shop')renderShop();
+ const G={journal:'diete',recettes:'diete',courses:'diete',bilan:'progres'}[v]||v;document.querySelectorAll('nav.tabs a').forEach(a=>{if(a.dataset.g===G)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
+ if(v!=='courses')scStop();if(v==='courses')renderScanHist();
+ if(v==='aujourdhui')renderToday();if(v==='bilan')renderBilanForm();if(v==='diete'||v==='courses')renderDiet();if(v==='recettes')renderRecettes();if(v==='journal'){if(!$('#jDate').value)$('#jDate').value=TODAY;renderJournal()}if(v==='sport')renderSport();if(v==='progres')renderProg();if(v==='shop'){renderShop();if(!$('#shopColl').hidden&&typeof renderColl==='function')renderColl()}
  renderToday();window.scrollTo(0,0);
 }
 
@@ -2250,7 +2249,7 @@ const TOUR=[
  ['sport','#fullGo','Ta séance guidée','Échauffement, exercices, abdos, cardio et retour au calme s’enchaînent tout seuls, avec les minuteurs.'],
  ['sport','#sList .ex','Chaque exercice','Vidéo de démonstration, séries, repos, et des cases pour noter tes poids : l’app te dit quand augmenter.'],
  ['sport','details:has(#sEq)','Ton matériel','Dis ce que tu as chez toi ou à la salle : les exercices s’adaptent.'],
- ['scan','#scGo','Scan','Ouvre la caméra et vise le code-barres d’un produit : l’app te dit s’il colle à ton objectif.'],
+ ['courses','#scGo','Scan','Dans Manger › Courses : ouvre la caméra et vise le code-barres d’un produit, l’app te dit s’il colle à ton objectif.'],
  ['diete','#v-diete nav.seg','Manger · 4 pages','Plan (tes menus), Recettes, Journal (ce que tu manges vraiment) et Courses (ta liste et tes Tupperware).'],
  ['diete','.shopglow','Le ushhh. shop','Compléments, mugs, gourdes, vêtements, sacs.'],
  ['diete','#dMeth','Ta diète','La méthode que tu suis. « Changer » pour en prendre une autre.'],
@@ -2370,5 +2369,10 @@ document.addEventListener('click',function(e){var b=e.target.closest('[data-msz]
 <style>
 .mc-phys{border:1.5px dashed rgba(255,79,123,.55);border-radius:16px;padding:14px 16px;margin:6px 0 14px;text-align:center}.mc-phys b{display:block;font-size:16px;margin:6px 0 4px}.mc-phys p{margin:0 0 10px;font-size:14px;color:var(--mut)}.mc-soon{display:inline-block;font-size:11px;letter-spacing:.08em;text-transform:uppercase;background:#ff4f7b;color:#fff;border-radius:99px;padding:3px 10px;font-weight:700}.mc-cta .lnk{background:none!important;border:0!important;box-shadow:none!important;width:auto!important;min-height:36px;padding:0!important;font-size:14px;font-weight:500;text-decoration:underline;color:var(--ink)!important}.mc-physb{width:100%;min-height:44px;border-radius:99px;border:1px solid var(--line);background:none;color:var(--mut);font-weight:600;opacity:.7;cursor:not-allowed}
 </style>
+<style>.scanbox{border:1px solid var(--line);border-radius:18px;padding:4px 14px 14px;margin:12px 0 6px;background:var(--card)}.scanbox .card{margin-top:8px}</style>
+<script>
+(function(){var d=document.getElementById('scanBox');if(!d)return;d.addEventListener('toggle',function(){try{if(d.open){if(typeof renderScanHist==='function')renderScanHist();var g=document.getElementById('scGo');if(g&&!document.getElementById('scStopB').offsetParent)g.click()}else if(typeof scStop==='function')scStop()}catch(e){}})})();
+</script>
+<style>.scanbox{border:1.5px solid var(--blue);border-radius:20px;margin:14px 0 6px;background:var(--card);padding:0}.scanbox[open]{padding-bottom:14px}.scsum{list-style:none;display:flex;align-items:center;gap:14px;padding:16px;cursor:pointer}.scsum::-webkit-details-marker{display:none}.scico{width:52px;height:52px;flex:none;border-radius:50%;background:var(--blue);color:var(--on);display:grid;place-items:center}.scico svg{width:26px;height:26px}.sctx{flex:1;min-width:0}.sctx b{display:block;font-size:26px;line-height:1.1;letter-spacing:-.01em}.sctx b i{font-style:normal;color:var(--blue)}.sctx small{display:block;color:var(--mut);font-size:13.5px;margin-top:4px}.scchev{font-size:28px;color:var(--mut);transition:transform .2s}.scanbox[open] .scchev{transform:rotate(90deg)}.scanbox>.card,.scanbox>h3,.scanbox>div,.scanbox>p{margin-left:14px;margin-right:14px}</style>
 </body>
 </html>
