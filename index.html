@@ -955,7 +955,7 @@ const typeTxt={H:'jour haut en glucides',M:'jour moyen',B:'jour bas en glucides'
 function renderToday(){try{renderSuppToday()}catch(e){}
 
  const A=adjusted(TODAY),e=eaten(TODAY)||{k:0,P:0,G:0,L:0},i=wi(TODAY),D=EX[dayKey(i)];
- $('#tBan').innerHTML=S.bdone?premBanHTML():`<div class="banner"><span>Les chiffres affichés sont un exemple. Fais ton bilan en 2 minutes pour avoir ton plan.</span><button id="tGoB">Faire mon bilan</button></div>`;const gb=$('#tGoB');if(gb)gb.onclick=()=>{S.bstep=0;save();location.hash='bilan'};
+ $('#tBan').innerHTML=(S.trialNew&&trialLeft()===PREM.trial?`<div class="banner"><span><b>Ton essai Premium de ${PREM.trial} jours commence aujourd’hui.</b> Tout est ouvert jusqu’au ${new Date(pd(S.trial0).getTime()+PREM.trial*864e5).toLocaleDateString('fr-FR',{day:'numeric',month:'long'})}. Tu seras prévenue 3 jours avant la fin.</span><button data-menu="prem">Voir</button></div>`:'')+(S.bdone?premBanHTML():`<div class="banner"><span>Les chiffres affichés sont un exemple. Fais ton bilan en 2 minutes pour avoir ton plan.</span><button id="tGoB">Faire mon bilan</button></div>`);const gb=$('#tGoB');if(gb)gb.onclick=()=>{S.bstep=0;save();location.hash='bilan'};
  $('#tTitle').textContent=(S.p.prenom?S.p.prenom+', ':'')+JOURS[i].toLowerCase()+' : '+D.t.toLowerCase();
  $('#tSub').textContent=pd(TODAY).toLocaleDateString('fr-FR',{day:'numeric',month:'long'})+' · plan « '+PLANS[S.p.plan].n+' »'+(S.p.plan==='C'?' · '+typeTxt[A.t]:'');
  const left=A.k-e.k,frac=clamp(e.k/A.k,0,1),C=2*Math.PI*50;
@@ -1907,11 +1907,11 @@ function menuView(k){if(/^tg-/.test(k))return tgView(k.slice(3));const B=$('#mBo
  if(k==='pstart'){$('#mTitle').textContent='Date de début du sport';B.innerHTML=back+`<div class="mbody">${startPickHTML(false)}</div>`;return}
  if(k==='compte'){$('#mTitle').textContent='Mon compte';B.innerHTML=back+'<div class="mbody acc" id="accB"></div>';accRender();return}
  if(k==='prem'){$('#mTitle').textContent='Premium et tarifs';B.innerHTML=back+`<div class="mbody prem">${premStatusHTML()}
-<h3>Gratuit, pour toujours</h3><ul><li>Ton bilan : calories, macros, eau</li><li>Le journal alimentaire et les pesées</li><li>Ta carte membre et tes points</li><li>La boutique ushhh.</li></ul>
-<h3>Premium</h3><ul><li>Tes plans diète sur mesure, avec recettes et liste de courses</li><li>Le programme sport 7 jours et le Pilates guidé</li><li>Le recalibrage automatique de tes calories sur tes vrais chiffres</li><li>Le suivi de cycle avancé</li></ul>
+<h3>Gratuit, pour toujours</h3><ul><li>La boutique ushhh.</li><li>Ta carte membre et tes points</li><li>Ton compte, ton bilan et tes pesées (onglet Moi)</li></ul>
+<h3>Premium</h3><ul><li>Ta page Aujourd’hui, ton journal alimentaire et ta liste de courses avec Ushhh Scan</li><li>Tes plans diète sur mesure, avec recettes et liste de courses</li><li>Le programme sport 7 jours et le Pilates guidé</li><li>Le recalibrage automatique de tes calories sur tes vrais chiffres</li><li>Le suivi de cycle avancé</li></ul>
 <div class="prices"><div><b>${eur(PREM.m)}</b><small>par mois</small></div><div class="best"><span>–${Math.round((1-PREM.y/(PREM.m*12))*100)} %</span><b>${eur(PREM.y)}</b><small>par an, soit ${PMo()}/mois</small></div></div>
 <div class="fond"><b>Offre Fondatrice · ${PREM.founders} places</b><br>Les ${PREM.founders} premiers abonnés gardent <b>${eur(PREM.fm)}/mois</b> ou <b>${eur(PREM.fy)}/an</b> à vie, tant que l’abonnement reste actif.</div>
-<h3>Comment ça se passe</h3><p class="small"><b>${PREM.trial} jours de Premium offerts</b> dès la fin de ton bilan, sans carte bancaire : rien n’est prélevé automatiquement. À la fin de l’essai, tu choisis : continuer en Premium, ou garder la version gratuite. Tes données restent dans tous les cas.</p>
+<h3>Comment ça se passe</h3><p class="small"><b>${PREM.trial} jours de Premium offerts</b> dès ta première ouverture de l’appli, sans carte bancaire : rien n’est prélevé automatiquement. Tu es prévenue 3 jours avant la fin. Ensuite, le programme sport, les menus, le journal et les courses passent sous cadenas jusqu’à ton abonnement ; le shop, ta carte membre et ton compte restent toujours ouverts. Tes données restent dans tous les cas.</p>
 <p class="small mut">Prix TTC. Abonnement sans engagement, résiliable à tout moment en un geste ; il se renouvelle automatiquement à la fin de chaque période tant que tu ne l’as pas résilié. ${PREM.live?'':'<b>Pendant le lancement, Premium reste offert à tout le monde.</b> Les abonnements ouvriront en janvier 2027 ; tu seras prévenue dans l’app avant tout changement.'}</p></div>`;return}
  if(k==='pts'){$('#mTitle').textContent='Ta carte membre';B.innerHTML=back+`<div class="mbody">
 <p><b>Ta carte ushhh. récompense la régularité.</b> Pas besoin d’être parfaite : il suffit de revenir.</p>
@@ -1951,9 +1951,13 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-ps],[data-
 document.addEventListener('change',e=>{if(e.target.id==='psDate'&&e.target.value)setStart(e.target.value)});
 /* ---------- Premium : essai + tarifs (paiement pas encore actif) ---------- */
 const PREM={live:false,trial:14,founders:10,m:8.99,y:69.99,fm:4.99,fy:39.99};const eur=v=>v.toFixed(2).replace('.',',')+' €';const PMo=()=>eur(Math.floor(PREM.y/12*100)/100);
-if(S.bdone&&!S.trial0){S.trial0=TODAY;try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+if(!S.trial0){S.trial0=TODAY;S.trialNew=1;try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+const LOCKV=['aujourdhui','sport','diete','recettes','journal','courses'];
+function premLocked(){try{if(new URLSearchParams(location.search).get('apercu')==='cadenas')return true}catch(e){}return PREM.live&&!S.sub&&trialLeft()===0}
+function lockCardHTML(){return`<div class="lockcard"><div class="lkico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="5" y="11" width="14" height="10" rx="2.5"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></div><h2>Ton essai Premium est terminé</h2><p>Tes données sont gardées, rien n’est perdu. Passe à Premium pour retrouver ton programme sport, tes menus, ton journal et tes courses.</p><div class="lkprice"><b>${eur(PREM.m)}</b> par mois · ou <b>${eur(PREM.y)}</b> par an</div><button class="pri" data-menu="prem">Passer à Premium</button><a class="lkshop" href="#shop">Aller au shop</a><p class="small mut">Le shop, ta carte membre et ton compte restent toujours ouverts.</p></div>`}
+function applyLock(v){const L=premLocked();document.body.classList.toggle('premlock',L);document.querySelectorAll('section.v').forEach(sec=>{const id=sec.id.slice(2);const on=L&&LOCKV.includes(id);sec.classList.toggle('islock',on);let c=sec.querySelector(':scope > .wrap > .lockcard');if(on&&!c){sec.querySelector(':scope > .wrap').insertAdjacentHTML('afterbegin',lockCardHTML())}})}
 function trialLeft(){if(!S.trial0)return null;const d=Math.round((pd(TODAY)-pd(S.trial0))/864e5);return Math.max(0,PREM.trial-d)}
-function premShort(){const t=trialLeft();if(t===null)return`14 jours offerts après ton bilan, puis dès ${PMo()}/mois`;if(t>0)return'Essai offert : encore '+t+' jour'+(t>1?'s':'');return PREM.live?`Essai terminé · dès ${PMo()}/mois`:'Offert pendant le lancement'}
+function premShort(){const t=trialLeft();if(t===null)return`14 jours offerts, puis dès ${PMo()}/mois`;if(t>0)return'Essai offert : encore '+t+' jour'+(t>1?'s':'');return PREM.live?`Essai terminé · dès ${PMo()}/mois`:'Offert pendant le lancement'}
 function premStatusHTML(){const t=trialLeft();const tx=t===null?'Fais ton bilan pour démarrer tes <b>'+PREM.trial+' jours de Premium offerts</b>.':t>0?'Ton essai Premium : <b>encore '+t+' jour'+(t>1?'s':'')+'</b> sur '+PREM.trial+'.':(PREM.live?'Ton essai Premium est terminé.':'Ton essai est terminé, mais <b>Premium reste offert pendant le lancement</b>.');const pc=t===null?0:Math.round((PREM.trial-t)/PREM.trial*100);return`<div class="pstat"><p>${tx}</p>${t!==null?`<div class="mc-bar"><i style="width:${Math.max(3,pc)}%"></i></div>`:''}</div>`}
 function premNoteHTML(){const t=trialLeft();return`<div class="pnote"><b>${t===null||t>=PREM.trial?`Tes ${PREM.trial} jours de Premium commencent maintenant.`:t>0?`Ton essai Premium : encore ${t} jour${t>1?'s':''}.`:(PREM.live?'Ton essai Premium est terminé.':'Premium reste offert pendant le lancement.')}</b> Plans sur mesure, recettes, programme sport et Pilates : tout est ouvert, sans carte bancaire. Ensuite, tu gardes l’essentiel gratuitement, ou tu continues Premium dès ${PMo()}/mois. <button class="lk" data-menu="prem">Voir les tarifs</button></div>`}
 function premBanHTML(){const t=trialLeft();if(t===null||t>3)return'';try{if(localStorage.getItem('ushhh.pban')===TODAY)return''}catch(e){}const tx=t>0?`Ton essai Premium se termine dans ${t} jour${t>1?'s':''}.`:'Ton essai Premium est terminé.';return`<div class="banner"><span>${tx} ${PREM.live?`Continue dès ${PMo()}/mois, ou garde la version gratuite.`:'Pendant le lancement, Premium reste offert.'}</span><button data-menu="prem">Voir</button><button class="lk" id="pBanX" aria-label="Masquer">×</button></div>`}
@@ -2182,7 +2186,7 @@ function route(){
  const G={journal:'diete',recettes:'diete',courses:'diete',bilan:'progres'}[v]||v;document.querySelectorAll('nav.tabs a').forEach(a=>{if(a.dataset.g===G)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
  if(v!=='courses')scStop();if(v==='courses')renderScanHist();
  if(v==='aujourdhui')renderToday();if(v==='bilan')renderBilanForm();if(v==='diete'||v==='courses')renderDiet();if(v==='recettes')renderRecettes();if(v==='journal'){if(!$('#jDate').value)$('#jDate').value=TODAY;renderJournal()}if(v==='sport')renderSport();if(v==='progres')renderProg();if(v==='shop'){renderShop();if(!$('#shopColl').hidden&&typeof renderColl==='function')renderColl()}
- renderToday();window.scrollTo(0,0);
+ renderToday();applyLock(v);window.scrollTo(0,0);
 }
 
 /* ---------- Ushhh Scan ---------- */
@@ -2374,5 +2378,14 @@ document.addEventListener('click',function(e){var b=e.target.closest('[data-msz]
 (function(){var d=document.getElementById('scanBox');if(!d)return;d.addEventListener('toggle',function(){try{if(d.open){if(typeof renderScanHist==='function')renderScanHist();var g=document.getElementById('scGo');if(g&&!document.getElementById('scStopB').offsetParent)g.click()}else if(typeof scStop==='function')scStop()}catch(e){}})})();
 </script>
 <style>.scanbox{border:1.5px solid var(--blue);border-radius:20px;margin:14px 0 6px;background:var(--card);padding:0}.scanbox[open]{padding-bottom:14px}.scsum{list-style:none;display:flex;align-items:center;gap:14px;padding:16px;cursor:pointer}.scsum::-webkit-details-marker{display:none}.scico{width:52px;height:52px;flex:none;border-radius:50%;background:var(--blue);color:var(--on);display:grid;place-items:center}.scico svg{width:26px;height:26px}.sctx{flex:1;min-width:0}.sctx b{display:block;font-size:26px;line-height:1.1;letter-spacing:-.01em}.sctx b i{font-style:normal;color:var(--blue)}.sctx small{display:block;color:var(--mut);font-size:13.5px;margin-top:4px}.scchev{font-size:28px;color:var(--mut);transition:transform .2s}.scanbox[open] .scchev{transform:rotate(90deg)}.scanbox>.card,.scanbox>h3,.scanbox>div,.scanbox>p{margin-left:14px;margin-right:14px}</style>
+<style>
+section.islock>.wrap>*:not(.lockcard){display:none!important}
+.lockcard{text-align:center;border:1.5px solid var(--blue);border-radius:22px;padding:26px 20px;margin:18px 0;background:var(--card)}
+.lockcard .lkico{width:64px;height:64px;margin:0 auto 10px;border-radius:50%;background:var(--blue);color:var(--on);display:grid;place-items:center}.lockcard .lkico svg{width:30px;height:30px}
+.lockcard h2{margin:6px 0 8px;font-size:22px}.lockcard p{margin:0 0 12px;color:var(--mut)}.lkprice{margin:6px 0 14px}.lockcard .pri{width:100%}
+.lkshop{display:block;margin:12px 0 10px;font-weight:600;color:var(--ink);text-decoration:underline}
+body.premlock nav.tabs a[data-g=aujourdhui],body.premlock nav.tabs a[data-g=sport],body.premlock nav.tabs a[data-g=diete]{position:relative}
+body.premlock nav.tabs a[data-g=aujourdhui]::after,body.premlock nav.tabs a[data-g=sport]::after,body.premlock nav.tabs a[data-g=diete]::after{content:"🔒";position:absolute;top:4px;right:18%;font-size:11px}
+</style>
 </body>
 </html>
