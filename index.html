@@ -2000,6 +2000,7 @@ function cardHTML(){const on=!!(AU&&MEM),pts=on?MEM.pts:0,nm=(S.p.prenom||'').tr
  <div><div class="mc-pts"><b>${pts}</b><small>points</small></div><div class="mc-bar" style="margin-top:10px"><i style="width:${Math.max(3,pc)}%"></i></div><small>${N?`Encore ${N.min-pts} points pour le niveau ${N.n}.`:'Tu as atteint le niveau maximal.'}</small></div>
  <small class="mc-perk">${on?L.perk:'Crée ton compte pour activer ta carte et commencer à gagner des points.'}</small><i class="mc-sh"></i></div></div></div>
  <p class="mc-hint"><button class="ppill" data-menu="prem">${premShort()}</button></p><p class="mc-hint">Fais glisser ou touche la carte pour la retourner · <button class="lk" data-menu="pts" style="min-height:0;padding:0">Comment ça marche ?</button></p>
+ <div class="mc-phys"><span class="mc-soon">Bientôt disponible</span><b>Ta carte en vrai</b><p>Commande ta carte membre en plastique rigide, format carte bancaire, imprimée à ton numéro. Un souvenir à garder dans ton portefeuille.</p><button type="button" class="mc-physb" disabled aria-disabled="true">Commander ma carte physique</button></div>
  ${on?'':`<div class="mc-cta"><p><b>Crée ton compte ushhh.</b> Tes progrès sauvegardés, tes commandes plus rapides et ta carte membre activée. Pas de mot de passe : juste un code par e-mail.</p><button class="pri" data-menu="compte">Créer mon compte</button><button class="lnk" data-menu="compte" style="display:block;margin:10px auto 0">J’ai déjà un compte : me connecter</button></div>`}
  <h2 style="margin:10px 0 0">${nm?esc(nm):'Mon profil'}</h2>`}
 function cardInit(){const c=$('#mCard');if(!c)return;let ry=0,rx=0,x0=null,y0=0,r0=0,mv=false;
@@ -2365,6 +2366,9 @@ document.addEventListener('click',function(e){var b=e.target.closest('[data-msz]
 .tgw{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:0 -2px 6px}.tgt{border-collapse:collapse;font-size:13px;min-width:100%}.tgt th,.tgt td{padding:7px 8px;text-align:center;border-bottom:1px solid rgba(127,127,127,.25);white-space:nowrap}.tgt thead th{font-weight:700}.tgt tbody th{text-align:left;font-weight:600;position:sticky;left:0;background:var(--card)}
 .tgtip{background:rgba(255,79,123,.12);border-left:3px solid #ff4f7b;padding:10px 12px;border-radius:8px;margin:14px 0 8px;font-size:14px}
 .sitebtn{display:block;text-decoration:none;color:inherit;border:1.5px solid #ff4f7b;border-radius:16px;padding:14px 16px;margin:0 0 18px;text-align:center}.sitebtn small{display:block;font-size:12px;letter-spacing:.08em;text-transform:uppercase;opacity:.75}.sitebtn b{display:block;font-family:'Libre Caslon Text',Georgia,serif;font-size:22px;margin:4px 0 2px;color:var(--ink)}.sitebtn span{font-size:13px;color:#ff4f7b}
+</style>
+<style>
+.mc-phys{border:1.5px dashed rgba(255,79,123,.55);border-radius:16px;padding:14px 16px;margin:6px 0 14px;text-align:center}.mc-phys b{display:block;font-size:16px;margin:6px 0 4px}.mc-phys p{margin:0 0 10px;font-size:14px;color:var(--mut)}.mc-soon{display:inline-block;font-size:11px;letter-spacing:.08em;text-transform:uppercase;background:#ff4f7b;color:#fff;border-radius:99px;padding:3px 10px;font-weight:700}.mc-cta .lnk{background:none!important;border:0!important;box-shadow:none!important;width:auto!important;min-height:36px;padding:0!important;font-size:14px;font-weight:500;text-decoration:underline;color:var(--ink)!important}.mc-physb{width:100%;min-height:44px;border-radius:99px;border:1px solid var(--line);background:none;color:var(--mut);font-weight:600;opacity:.7;cursor:not-allowed}
 </style>
 </body>
 </html>
