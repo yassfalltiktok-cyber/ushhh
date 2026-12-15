@@ -226,7 +226,7 @@ nav.tabs a[aria-current=page]{color:var(--blue);background:var(--card)}
 #ses .nx{color:#a7a3a0;font-size:14px;text-align:center;margin-top:12px}
 .sesGo{width:100%;min-height:54px;margin:16px 0 6px;font-size:17px}
 .anat{position:relative;border-radius:16px;overflow:hidden;background:#000;aspect-ratio:16/9}.anat img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.anat img.b{animation:anB 3.2s ease-in-out infinite}.anat span{position:absolute;left:10px;bottom:8px;font-size:12px;color:#d8d4d0;background:rgba(10,10,12,.6);padding:3px 8px;border-radius:8px}@keyframes anB{0%,35%{opacity:0}50%,85%{opacity:1}100%{opacity:0}}@media (prefers-reduced-motion:reduce){.anat img.b{animation:none;opacity:0}}
-html,body{overflow-x:hidden;overscroll-behavior:none}body{touch-action:pan-y pinch-zoom}
+html,body{overflow-x:clip;overscroll-behavior-y:none}@supports not (overflow:clip){html{overflow-x:hidden}}body{touch-action:manipulation}
 .shopglow{position:relative;display:grid;grid-template-columns:1fr auto;align-items:center;column-gap:10px;margin:14px 0 6px;padding:18px 20px;border-radius:22px;text-decoration:none;color:#fff;overflow:hidden;background:linear-gradient(120deg,#ff3d7a,#ff9f1c,#ff3d7a);background-size:200% 100%;animation:sgMove 6s ease-in-out infinite;box-shadow:0 0 0 1px #ffffff30 inset,0 10px 30px rgba(255,61,122,.45)}
 .shopglow::after{content:'';position:absolute;inset:0;background:linear-gradient(100deg,transparent 30%,rgba(255,255,255,.55) 50%,transparent 70%);transform:translateX(-120%);animation:sgShine 3.2s ease-in-out infinite}
 .shopglow .sg1{font:800 36px/1 Unbounded,system-ui,sans-serif;letter-spacing:.01em;text-shadow:0 0 18px rgba(255,255,255,.6)}.shopglow .sg1 i{font-style:normal}
