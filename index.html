@@ -183,7 +183,7 @@ b.onclick=function(e){e.stopPropagation();if(!done)location.hash='bilan';close()
 var seen=false;try{seen=!!localStorage.getItem('ushhh.intro')}catch(e){}
 if(!seen)ushIntro(false);})();
 function ushIntro(again){if(document.getElementById('intro'))return;var o=document.createElement('div');o.id='intro';
-o.innerHTML='<video playsinline muted autoplay preload="auto" poster="img/intro.jpg" src="img/intro.mp4"></video><button type="button" class="isnd" aria-label="Activer le son">🔇 Son</button><button type="button" class="iskip">Passer ›</button>';
+o.innerHTML='<video playsinline muted autoplay preload="auto" poster="intro.jpg" src="intro.mp4"></video><button type="button" class="isnd" aria-label="Activer le son">🔇 Son</button><button type="button" class="iskip">Passer ›</button>';
 document.body.appendChild(o);var v=o.querySelector('video'),sb=o.querySelector('.isnd');
 function end(){try{localStorage.setItem('ushhh.intro','1')}catch(e){}o.classList.add('out');try{v.pause()}catch(e){}setTimeout(function(){o.remove()},500)}
 sb.onclick=function(){v.muted=!v.muted;if(!v.muted){v.volume=1;v.play()}sb.textContent=v.muted?'🔇 Son':'🔊 Son'};
