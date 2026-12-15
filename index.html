@@ -201,6 +201,13 @@ html,body{overflow-x:hidden;overscroll-behavior:none}body{touch-action:pan-y pin
 .cycglow{width:100%;min-height:56px;border:0;border-radius:18px;font-weight:800;font-size:16px;color:#fff;background:linear-gradient(135deg,#ff5d8f,#ff3d7a);box-shadow:0 0 22px #ff3d7a99;animation:cycGlow 2.2s ease-in-out infinite}
 @keyframes cycGlow{0%,100%{box-shadow:0 0 14px #ff3d7a80}50%{box-shadow:0 0 30px #ff3d7acc}}
 .cycv .cyc{background:none!important;border:0!important;padding:0}
+#tour{position:fixed;inset:0;z-index:9998}#tour .tspot{position:fixed;border-radius:18px;box-shadow:0 0 0 9999px rgba(5,5,8,.78);transition:all .35s ease;pointer-events:none;outline:3px solid #fff;outline-offset:2px}
+#tour .tx{position:fixed;top:calc(env(safe-area-inset-top) + 12px);right:12px;z-index:2;min-height:38px;padding:0 14px;border-radius:99px;border:1px solid #ffffff55;background:#00000080;color:#fff;font-weight:700;font-size:14px}
+#tour .tbub{position:fixed;left:16px;right:16px;max-width:420px;margin:0 auto;background:var(--card);color:var(--ink);border-radius:20px;padding:18px;box-shadow:0 16px 40px rgba(0,0,0,.5);transition:top .35s ease}
+#tour .tbub h3{margin:0 0 6px;font-size:19px}#tour .tbub p{margin:0 0 14px;font-size:15px;line-height:1.5;color:var(--mut)}
+#tour .tnav{display:flex;align-items:center;gap:10px}#tour .tnav .tdots{flex:1;display:flex;gap:5px}#tour .tdots i{width:7px;height:7px;border-radius:50%;background:var(--line)}#tour .tdots i.on{background:var(--blue);width:18px;border-radius:9px}
+#tour .tnext{background:var(--blue);color:var(--on);border:0;border-radius:99px;padding:0 20px;min-height:44px;font-weight:800}#tour .tskip{background:none;border:0;color:var(--mut);min-height:44px;text-decoration:underline}
+#tourW{position:fixed;inset:0;z-index:9998;background:rgba(5,5,8,.8);display:grid;place-items:center;padding:20px}#tourW .tw{background:var(--card);border-radius:24px;padding:26px 22px;max-width:380px;text-align:center}#tourW h2{margin:0 0 8px;font-size:24px}#tourW p{color:var(--mut);margin:0 0 18px;line-height:1.5}#tourW .pri{width:100%;min-height:52px;font-size:17px;font-weight:800}#tourW .tlater{background:none;border:0;color:var(--mut);margin-top:8px;text-decoration:underline;min-height:44px}
 .seg a.segshop{background:linear-gradient(135deg,#ff5d8f,#ffb347);color:#fff;box-shadow:0 4px 14px rgba(255,93,143,.35)}.seg a.segshop.on{background:linear-gradient(135deg,#ff3d7a,#ff9f1c);color:#fff;outline:2px solid #fff3}
 .psnudge{display:flex;gap:10px;align-items:center;flex-wrap:wrap;background:color-mix(in srgb,var(--blue) 12%,transparent);border:1px solid color-mix(in srgb,var(--blue) 35%,transparent);border-radius:14px;padding:10px 12px;margin:0 0 12px;font-size:14px;font-weight:600}.psnudge button{min-height:38px}
 body.shopmode{background:radial-gradient(120% 60% at 0% 0%,#3a1430 0%,transparent 60%),radial-gradient(120% 60% at 100% 10%,#132f3c 0%,transparent 55%),#140d14}
@@ -315,9 +322,9 @@ fieldset{border:0;padding:0;margin:0 0 22px}legend{font-family:Fredoka,sans-seri
 .bi{width:34px;height:18px;border:2.5px solid currentColor;border-radius:4px;position:relative;display:block}.bi::after{content:'';position:absolute;right:-6px;top:4px;width:3px;height:6px;background:currentColor;border-radius:1px}.bi i{position:absolute;inset:2px auto 2px 2px;border-radius:1px;background:currentColor}
 #sosBtn{position:fixed;right:14px;bottom:96px;z-index:25;background:var(--pink);color:#fff;border:0;border-radius:999px;padding:10px 18px;box-shadow:0 6px 20px rgba(0,0,0,.18)}
 @media(min-width:900px){#sosBtn{bottom:24px}}
-#sos{position:fixed;inset:0;z-index:60;background:color-mix(in srgb,var(--pink) 92%,#000);color:#fff;display:none;overflow-y:auto}#sos.on{display:block}
+#sos{position:fixed;inset:0;z-index:60;background:linear-gradient(165deg,#ff3d7a,#a0103f);color:#fff;display:none;overflow-y:auto}#sos.on{display:block}
 .sosin{max-width:520px;margin:0 auto;padding:max(28px,env(safe-area-inset-top)) 22px 40px;position:relative;min-height:100%;display:flex;flex-direction:column;justify-content:center;gap:14px}
-#sosX{position:absolute;top:14px;right:14px;background:transparent;border:0;color:#fff;font-size:30px;width:48px}
+#sosX{position:fixed;top:calc(env(safe-area-inset-top) + 12px);right:12px;z-index:61;background:#00000040;border:1px solid #ffffff70;border-radius:99px;color:#fff;font-size:15px;font-weight:700;width:auto;min-height:40px;padding:0 16px}
 #sos h2{font-size:clamp(28px,7vw,40px);margin:0}#sos p{margin:0;font-size:17px}
 #sos .ch{display:grid;gap:10px}#sos .ch button{background:#fff;color:var(--pink);border:0;min-height:56px;border-radius:16px;font-size:17px;text-align:left;padding:10px 16px}
 #sos .ch button.ghost{background:transparent;color:#fff;border:2px solid rgba(255,255,255,.6)}
@@ -647,7 +654,7 @@ nav.tabs a.scanb[aria-current=page]{background:transparent}nav.tabs a.scanb[aria
 .pmv{margin-top:8px}.pm{border-top:1px solid color-mix(in srgb,currentColor 20%,transparent);padding:10px 0}.pm .figs{margin-top:6px}.pm .vid{color:inherit;text-decoration:underline}.figs.one{grid-template-columns:minmax(0,170px)}
 </style>
 <button id="sosBtn" type="button" aria-label="Ça ne va pas" title="Ça ne va pas"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg></button>
-<div id="sos" role="dialog" aria-modal="true" aria-labelledby="sosT"><div class="sosin"><button type="button" id="sosX" aria-label="Fermer">×</button><div id="sosC"></div></div></div>
+<div id="sos" role="dialog" aria-modal="true" aria-labelledby="sosT"><div class="sosin"><button type="button" id="sosX" aria-label="Fermer">✕ Fermer</button><div id="sosC"></div></div></div>
 <div id="ov" role="dialog" aria-modal="true" aria-labelledby="ovT"><div class="small" id="ovS"></div><div id="ovT"></div><div id="ovN"></div><div id="ovF"></div><p id="ovC"></p><a id="ovV" class="small" target="_blank" rel="noopener">Je ne comprends pas : voir la vidéo</a><p class="small" id="ovX" style="opacity:.8"></p><div class="chips"><button id="ovP">Pause</button><button id="ovK">Passer</button><button id="ovQ">Arrêter</button></div></div>
 
 <script>
@@ -1729,7 +1736,7 @@ applyPal();
 
 
 function cycOn(){const p=S.p;return p.sexe==='F'&&p.cyc&&p.cyc!=='non'}
-function renderCyc(){const t=$('#tCyc');if(t)t.hidden=true;const el=$('#mBody .cycv');if(!el)return;const p=S.p;
+function renderCyc(){const t=$('#tCyc');if(t){const p0=S.p,need=cycOn()&&(p0.cyc==='regulier'||p0.cyc==='irregulier')&&!cyc(TODAY)&&!p0.cycUnk;t.hidden=!need;if(need)t.innerHTML=`<b>Ton cycle</b><p class="small mut" style="margin:4px 0 12px">Pour adapter ton sport et ton assiette à ton cycle.</p><div style="display:grid;gap:8px"><button class="cycglow" id="cycTNow">Mes règles ont commencé aujourd’hui</button><button id="cycTLater">Je te préviendrai quand mes règles commencent</button></div><p class="small" style="margin:10px 0 0">Elles ont commencé un autre jour ? <input type="date" id="cycTIn" max="${TODAY}" style="max-width:170px;min-height:36px"></p>`}const el=$('#mBody .cycv');if(!el)return;const p=S.p;
  if(!cycOn()){el.innerHTML='<p class="mut">Le suivi du cycle est désactivé. Tu peux l’activer dans ton bilan.</p>';return}
  if(p.cyc==='hormonal'){el.innerHTML=`<b>Cycle</b><p class="small mut" style="margin:4px 0 0">Contraception hormonale : pas de prédiction de phases. Fie-toi à ta batterie du jour.</p>`;return}
  if(p.cyc==='enceinte'){el.innerHTML=`<b>Grossesse ou allaitement</b><p class="small mut" style="margin:4px 0 0">L’app est en maintien, sans déficit. Ta sage-femme ou ton médecin valide le sport et l’alimentation.</p>`;return}
@@ -1746,6 +1753,9 @@ function periodStart(d){const p=S.p;if(p.cycL&&p.cycL!==d)S.cycH.push(p.cycL);S.
  const all=[...S.cycH,d],gaps=[];for(let i=1;i<all.length;i++){const g=Math.round((pd(all[i])-pd(all[i-1]))/864e5);if(g>=21&&g<=45)gaps.push(g)}
  if(gaps.length>=2)p.cycC=Math.round(gaps.reduce((a,b)=>a+b,0)/gaps.length);save();route()}
 document.addEventListener('click',e=>{const id=e.target.id;if(!e.target.closest('#mBody'))return;if(id==='cycNow'){S.p.cycUnk=0;periodStart(TODAY);ushToast('C’est noté : jour 1 de ton cycle ✓');renderCyc()}else if(id==='cycSet'){const v=$('#cycIn').value;if(v){S.p.cycL=v;S.p.cycUnk=0;save();route();renderCyc();ushToast('C’est noté ✓')}}else if(id==='cycUnk'){S.p.cycUnk=1;save();renderCyc();renderHdrCyc()}else if(id==='cycBack'){S.p.cycUnk=0;save();renderCyc()}});
+function cycFly(done){const c=$('#tCyc'),d=$('#hdrCyc');if(!c||!d||matchMedia('(prefers-reduced-motion:reduce)').matches){done();return}const a=c.getBoundingClientRect(),b=d.getBoundingClientRect();const g=document.createElement('div');g.style.cssText=`position:fixed;z-index:9999;left:${a.left}px;top:${a.top}px;width:${a.width}px;height:${a.height}px;border-radius:22px;background:#e0243c;opacity:.85;transition:all .7s cubic-bezier(.6,-0.2,.3,1)`;document.body.appendChild(g);c.hidden=true;requestAnimationFrame(()=>requestAnimationFrame(()=>{Object.assign(g.style,{left:b.left+'px',top:b.top+'px',width:b.width+'px',height:b.height+'px',borderRadius:'99px',opacity:'.3'})}));setTimeout(()=>{g.remove();d.animate([{transform:'scale(1)'},{transform:'scale(1.35)'},{transform:'scale(1)'}],{duration:450});done()},720)}
+document.addEventListener('click',e=>{const id=e.target.id;if(id==='cycTNow'){window.scrollTo({top:0,behavior:'smooth'});setTimeout(()=>cycFly(()=>{S.p.cycUnk=0;periodStart(TODAY);ushToast('C’est noté : jour 1 de ton cycle ✓')}),300)}else if(id==='cycTLater'){window.scrollTo({top:0,behavior:'smooth'});setTimeout(()=>cycFly(()=>{S.p.cycUnk=1;save();renderHdrCyc();ushToast('D’accord : touche la goutte en haut quand tes règles arrivent')}),300)}});
+document.addEventListener('change',e=>{if(e.target.id==='cycTIn'&&e.target.value){const v=e.target.value;window.scrollTo({top:0,behavior:'smooth'});setTimeout(()=>cycFly(()=>{S.p.cycL=v;S.p.cycUnk=0;save();route();ushToast('C’est noté ✓')}),300)}});
 function renderHdrCyc(){const h=$('#hdrSum');if(!h)return;let b=$('#hdrCyc');if(!cycOn()){b&&b.remove();return}if(!b){b=document.createElement('button');b.id='hdrCyc';b.type='button';b.setAttribute('data-menu','cycle');b.setAttribute('aria-label','Mon cycle');h.parentNode.insertBefore(b,h)}const c=S.p.cyc==='regulier'||S.p.cyc==='irregulier'?cyc(TODAY):null;b.className=(!c&&S.p.cyc!=='hormonal'&&S.p.cyc!=='enceinte')?'need':'';b.innerHTML=`<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M12 2.5C9 7 6 10.4 6 14a6 6 0 0 0 12 0c0-3.6-3-7-6-11.5z" fill="#e0243c"/></svg>${c?'<span>J'+c.day+'</span>':''}`}
 
 /* ---------- Batterie du jour + SOS ---------- */
@@ -1810,9 +1820,10 @@ const LEGAL={
  aff:['Publicité et liens affiliés',`<p>Les boutons « Voir sur Amazon » du Shop sont des liens affiliés : si tu achètes après avoir cliqué, Ushhh touche une petite commission, sans aucun surcoût pour toi. Ces liens sont toujours signalés par la mention « Publicité · liens affiliés ».</p><p>Les produits sont choisis parce que la créatrice les utilise ou les recommande, pas parce qu’une marque paie pour être présente. Si un jour un partenariat avec une marque est rémunéré, il sera indiqué clairement.</p>`],
  ed:['Éditeur et contact',`<p>Ushhh · Marbella, Espagne.</p><p>Contact : hello@ushhh.com</p>`]};
 let resetArm=false;
-function menuMain(){resetArm=false;$('#mTitle').textContent='Menu';$('#mBody').innerHTML=`<button class="mit" data-mv="compte"><span>Mon compte ushhh.<small>${AU?esc(AU.email||'Connectée'):'Crée ton compte : sauvegarde, carte membre, commandes rapides'}</small></span></button><button class="mit" data-mv="prem"><span>Premium et tarifs<small>${premShort()}</small></span></button>${cycOn()?`<button class="mit" data-mv="cycle"><span>Cycle menstruel<small>Tes règles, ta phase, tes repères</small></span></button>`:''}<button class="mit" data-mv="meth"><span>Ma méthode diète<small>${esc(PLANS[S.p.plan]?.n||"")}</small></span></button><button class="mit" data-mv="pstart"><span>Date de début du sport<small>${S.pstart?(S.pstart===TODAY?"Aujourd’hui":S.pstart<TODAY?"Commencé le "+pd(S.pstart).toLocaleDateString("fr-FR",{day:"numeric",month:"long"}):dLong(S.pstart)):"Pas encore choisie"}</small></span></button><button class="mit" data-mv="amb"><span>Ambiance de l’app<small>Couleurs : Nuit rose, Cerise, Poudre…</small></span></button>${Object.entries(LEGAL).map(([k,[t]])=>`<button class="mit" data-mv="${k}"><span>${t}</span></button>`).join('')}<button class="mit" data-mv="reset"><span>Réinitialiser mes données<small>Tout effacer et recommencer à zéro</small></span></button>`}
+function menuMain(){resetArm=false;$('#mTitle').textContent='Menu';$('#mBody').innerHTML=`<button class="mit" data-mv="compte"><span>Mon compte ushhh.<small>${AU?esc(AU.email||'Connectée'):'Crée ton compte : sauvegarde, carte membre, commandes rapides'}</small></span></button><button class="mit" data-mv="prem"><span>Premium et tarifs<small>${premShort()}</small></span></button>${cycOn()?`<button class="mit" data-mv="cycle"><span>Cycle menstruel<small>Tes règles, ta phase, tes repères</small></span></button>`:''}<button class="mit" data-mv="meth"><span>Ma méthode diète<small>${esc(PLANS[S.p.plan]?.n||"")}</small></span></button><button class="mit" data-mv="pstart"><span>Date de début du sport<small>${S.pstart?(S.pstart===TODAY?"Aujourd’hui":S.pstart<TODAY?"Commencé le "+pd(S.pstart).toLocaleDateString("fr-FR",{day:"numeric",month:"long"}):dLong(S.pstart)):"Pas encore choisie"}</small></span></button><button class="mit" data-mv="tour"><span>Tuto ushhh.<small>Le tour de l’app, page par page</small></span></button><button class="mit" data-mv="amb"><span>Ambiance de l’app<small>Couleurs : Nuit rose, Cerise, Poudre…</small></span></button>${Object.entries(LEGAL).map(([k,[t]])=>`<button class="mit" data-mv="${k}"><span>${t}</span></button>`).join('')}<button class="mit" data-mv="reset"><span>Réinitialiser mes données<small>Tout effacer et recommencer à zéro</small></span></button>`}
 function menuView(k){const B=$('#mBody');const back='<button class="mback" data-mv="main">‹ Retour</button>';
  if(k==='main')return menuMain();
+ if(k==='tour'){$('#menuSh').hidden=true;document.body.style.overflow='';tourStart();return}
  if(k==='cycle'){$('#mTitle').textContent='Mon cycle';B.innerHTML=back+'<div class="mbody cycv cyc" style="border:0!important;background:none!important;padding:0"></div>';renderCyc();return}
  if(k==='meth'){$('#mTitle').textContent='Ma méthode diète';B.innerHTML=back+`<div class="mbody"><p class="small mut">Ta méthode change la façon dont tes repas sont répartis. Tes calories et protéines restent les mêmes.</p><div class="plans">${plansHTML()}</div></div>`;return}
  if(k==='pstart'){$('#mTitle').textContent='Date de début du sport';B.innerHTML=back+`<div class="mbody">${startPickHTML(false)}</div>`;return}
@@ -2135,6 +2146,58 @@ document.addEventListener('visibilitychange',()=>{if(document.hidden)scStop()});
 
 $('#w250').onclick=()=>water(250);$('#w500').onclick=()=>water(500);$('#wm').onclick=()=>water(-250);
 window.addEventListener('hashchange',route);route();
+/* ---------- Tuto ---------- */
+const TOUR=[
+ ['aujourdhui','#tBatt','Aujourd’hui · ta batterie','Chaque matin, dis comment tu te sens : ta séance s’adapte toute seule, de la version complète à la version minimum.'],
+ ['aujourdhui','.ringbox','Tes calories du jour','Ce qu’il te reste à manger aujourd’hui, avec tes protéines, glucides et lipides.'],
+ ['aujourdhui','#tSess','Ta séance du jour','Le programme du jour en un coup d’œil. Touche le bouton pour lancer ta séance complète.'],
+ ['aujourdhui','#tWater','Ton eau','Touche une bouteille à chaque verre bu.'],
+ ['aujourdhui','#tSupp','Tes compléments','Coche ce que tu prends : l’app te donne l’ordre de prise. « Modifier ma liste » pour changer.'],
+ ['aujourdhui','#sosBtn','Le petit cœur','Quand ça ne va pas (une grosse faim, un coup de mou, une envie de craquer, pas la force pour le sport), touche le cœur : on respire ensemble, puis l’app te propose quoi faire. Tu peux le fermer à tout moment.'],
+ ['aujourdhui','#hdrCyc','Ton cycle','La goutte ouvre ton suivi de cycle : touche-la le jour où tes règles commencent.'],
+ ['sport','#sCal','Bouger · ta semaine','Ton programme jour par jour. Touche un jour pour voir sa séance.'],
+ ['sport','#fullGo','Ta séance guidée','Échauffement, exercices, abdos, cardio et retour au calme s’enchaînent tout seuls, avec les minuteurs.'],
+ ['sport','#sList .ex','Chaque exercice','Vidéo de démonstration, séries, repos, et des cases pour noter tes poids : l’app te dit quand augmenter.'],
+ ['sport','details:has(#sEq)','Ton matériel','Dis ce que tu as chez toi ou à la salle : les exercices s’adaptent.'],
+ ['scan','#scGo','Scan','Ouvre la caméra et vise le code-barres d’un produit : l’app te dit s’il colle à ton objectif.'],
+ ['diete','#v-diete nav.seg','Manger · 4 pages','Plan (tes menus), Recettes, Journal (ce que tu manges vraiment) et Courses (ta liste et tes Tupperware).'],
+ ['diete','.shopglow','Le ushhh. shop','Compléments, mugs, gourdes, vêtements, sacs.'],
+ ['diete','#dMeth','Ta diète','La méthode que tu suis. « Changer » pour en prendre une autre.'],
+ ['diete','#dDays','Ton menu','Choisis le jour. Dans chaque repas, « Autre » remplace un aliment et les grammes se recalculent.'],
+ ['recettes','#rList','Recettes','La recette de chaque repas, avec la photo. « Je l’ai mangé » l’ajoute à ton journal.'],
+ ['journal','#jQ','Journal','Cherche un aliment, indique les grammes, ajoute. Ton total du jour se met à jour.'],
+ ['courses','#dShop','Courses','Ta liste par rayon, calculée sur tes menus. Coche au supermarché. Le mode Tupperware prépare tes repas de la semaine.'],
+ ['shop','#v-shop .stog','Le shop','Mes compléments conseillés, et la collection ushhh. : mugs, gourdes, vêtements, sacs.'],
+ ['progres','#mCard','Moi · ta carte membre','Touche-la ou fais-la glisser pour la retourner : au dos, tes points et ton niveau.'],
+ ['progres','#pProf .ppill','Ton Premium','Ton essai gratuit et ce qu’il te reste. Touche pour voir les tarifs.'],
+ ['progres','#pProf .mc-cta','Ton compte','Crée ton compte : tes progrès sont sauvegardés et ta carte membre s’active. Juste un code par e-mail.'],
+ ['progres','#pProf h2','Ton profil','Ton objectif, tes séances par semaine, ton niveau, tes records. Tu peux ajouter ta photo.'],
+ ['progres','#pW','Ta pesée','Pèse-toi le matin et note ton poids ici : seule la tendance compte.'],
+ ['progres','#v-progres nav.seg a[href="#bilan"]','Ton bilan','Tes réponses de départ : refais-le si ton poids ou ton objectif change.'],
+ ['progres','.burg','Le menu ☰','Touche ces 3 traits pour ouvrir le menu. Je te montre ce qu’il y a dedans.'],
+ ['progres','#mBody [data-mv="compte"]','Mon compte','Connexion, sauvegarde, adresse de livraison pour commander plus vite.','menu'],
+ ['progres','#mBody [data-mv="prem"]','Premium et tarifs','Ce qui est gratuit, ce qui est Premium, et l’offre Fondatrice.','menu'],
+ ['progres','#mBody [data-mv="meth"]','Ma méthode diète','Change de méthode quand tu veux : tes menus se recalculent.','menu'],
+ ['progres','#mBody [data-mv="pstart"]','Date de début du sport','Décale le début de ton programme.','menu'],
+ ['progres','#mBody [data-mv="cycle"]','Cycle menstruel','Le même suivi que la goutte rouge en haut.','menu'],
+ ['progres','#mBody [data-mv="tour"]','Tuto ushhh.','Pour refaire ce tour quand tu veux.','menu'],
+ ['progres','#mBody [data-mv="amb"]','Ambiance de l’app','Change les couleurs de l’app : Nuit rose, Cerise, Poudre…','menu'],
+ ['progres','#mBody [data-mv="reset"]','Réinitialiser','Tout effacer et recommencer à zéro. Attention, c’est définitif.','menu']];
+let _tI=0;
+function tourSteps(){return TOUR.filter(t=>t[1]!=='#hdrCyc'||cycOn())}
+function tourWelcome(){if(document.getElementById('tourW')||document.getElementById('tour'))return;const w=document.createElement('div');w.id='tourW';w.innerHTML=`<div class="tw"><h2>Bienvenue sur ushhh.</h2><p>Je te montre où se trouve chaque chose, page par page. Ça prend 2 minutes.</p><button class="pri" id="tGo">Faire le tour</button><br><button class="tlater" id="tLater">Plus tard</button></div>`;document.body.appendChild(w);
+ $('#tGo').onclick=()=>{w.remove();tourStart()};$('#tLater').onclick=()=>{w.remove();S.tourSeen=1;save()}}
+function tourStart(){S.tourSeen=1;save();_tI=0;let t=document.getElementById('tour');if(!t){t=document.createElement('div');t.id='tour';t.innerHTML='<div class="tspot"></div><button class="tx" type="button" aria-label="Quitter le tuto">✕ Quitter</button><div class="tbub" role="dialog" aria-live="polite"><h3></h3><p></p><div class="tnav"><span class="tdots"></span><button class="tskip" type="button">Passer le tuto</button><button class="tnext" type="button">Suivant</button></div></div>';document.body.appendChild(t);
+  t.querySelector('.tnext').onclick=()=>{_tI++;tourShow()};t.querySelector('.tskip').onclick=tourEnd;t.querySelector('.tx').onclick=tourEnd;document.addEventListener('keydown',function k(e){if(e.key==='Escape'&&document.getElementById('tour')){tourEnd();document.removeEventListener('keydown',k)}});t.addEventListener('click',e=>{if(e.target===t)e.stopPropagation()})}
+ tourShow()}
+function tourEnd(){const t=document.getElementById('tour');t&&t.remove();const ms=$('#menuSh');if(ms&&!ms.hidden){ms.hidden=true;document.body.style.overflow=''}location.hash=S.bdone?'aujourdhui':'bilan';if(!S.bdone)setTimeout(()=>ushToast('À toi : ton bilan en 2 minutes pour avoir ton vrai plan'),500)}
+function tourShow(){const L=tourSteps();if(_tI>=L.length)return tourEnd();const[v,sel,h,p,mode]=L[_tI],t=document.getElementById('tour');const ms=$('#menuSh');if(mode==='menu'){if(ms.hidden){if(location.hash.slice(1)!==v){location.hash=v;setTimeout(tourShow,350);return}menuOpen('main');setTimeout(tourShow,350);return}}else if(ms&&!ms.hidden){ms.hidden=true;document.body.style.overflow=''}if(location.hash.slice(1)!==v){location.hash=v;setTimeout(tourShow,350);return}
+ const el=document.querySelector(sel);if(!el||!el.getClientRects().length||getComputedStyle(el).display==='none'){_tI++;return tourShow()}
+ const fx=getComputedStyle(el).position==='fixed',big=el.getBoundingClientRect().height>innerHeight*.42;if(fx){}else if(big){window.scrollTo(0,el.getBoundingClientRect().top+scrollY-90)}else el.scrollIntoView({block:'center'});setTimeout(()=>{const r0=el.getBoundingClientRect(),r={left:r0.left,top:r0.top,width:r0.width,height:Math.min(r0.height,innerHeight*.4),bottom:r0.top+Math.min(r0.height,innerHeight*.4)},pad=8,sp=t.querySelector('.tspot'),b=t.querySelector('.tbub');Object.assign(sp.style,{left:r.left-pad+'px',top:r.top-pad+'px',width:r.width+pad*2+'px',height:r.height+pad*2+'px'});
+  b.querySelector('h3').textContent=h;b.querySelector('p').textContent=p;b.querySelector('.tdots').innerHTML=L.map((_,i)=>`<i class="${i===_tI?'on':''}"></i>`).join('');b.querySelector('.tnext').textContent=_tI===L.length-1?'Terminé':'Suivant';
+  const below=r.bottom+16,bh=b.offsetHeight||170;b.style.top=(below+bh<innerHeight?below:Math.max(12,r.top-bh-16))+'px'},250)}
+(function tw(n){try{if(S.tourSeen)return;const ok=!document.getElementById('splash')&&$('#menuSh').hidden;if(!ok){if(n<3600)setTimeout(()=>tw(n+1),700);return}setTimeout(()=>{if(!S.tourSeen){location.hash='aujourdhui';setTimeout(tourWelcome,400)}},600)}catch(_){}})(0);
+
 try{if('serviceWorker' in navigator&&location.protocol==='https:'&&!/claude/.test(location.hostname))navigator.serviceWorker.register('sw.js').catch(()=>{})}catch(e){}
 }
 </script>
