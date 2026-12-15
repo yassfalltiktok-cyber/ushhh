@@ -115,7 +115,10 @@ pre,.scroll{overflow-x:auto}
 .mugc{position:relative}
 #intro{position:fixed;inset:0;z-index:210;background:#000;display:flex;align-items:center;justify-content:center;transition:opacity .5s}#intro.out{opacity:0}#intro video{width:100%;height:100%;object-fit:cover}
 #intro .iskip,#intro .isnd{position:absolute;border:1.5px solid rgba(255,255,255,.45);background:rgba(0,0,0,.45);color:#fff;font:600 15px Inter,system-ui,sans-serif;border-radius:999px;padding:10px 18px;min-height:0;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
-#intro .iskip{right:18px;bottom:calc(26px + env(safe-area-inset-bottom,0px))}#intro .isnd{right:18px;top:calc(18px + env(safe-area-inset-top,0px))}
+#intro .iskip{right:18px;bottom:calc(26px + env(safe-area-inset-bottom,0px))}#intro .isnd{right:16px;top:calc(16px + env(safe-area-inset-top,0px));width:38px;height:38px;padding:0;font-size:16px;display:grid;place-items:center}
+#introAsk{position:fixed;inset:0;z-index:205;background:rgba(8,6,10,.55);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);display:flex;align-items:center;justify-content:center;padding:24px;transition:opacity .35s}#introAsk.out{opacity:0}
+#introAsk .iabox{width:min(340px,100%);background:rgba(28,20,30,.92);border:1px solid rgba(255,255,255,.12);border-radius:26px;padding:24px 20px 18px;text-align:center;color:#fbf3f5;box-shadow:0 20px 60px rgba(0,0,0,.5);animation:iaIn .4s ease both}@keyframes iaIn{from{opacity:0;transform:translateY(14px) scale(.97)}to{opacity:1;transform:none}}
+#introAsk b{display:block;font-size:19px;margin-bottom:6px}#introAsk p{margin:0 0 16px;color:#cbbfc6;font-size:14px;line-height:1.5}#introAsk .iago{width:100%;border:0;border-radius:999px;padding:14px;background:linear-gradient(120deg,#ff4f7b,#f08a5d);color:#fff;font:700 15px Inter,system-ui,sans-serif}#introAsk .iano{margin-top:10px;background:none;border:0;color:#a9a0a4;font:600 14px Inter,system-ui,sans-serif;text-decoration:underline;padding:8px;min-height:0}
 .coach img.cplay{cursor:pointer}.coach .cpl{position:relative;display:inline-block;flex:none}.coach .cpl i{position:absolute;right:-2px;bottom:-2px;width:22px;height:22px;border-radius:50%;background:#ff4f7b;color:#fff;font:700 10px/22px system-ui;text-align:center;font-style:normal;box-shadow:0 2px 6px #0006;pointer-events:none}
 #infoSh{position:fixed;inset:0;z-index:95;background:#000a;display:flex;align-items:flex-end}#infoSh[hidden]{display:none}
 #infoSh .ibx{width:100%;max-height:80vh;overflow:auto;background:#17121a;color:#fff;border-radius:22px 22px 0 0;padding:18px 18px calc(20px + env(safe-area-inset-bottom,0px))}
@@ -179,17 +182,21 @@ var nm='';try{var st=JSON.parse(localStorage.getItem('cadence.v1')||'{}');done=!
 function close(){if(sp.classList.contains('out'))return;sp.classList.add('out');setTimeout(function(){sp.remove()},750)}
 var b=document.getElementById('spGo');
 if(done){sp.classList.add('back');var hi=document.getElementById('spHi');hi.textContent=nm?'Bon retour, '+nm+'.':'Bon retour.';var L=['Keep your dreams quiet.','Travaille en silence.','Moins tu en dis, plus tu avances.','Keep it quiet.','Laisse parler tes résultats.','Silent work. Loud results.'];document.getElementById('spLine').textContent=L[Math.floor(Math.random()*L.length)]}
-b.onclick=function(e){e.stopPropagation();if(!done)location.hash='bilan';close()};
-var seen=false;try{seen=!!localStorage.getItem('ushhh.intro')}catch(e){}
-if(!seen)ushIntro(false);})();
+b.onclick=function(e){e.stopPropagation();if(!done)location.hash='bilan';close();setTimeout(ushIntroAsk,500)};
+})();
+function ushIntroAsk(){var seen=false;try{seen=!!localStorage.getItem('ushhh.intro')}catch(e){}if(seen||document.getElementById('introAsk'))return;
+var a=document.createElement('div');a.id='introAsk';a.innerHTML='<div class="iabox" role="dialog" aria-label="Vidéo de présentation"><b>Bienvenue dans ushhh.</b><p>Avant de commencer, 40 secondes pour comprendre pourquoi on avance en silence.</p><button type="button" class="iago">▶ Regarder la vidéo de présentation</button><button type="button" class="iano">Passer</button></div>';
+document.body.appendChild(a);function done(){a.classList.add('out');setTimeout(function(){a.remove()},350)}
+a.querySelector('.iago').onclick=function(){done();ushIntro(true)};
+a.querySelector('.iano').onclick=function(){try{localStorage.setItem('ushhh.intro','1')}catch(e){}done()}}
 function ushIntro(again){if(document.getElementById('intro'))return;var o=document.createElement('div');o.id='intro';
-o.innerHTML='<video playsinline muted autoplay preload="auto" poster="intro.jpg" src="intro.mp4"></video><button type="button" class="isnd" aria-label="Activer le son">🔇 Son</button><button type="button" class="iskip">Passer ›</button>';
+o.innerHTML='<video playsinline muted autoplay preload="auto" poster="intro.jpg" src="intro.mp4"></video><button type="button" class="isnd" aria-label="Son">🔇</button><button type="button" class="iskip">Passer ›</button>';
 document.body.appendChild(o);var v=o.querySelector('video'),sb=o.querySelector('.isnd');
 function end(){try{localStorage.setItem('ushhh.intro','1')}catch(e){}o.classList.add('out');try{v.pause()}catch(e){}setTimeout(function(){o.remove()},500)}
-sb.onclick=function(){v.muted=!v.muted;if(!v.muted){v.volume=1;v.play()}sb.textContent=v.muted?'🔇 Son':'🔊 Son'};
-if(again){v.muted=false;sb.textContent='🔊 Son'}
+sb.onclick=function(){v.muted=!v.muted;if(!v.muted){v.volume=1;v.play()}sb.textContent=v.muted?'🔇':'🔊'};
+if(again){v.muted=false;sb.textContent='🔊'}
 o.querySelector('.iskip').onclick=end;v.addEventListener('ended',end);
-var p=v.play();if(p&&p.catch)p.catch(function(){v.muted=true;sb.textContent='🔇 Son';v.play().catch(function(){})})}
+var p=v.play();if(p&&p.catch)p.catch(function(){v.muted=true;sb.textContent='🔇';v.play().catch(function(){})})}
 </script>
 
 <style>
@@ -2242,7 +2249,7 @@ function tourShow(){const L=tourSteps();if(_tI>=L.length)return tourEnd();const[
  const fx=getComputedStyle(el).position==='fixed',big=el.getBoundingClientRect().height>innerHeight*.42;if(fx){}else if(big){window.scrollTo(0,el.getBoundingClientRect().top+scrollY-90)}else el.scrollIntoView({block:'center'});setTimeout(()=>{const r0=el.getBoundingClientRect(),r={left:r0.left,top:r0.top,width:r0.width,height:Math.min(r0.height,innerHeight*.4),bottom:r0.top+Math.min(r0.height,innerHeight*.4)},pad=8,sp=t.querySelector('.tspot'),b=t.querySelector('.tbub');Object.assign(sp.style,{left:r.left-pad+'px',top:r.top-pad+'px',width:r.width+pad*2+'px',height:r.height+pad*2+'px'});
   b.querySelector('h3').textContent=h;b.querySelector('p').textContent=p;b.querySelector('.tdots').innerHTML=L.map((_,i)=>`<i class="${i===_tI?'on':''}"></i>`).join('');b.querySelector('.tnext').textContent=_tI===L.length-1?'Terminé':'Suivant';
   const below=r.bottom+16,bh=b.offsetHeight||170;b.style.top=(below+bh<innerHeight?below:Math.max(12,r.top-bh-16))+'px'},250)}
-(function tw(n){try{if(S.tourSeen)return;const ok=!document.getElementById('splash')&&$('#menuSh').hidden;if(!ok){if(n<3600)setTimeout(()=>tw(n+1),700);return}setTimeout(()=>{if(!S.tourSeen){location.hash='aujourdhui';setTimeout(tourWelcome,400)}},600)}catch(_){}})(0);
+(function tw(n){try{if(S.tourSeen)return;const ok=!document.getElementById('splash')&&!document.getElementById('intro')&&!document.getElementById('introAsk')&&$('#menuSh').hidden;if(!ok){if(n<3600)setTimeout(()=>tw(n+1),700);return}setTimeout(()=>{if(!S.tourSeen){location.hash='aujourdhui';setTimeout(tourWelcome,400)}},600)}catch(_){}})(0);
 
 try{if('serviceWorker' in navigator&&location.protocol==='https:'&&!/claude/.test(location.hostname))navigator.serviceWorker.register('sw.js').catch(()=>{})}catch(e){}
 (function(){
