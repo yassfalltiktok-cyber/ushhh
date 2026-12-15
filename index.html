@@ -365,7 +365,7 @@ fieldset{border:0;padding:0;margin:0 0 22px}legend{font-family:Fredoka,sans-seri
 .sok{margin-top:2px}
 </style>
 <section class="v" id="v-diete"><div class="wrap">
-<nav class="seg" aria-label="Manger"><a href="#diete" class="on">Plan</a><a href="#diete" data-jump="dTitle">Recettes</a><a href="#journal">Journal</a><a href="#diete" data-jump="dShop">Courses</a></nav>
+<nav class="seg" aria-label="Manger"><a href="#diete" class="on">Plan</a><a href="#recettes">Recettes</a><a href="#journal">Journal</a><a href="#courses">Courses</a></nav>
 <div class="hero"><img src="img/manger.jpg" alt="Préparation des Tupperware de la semaine" loading="lazy"><span>Tes repas, préparés d’avance.</span></div>
 <h1>Manger</h1>
 <a class="shopglow" href="#shop"><span class="sg1"><i>ushhh.</i> shop</span><span class="sg3" aria-hidden="true">›</span></a>
@@ -377,7 +377,6 @@ fieldset{border:0;padding:0;margin:0 0 22px}legend{font-family:Fredoka,sans-seri
  <div id="dMeals"></div>
  <p class="note">Valeurs nutritionnelles moyennes pour 100 g (aliments crus sauf mention « cuit »). Les filtres d’allergènes aident mais ne remplacent pas la lecture des étiquettes en cas d’allergie sévère.</p>
 </div>
-<div class="card" id="dShop" style="margin-top:18px"></div>
 </div></section>
 
 <style>
@@ -391,8 +390,20 @@ fieldset{border:0;padding:0;margin:0 0 22px}legend{font-family:Fredoka,sans-seri
 .ent button{min-height:36px;padding:2px 10px}
 details{margin-top:14px}summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:center}
 </style>
+<section class="v" id="v-recettes"><div class="wrap">
+<nav class="seg" aria-label="Manger"><a href="#diete">Plan</a><a href="#recettes" class="on">Recettes</a><a href="#journal">Journal</a><a href="#courses">Courses</a></nav>
+<h1>Recettes</h1>
+<p class="mut">Les recettes de tes repas du jour, calculées sur tes grammes. Choisis le jour.</p>
+<div class="days" id="rDays" style="margin:6px 0 14px;display:grid;grid-template-columns:repeat(7,1fr);gap:5px"></div>
+<div id="rList"></div>
+</div></section>
+<section class="v" id="v-courses"><div class="wrap">
+<nav class="seg" aria-label="Manger"><a href="#diete">Plan</a><a href="#recettes">Recettes</a><a href="#journal">Journal</a><a href="#courses" class="on">Courses</a></nav>
+<h1>Courses</h1>
+<div class="card" id="dShop" style="margin-top:12px"></div>
+</div></section>
 <section class="v" id="v-journal"><div class="wrap">
-<nav class="seg" aria-label="Manger"><a href="#diete">Plan</a><a href="#diete" data-jump="dTitle">Recettes</a><a href="#journal" class="on">Journal</a><a href="#diete" data-jump="dShop">Courses</a></nav>
+<nav class="seg" aria-label="Manger"><a href="#diete">Plan</a><a href="#recettes">Recettes</a><a href="#journal" class="on">Journal</a><a href="#courses">Courses</a></nav>
 <h1>Journal</h1>
 <p class="mut">Pèse, cherche, ajoute. Ou valide d’un geste un repas du plan dans l’onglet Manger.</p>
 <div class="cols">
@@ -601,7 +612,7 @@ nav.tabs a.scanb[aria-current=page]{background:transparent}nav.tabs a.scanb[aria
 </div>
 </div></section>
 <section class="v" id="v-shop"><div class="wrap">
-<nav class="seg" aria-label="Manger"><a href="#diete">Plan</a><a href="#diete" data-jump="dTitle">Recettes</a><a href="#journal">Journal</a><a href="#diete" data-jump="dShop">Courses</a></nav>
+<nav class="seg" aria-label="Manger"><a href="#diete">Plan</a><a href="#recettes">Recettes</a><a href="#journal">Journal</a><a href="#courses">Courses</a></nav>
 <div class="shead"><img src="img/coach.jpg" alt=""><div><h1>Mon Shop</h1><p class="mut" id="shopSub">Les compléments que je prends et que je conseille. Rien de plus.</p></div></div>
 <div class="stog" role="tablist" aria-label="Shop"><button type="button" role="tab" data-st="supp" aria-selected="true">Compléments</button><button type="button" role="tab" data-st="coll" aria-selected="false">Collection Ushhh</button></div>
 <div id="shopSupp">
@@ -993,7 +1004,7 @@ function renderDiet(){
  $('#dSub').textContent=`${fmt(T.k)} kcal · P ${T.P} g · G ${T.G} g · L ${T.L} g · séance ${EX[dayKey(wi(d))].t.toLowerCase()}${p.plan==='C'?' ('+typeTxt[T.t]+')':''}. Change un aliment avec « Autre » : les grammes se recalculent.`;
  let tot={k:0,P:0,G:0,L:0};
  renderAchats();
- $('#dMeals').innerHTML=P.m.map((m,mi)=>{const M=buildMeal(d,mi,m,T);for(const k in tot)tot[k]+=M.t[k];return`<div class="meal"><header><h3 style="margin:0">${m.n} <span class="mut small">${m.h}</span></h3><span class="small"><b>${fmt(M.t.k)}</b> kcal · P ${fmt(M.t.P)} · G ${fmt(M.t.G)} · L ${fmt(M.t.L)}</span></header>${M.its.map(x=>`<div class="it"><span class="g">${x.g} g</span><span>${esc(x.f.n)}</span><button data-sw="${M.key}|${x.s}">Autre</button></div>`).join('')||'<p class="warn">Aucun aliment compatible avec tes filtres pour ce repas : ajoute un aliment perso dans le Journal.</p>'}${recipeHTML(M,m)}<button style="margin-top:6px" data-eat="${mi}" data-d="${d}">Je l’ai mangé → Journal</button></div>`}).join('')
+ $('#dMeals').innerHTML=P.m.map((m,mi)=>{const M=buildMeal(d,mi,m,T);for(const k in tot)tot[k]+=M.t[k];return`<div class="meal"><header><h3 style="margin:0">${m.n} <span class="mut small">${m.h}</span></h3><span class="small"><b>${fmt(M.t.k)}</b> kcal · P ${fmt(M.t.P)} · G ${fmt(M.t.G)} · L ${fmt(M.t.L)}</span></header>${M.its.map(x=>`<div class="it"><span class="g">${x.g} g</span><span>${esc(x.f.n)}</span><button data-sw="${M.key}|${x.s}">Autre</button></div>`).join('')||'<p class="warn">Aucun aliment compatible avec tes filtres pour ce repas : ajoute un aliment perso dans le Journal.</p>'}<button style="margin-top:6px" data-eat="${mi}" data-d="${d}">Je l’ai mangé → Journal</button></div>`}).join('')
  +`<p class="small"><b>Total du menu : ${fmt(tot.k)} kcal</b> · P ${fmt(tot.P)} g · G ${fmt(tot.G)} g · L ${fmt(tot.L)} g</p>`;
 }
 document.addEventListener('click',e=>{const b=e.target.closest('#bOut [data-p],#mBody [data-p]');if(!b)return;S.p.plan=b.dataset.p;S.planOK=1;save();try{renderDiet()}catch(_){}try{renderBilanOut()}catch(_){}if(b.closest('#mBody'))menuView('meth');ushToast('C’est noté : méthode « '+PLANS[S.p.plan].n+' » ✓')});
@@ -1022,6 +1033,10 @@ function buyLine(f,g){
  return[f.n,kg(r5(g))];
 }
 function shopAgg(start,n,onlyMain){const agg={},P=PLANS[S.p.plan];for(let i=0;i<n;i++){const d=addD(start,i),T=dayTarget(d);P.m.forEach((m,mi)=>{if(onlyMain&&m.t!=='main')return;for(const x of buildMeal(d,mi,m,T).its)agg[x.f.id]=(agg[x.f.id]||0)+x.g})}return agg}
+function renderRecettes(){const el=$('#rList');if(!el)return;const p=S.p,mon=addD(TODAY,-wi(TODAY)),d=S.dday&&S.dday>=mon&&S.dday<=addD(mon,6)?S.dday:TODAY,T=d===TODAY?adjusted(d):dayTarget(d),P=PLANS[p.plan];
+ $('#rDays').innerHTML=JOURS.map((j,i)=>{const x=addD(mon,i);return`<button data-rd="${x}" aria-pressed="${x===d}" style="min-width:0;padding:10px 0">${j.slice(0,2)}</button>`}).join('');
+ el.innerHTML=P.m.map((m,mi)=>{const M=buildMeal(d,mi,m,T);return`<div class="card meal" style="margin-bottom:14px;padding:16px"><header><h3 style="margin:0">${m.n} <span class="mut small">${m.h}</span></h3><span class="small"><b>${fmt(M.t.k)}</b> kcal</span></header>${recipeHTML(M,m)||'<p class="small mut">Pas de recette pour ce repas.</p>'}<button style="margin-top:6px" data-reat="${mi}" data-d="${d}">Je l’ai mangé → Journal</button></div>`}).join('')}
+document.addEventListener('click',e=>{const b=e.target.closest('#v-recettes button');if(!b)return;if(b.dataset.rd){S.dday=b.dataset.rd;save();renderRecettes()}else if(b.dataset.reat){const d=b.dataset.d,mi=+b.dataset.reat,T=d===TODAY?adjusted(d):dayTarget(d);logMeal(d,mi,buildMeal(d,mi,PLANS[S.p.plan].m[mi],T));b.textContent='Ajouté au journal';b.disabled=true}});
 function renderAchats(){
  const n=S.shopN,mon=addD(TODAY,-wi(TODAY)),agg=shopAgg(TODAY,n),groups=RAY.map(()=>[]);
  for(const[id,g]of Object.entries(agg)){const f=food(id);if(f)groups[rayon(f)].push([f,...buyLine(f,g)])}
@@ -1052,8 +1067,8 @@ function renderAchats(){
 }
 function shopText(){const n=S.shopN,agg=shopAgg(TODAY,n),G=RAY.map(()=>[]);for(const[id,g]of Object.entries(agg)){const f=food(id);if(f)G[rayon(f)].push(buyLine(f,g))}return`Courses diète — ${n} jours\n`+G.map((L,r)=>L.length?`\n${RAY[r]}\n`+L.map(([a,b])=>`☐ ${a} — ${b}`).join('\n'):'').join('')}
 document.addEventListener('toggle',e=>{const d=e.target;if(d.matches&&d.matches('details.aisle')){window._aiOpen=window._aiOpen||{};window._aiOpen[d.dataset.ai]=d.open}},true);
-$('#v-diete').addEventListener('change',e=>{const t=e.target;if(t.dataset.shop){S.shop[S.shopD+'|'+S.shopN+'|'+t.dataset.shop]=t.checked;save();t.closest('.si').classList.toggle('on',t.checked);clearTimeout(window._shT);window._shT=setTimeout(renderAchats,450)}else if(t.id==='shB'){S.batch=t.checked;save();renderDiet()}});
-$('#v-diete').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.shn){S.shopN=+b.dataset.shn;save();renderAchats()}else if(b.id==='shClr'){for(const k in S.shop)if(k.startsWith(S.shopD+'|'+S.shopN+'|'))delete S.shop[k];S.shopD=TODAY;save();renderAchats()}else if(b.id==='shCopy'){navigator.clipboard.writeText(shopText()).then(()=>{b.textContent='Liste copiée'},()=>{b.textContent='Copie refusée'})}});
+$('#v-courses').addEventListener('change',e=>{const t=e.target;if(t.dataset.shop){S.shop[S.shopD+'|'+S.shopN+'|'+t.dataset.shop]=t.checked;save();t.closest('.si').classList.toggle('on',t.checked);clearTimeout(window._shT);window._shT=setTimeout(renderAchats,450)}else if(t.id==='shB'){S.batch=t.checked;save();renderDiet()}});
+$('#v-courses').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.shn){S.shopN=+b.dataset.shn;save();renderAchats()}else if(b.id==='shClr'){for(const k in S.shop)if(k.startsWith(S.shopD+'|'+S.shopN+'|'))delete S.shop[k];S.shopD=TODAY;save();renderAchats()}else if(b.id==='shCopy'){navigator.clipboard.writeText(shopText()).then(()=>{b.textContent='Liste copiée'},()=>{b.textContent='Copie refusée'})}});
 
 /* ---------- Journal ---------- */
 let jSel=null;
@@ -2047,14 +2062,14 @@ function renderShop(){$('#shopOut').innerHTML=`
  <div class="pcat" style="--c:#ff7aa2"><i></i>Extras · ce que je prends en plus</div><p class="small mut" style="margin:4px 0 0">Pas indispensables pour progresser, mais je les aime. À ajouter à n’importe quel pack.</p>${prodHTML('coll')}${prodHTML('multi')}
  <details class="card" style="margin-top:16px"><summary><b>Ce que je ne mets pas dans le pack</b></summary><p class="small" style="margin:8px 0 0"><b>BCAA :</b> inutiles si tu manges assez de protéines (l’app te donne ta cible). <b>Brûleurs de graisse :</b> risques réels et promesses non autorisées. <b>Fer :</b> seulement si une prise de sang montre un manque ; en prendre sans raison peut être dangereux.</p></details>`}
 /* ---------- Navigation ---------- */
-const VIEWS=['aujourdhui','bilan','diete','journal','sport','progres','scan','shop'];
+const VIEWS=['aujourdhui','bilan','diete','recettes','courses','journal','sport','progres','scan','shop'];
 function route(){
  const v=VIEWS.includes(location.hash.slice(1))?location.hash.slice(1):'aujourdhui';
  VIEWS.forEach(x=>$('#v-'+x).classList.toggle('on',x===v));
  $('#sosBtn').style.display=v==='bilan'?'none':'';document.body.classList.toggle('shopmode',v==='shop');
- const G={journal:'diete',bilan:'progres',shop:'diete'}[v]||v;document.querySelectorAll('nav.tabs a').forEach(a=>{if(a.dataset.g===G)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
+ const G={journal:'diete',recettes:'diete',courses:'diete',bilan:'progres',shop:'diete'}[v]||v;document.querySelectorAll('nav.tabs a').forEach(a=>{if(a.dataset.g===G)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
  if(v!=='scan')scStop();if(v==='scan')renderScanHist();
- if(v==='aujourdhui')renderToday();if(v==='bilan')renderBilanForm();if(v==='diete')renderDiet();if(v==='journal'){if(!$('#jDate').value)$('#jDate').value=TODAY;renderJournal()}if(v==='sport')renderSport();if(v==='progres')renderProg();if(v==='shop')renderShop();
+ if(v==='aujourdhui')renderToday();if(v==='bilan')renderBilanForm();if(v==='diete'||v==='courses')renderDiet();if(v==='recettes')renderRecettes();if(v==='journal'){if(!$('#jDate').value)$('#jDate').value=TODAY;renderJournal()}if(v==='sport')renderSport();if(v==='progres')renderProg();if(v==='shop')renderShop();
  renderToday();window.scrollTo(0,0);
 }
 
