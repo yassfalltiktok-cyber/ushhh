@@ -107,6 +107,32 @@ pre,.scroll{overflow-x:auto}
 .acc .lnk{background:none;border:0;color:var(--mut);text-decoration:underline;font-size:14px;min-height:40px;padding:0}
 .acc .idc{border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin:6px 0 4px}
 </style>
+<style>
+.membar{display:block;width:100%;margin:12px 0 4px;padding:16px 14px;border-radius:20px;border:1px solid #ffffff2a;background:radial-gradient(120% 140% at 0% 0%,#3a3a44 0%,#0b0b0e 60%);color:#fff;text-align:center;font-family:inherit;box-shadow:inset 0 1px 0 #ffffff22}
+.membar small{display:block;letter-spacing:.4em;font-size:11px;color:#aaa}.membar b{display:block;font:700 30px 'Libre Caslon Text',Georgia,serif;letter-spacing:.12em;margin:2px 0}.membar span{font-size:12px;color:#bbb}
+.membar[aria-selected=true]{border-color:#fff;box-shadow:0 0 0 2px #fff,0 8px 30px #ffffff22}
+#cartFab{position:fixed;left:14px;bottom:calc(env(safe-area-inset-bottom,0px) + 92px);z-index:60;display:none;align-items:center;gap:6px;border:0;border-radius:999px;padding:9px 14px;font:800 14px system-ui;color:#fff;background:linear-gradient(135deg,#ff9f1c,#ff5d8f);box-shadow:0 6px 20px #ff5d8f55}
+body.shopmode #cartFab{display:flex}
+#cartFab .n{background:#fff;color:#ff5d8f;border-radius:999px;min-width:20px;height:20px;display:inline-flex;align-items:center;justify-content:center;font-size:12px;padding:0 5px}
+#cartFab.bump{animation:cbump .5s}@keyframes cbump{30%{transform:scale(1.18)}}
+#cartSh{position:fixed;inset:0;z-index:90;background:#000a;display:flex;align-items:flex-end}
+#cartSh[hidden]{display:none}
+#cartSh .cbox{width:100%;max-height:86vh;overflow:auto;background:#17121a;color:#fff;border-radius:22px 22px 0 0;padding:18px 16px calc(18px + env(safe-area-inset-bottom,0px))}
+#cartSh h2{margin:0 0 12px;font-size:22px}
+.cit{display:grid;grid-template-columns:62px 1fr auto;gap:10px;align-items:center;padding:10px 0;border-bottom:1px solid #ffffff14}
+.cit img{width:62px;height:62px;object-fit:cover;border-radius:12px;background:#fff}
+.cit b{display:block;font-size:14px}.cit small{color:#bbb}
+.cq{display:flex;align-items:center;gap:6px}.cq button{width:28px;height:28px;border-radius:50%;border:1px solid #ffffff33;background:#ffffff10;color:#fff;font-size:16px}
+.ctot{display:flex;justify-content:space-between;font-weight:800;font-size:17px;margin:14px 0 4px}
+.cpay{width:100%;border:0;border-radius:16px;padding:15px;font:800 16px system-ui;color:#fff;background:linear-gradient(135deg,#ff9f1c,#ff5d8f);margin-top:10px}
+.cempty{color:#bbb;padding:20px 0}
+.mlock{border-radius:20px;padding:22px 18px;background:linear-gradient(160deg,#241a2a,#120e16);border:1px solid #ffffff1f;text-align:center}
+.mlock .big{font-size:40px}.mlock b{display:block;font-size:19px;margin:6px 0}
+.mhead{border-radius:20px;padding:16px;background:linear-gradient(135deg,#1d1d22,#0d0d10);border:1px solid #ffffff22;margin-bottom:12px;text-align:center}
+.mhead .no{font:700 38px 'Libre Caslon Text',Georgia,serif;letter-spacing:.02em}
+.mhead small{letter-spacing:.3em;color:#bbb}
+.mgone{display:block;text-align:center;padding:11px;border-radius:14px;background:#ffffff12;color:#bbb;font-weight:700;margin-top:8px}
+</style>
 </head>
 <body>
 <div id="splash" role="dialog" aria-label="Ushhh">
@@ -1933,7 +1959,7 @@ function buyQ(u){const em=AU&&AU.email;return em?u+'?checkout%5Bemail%5D='+encod
 function accRender(){const B=$('#accB');if(!B)return;const m=`<p class="msg ${ACC.bad?'bad':'ok'}" id="aMsg">${ACC.msg?esc(ACC.msg):''}</p>`;
  if(AU){const sh=S.ship||{};const on=!!MEM;B.innerHTML=`<div class="idc"><b>${esc(AU.email||'')}</b><br><span class="small mut">${on?'Membre n° '+String(MEM.no).padStart(4,'0')+' · '+MEM.pts+' points':'Compte connecté'}</span></div>
  <p class="small mut">Tes progrès sont sauvegardés automatiquement. Sur un autre téléphone, connecte-toi avec la même adresse pour tout retrouver.</p>
- <h3 style="margin:18px 0 4px">Tes commandes</h3><p class="small" style="margin:0">Quand tu touches « Commander » dans la collection, ton e-mail est déjà rempli au paiement. À ta première commande, la boutique te propose de mémoriser ton adresse (compte client ou Shop Pay) : les fois suivantes, tu n’as plus rien à retaper.</p>${m}
+ <h3 style="margin:18px 0 4px">Tes commandes</h3><p class="small" style="margin:0">Quand tu passes au paiement depuis ton panier, ton e-mail est déjà rempli au paiement. À ta première commande, la boutique te propose de mémoriser ton adresse (compte client ou Shop Pay) : les fois suivantes, tu n’as plus rien à retaper.</p>${m}
  <h3 style="margin:22px 0 6px">Mon compte</h3><button class="lnk" id="aSync">Synchroniser maintenant</button><br><button class="lnk" id="aOut">Me déconnecter</button><br><button class="lnk" id="aDel" style="color:#ff8fa8">${ACC.delArm?'Touche encore pour supprimer définitivement':'Supprimer mon compte'}</button>
  <p class="small mut">Te déconnecter garde tes données sur ce téléphone. Supprimer ton compte efface tout ce qui est sauvegardé en ligne (carte, points, progrès) ; ce qui est sur ce téléphone reste.</p>`;return}
  if(ACC.st==='code'){B.innerHTML=`<p>On t’a envoyé un code à 6 chiffres à <b>${esc(ACC.email)}</b>.</p><p class="small mut">Pas reçu ? Regarde dans Promotions ou Spam. Le code expire dans 1 heure.</p>
@@ -2059,14 +2085,15 @@ document.addEventListener('click',e=>{if(e.target.closest('[data-ct],[data-st],[
 document.addEventListener('click',e=>{const a=e.target.closest('a[data-jump]');if(!a)return;const id=a.dataset.jump;setTimeout(()=>{const el=document.getElementById(id);el&&el.scrollIntoView({block:'start',behavior:'smooth'})},120)});
 function renderColl(){const el=$('#shopColl');if(!el)return;const n=Object.values(S.mugWish||{}).filter(Boolean).length,ct=S.collTab||'tasses';
 const tabs=[['tasses','Mugs',PVIEWS['np-mug-members-only'].u[0]],['gourdes','Gourdes',PVIEWS['np-gourde-built-in-silence'].u[0]],['vetements','Vêtements',PVIEWS['np-sweat-ushhh-rose'].u[0]],['sacs','Sacs','all-over-print-gym-bag-white-front-6b20ad3f6c125.jpg']];loadBags();
-const intro={tasses:`Vingt-quatre mugs, une seule règle : en dire moins. Blancs, noirs ou émaillés, ${MUG_PRICE}.`,gourdes:'Pour la salle, le bureau, la route. Inox isotherme, la marque discrète. Dès 32,90 €.',vetements:'Casquettes et sweats brodés, la marque en petit. Pour celles et ceux qui n’ont rien à prouver.',sacs:'Sacs de sport, grand sac, sacoche, sac à dos. Choisis la couleur du logo : ton sur ton, blanc, gris, jaune, rose, violet ou turquoise.'}[ct];
+const intro={tasses:`Vingt-quatre mugs, une seule règle : en dire moins. Blancs, noirs ou émaillés, ${MUG_PRICE}.`,gourdes:'Pour la salle, le bureau, la route. Inox isotherme, la marque discrète. Dès 32,90 €.',vetements:'Casquettes et sweats brodés, la marque en petit. Pour celles et ceux qui n’ont rien à prouver.',membre:'L’édition des 50 premiers membres : une gourde et un sweat à ton numéro, en un seul exemplaire.',sacs:'Sacs de sport, grand sac, sacoche, sac à dos. Choisis la couleur du logo : ton sur ton, blanc, gris, jaune, rose, violet ou turquoise.'}[ct];
 let body='';if(ct==='tasses')body=`<div class="coll-g">${bagHTML(SIGM)}${npOf('mug')}</div>`;
 else if(ct==='gourdes')body=`<div class="coll-g">${bagHTML(SIGG)}${npOf('gourde')}${BOTTLES.map(bottleHTML).join('')}</div>`;
+else if(ct==='membre')body='<div id="memBox"><p class="mut">Chargement…</p></div>';
 else if(ct==='sacs')body=BAGIMG?`<div class="coll-g">${BAGS.map(bagHTML).join('')}</div>`:'<p class="mut">Chargement des sacs…</p>';
 else body=`<div class="coll-sec">Sweats</div><div class="coll-g">${npOf('sweat')}${CLOTHES.map(clothHTML).join('')}</div><div class="coll-sec">Casquettes</div><div class="coll-g">${npOf('cap')}${capHTML()}</div>`;
-el.innerHTML=`<span class="coll-soon">${SHOP_OPEN?'Boutique ouverte':'Bientôt'}</span><h2 class="coll-h">La collection Ushhh</h2><p class="coll-p">Des objets pour celles et ceux qui avancent en silence. Fabriqués à la demande en Europe, un par un, pour ne rien produire en trop. ${SHOP_OPEN?'Choisis, touche « Commander » : c’est fabriqué pour toi et livré chez toi.':'La boutique ouvre bientôt : touche « Je la veux » sur tes préférées.'}${n?` <b>${n} dans tes envies.</b>`:''}</p>
-<div class="cbub ctabs" role="tablist">${tabs.map(([k,l,im])=>`<button type="button" role="tab" data-ct="${k}" aria-selected="${ct===k}"><img src="${VCDN+im}?width=240" alt="" loading="lazy" width="240" height="240"><span>${l}</span></button>`).join('')}</div>
-<p class="coll-ship">${intro} Livraison calculée au paiement (environ ${MUG_SHIP} en France).</p>${body}`}
+el.innerHTML=`<span class="coll-soon">${SHOP_OPEN?'Boutique ouverte':'Bientôt'}</span><h2 class="coll-h">La collection Ushhh</h2><p class="coll-p">Des objets pour celles et ceux qui avancent en silence. Fabriqués à la demande en Europe, un par un, pour ne rien produire en trop. ${SHOP_OPEN?'Ajoute au panier, paie tout en une fois : c’est fabriqué pour toi et livré chez toi.':'La boutique ouvre bientôt : touche « Je la veux » sur tes préférées.'}${n?` <b>${n} dans tes envies.</b>`:''}</p>
+<div class="cbub ctabs" role="tablist">${tabs.map(([k,l,im])=>`<button type="button" role="tab" data-ct="${k}" aria-selected="${ct===k}"><img src="${/^http/.test(im)?im:VCDN+im+'?width=240'}" alt="" loading="lazy" width="240" height="240"><span>${l}</span></button>`).join('')}</div><button type="button" class="membar" data-ct="membre" aria-selected="${ct==='membre'}"><small>ÉDITION</small><b>MEMBER</b><span>N° 001 — 050 · réservée aux 50 premiers</span></button>
+<p class="coll-ship">${intro} Livraison calculée au paiement (environ ${MUG_SHIP} en France).</p>${body}`;if(ct==='membre'&&window.loadMem)loadMem()}
 document.addEventListener('click',e=>{const z=e.target.closest('[data-sz]');if(!z)return;const card=z.closest('[data-mk]'),k=card.dataset.mk,c=CLOTHES.find(x=>x[0]===k);S.size=S.size||{};S.size[k]=z.dataset.sz;save();card.querySelectorAll('[data-sz]').forEach(b=>b.setAttribute('aria-pressed',b===z));const a=card.querySelector('[data-buyc]');if(a)a.href=buyQ(`${SHOP_URL}/cart/${c[4][z.dataset.sz]}:1`)});
 document.addEventListener('click',e=>{const t=e.target.closest('[data-ct]');if(!t)return;S.collTab=t.dataset.ct;save();renderColl();const c=$('#shopColl .ctabs');c&&c.scrollIntoView({block:'start',behavior:'smooth'})});
 document.addEventListener('click',e=>{const t=e.target.closest('[data-st]');if(t){const c=t.dataset.st==='coll';document.querySelectorAll('.stog [data-st]').forEach(b=>b.setAttribute('aria-selected',b===t));$('#shopSupp').hidden=c;$('#shopColl').hidden=!c;$('#shopSub').textContent=c?(SHOP_OPEN?'Tasses, gourdes et vêtements Ushhh.':'Les tasses Ushhh. Bientôt disponibles.'):'Les compléments que je prends et que je conseille. Rien de plus.';if(c)renderColl();return}
@@ -2199,7 +2226,42 @@ function tourShow(){const L=tourSteps();if(_tI>=L.length)return tourEnd();const[
 (function tw(n){try{if(S.tourSeen)return;const ok=!document.getElementById('splash')&&$('#menuSh').hidden;if(!ok){if(n<3600)setTimeout(()=>tw(n+1),700);return}setTimeout(()=>{if(!S.tourSeen){location.hash='aujourdhui';setTimeout(tourWelcome,400)}},600)}catch(_){}})(0);
 
 try{if('serviceWorker' in navigator&&location.protocol==='https:'&&!/claude/.test(location.hostname))navigator.serviceWorker.register('sw.js').catch(()=>{})}catch(e){}
+(function(){
+var CK='ushhh.cart',CART=[];try{CART=JSON.parse(localStorage.getItem(CK))||[]}catch(e){}
+function save(){try{localStorage.setItem(CK,JSON.stringify(CART))}catch(e){}badge()}
+function num(p){return parseFloat(String(p||'0').replace(/[^\d,.]/g,'').replace(',','.'))||0}
+function eur(x){return x.toFixed(2).replace('.',',')+' €'}
+function badge(){var f=document.getElementById('cartFab');if(!f){f=document.createElement('button');f.id='cartFab';f.type='button';f.setAttribute('aria-label','Mon panier');f.innerHTML='🛍️ Panier <span class="n">0</span>';document.body.appendChild(f);f.addEventListener('click',open)}var n=CART.reduce(function(a,x){return a+x.q},0);f.querySelector('.n').textContent=n;f.classList.toggle('has',n>0)}
+function info(a){var c=a.closest('[data-mk]')||a.closest('.mugc')||a.parentElement;var n=((c.querySelector('b')||c.querySelector('h3')||{}).textContent||'Article').trim();var im=(c.querySelector('img')||{}).src||'';var pm=(c.textContent.match(/(\d+[,.]\d{2})\s?€/)||[])[1]||'0';var o=[].slice.call(c.querySelectorAll('[aria-pressed="true"]')).map(function(b){return(b.getAttribute('aria-label')||b.textContent||'').trim()}).filter(Boolean).join(' · ');return{n:a.dataset.cn||n,im:a.dataset.cim||im,p:num(a.dataset.cp||pm),o:a.dataset.co||o,mem:a.dataset.mem||''}}
+function add(v,a){var it=CART.find(function(x){return x.v===v});if(it){if(it.mem){toast('Cette pièce est unique : elle est déjà dans ton panier.');return}it.q++}else{var i=info(a);CART.push({v:v,q:1,n:i.n,im:i.im,p:i.p,o:i.o,mem:i.mem})}save();var f=document.getElementById('cartFab');f.classList.remove('bump');void f.offsetWidth;f.classList.add('bump');toast('Ajouté au panier ✓')}
+function toast(t){if(typeof ushToast==='function')ushToast(t)}
+function url(){var u=SHOP_URL+'/cart/'+CART.map(function(x){return x.v+':'+x.q}).join(',');var q=[];var em=(typeof AU!=='undefined'&&AU)?AU.email:'';if(em)q.push('checkout%5Bemail%5D='+encodeURIComponent(em));var m=CART.find(function(x){return x.mem});if(m)q.push('attributes%5BMembre%5D='+encodeURIComponent('N° '+m.mem));return q.length?u+'?'+q.join('&'):u}
+function render(){var b=document.querySelector('#cartSh .cbox');var tot=CART.reduce(function(a,x){return a+x.p*x.q},0);b.innerHTML='<h2>Ton panier</h2>'+(CART.length?CART.map(function(x,i){return'<div class="cit"><img src="'+x.im+'" alt=""><div><b>'+esc(x.n)+'</b><small>'+esc(x.o||'')+(x.o?' · ':'')+eur(x.p)+'</small></div><div class="cq">'+(x.mem?'':'<button type="button" data-cq="'+i+'" data-d="-1" aria-label="Retirer un">−</button><span>'+x.q+'</span><button type="button" data-cq="'+i+'" data-d="1" aria-label="Ajouter un">+</button>')+'<button type="button" data-cx="'+i+'" aria-label="Supprimer">✕</button></div></div>'}).join('')+'<div class="ctot"><span>Total</span><span>'+eur(tot)+'</span></div><small style="color:#bbb">Livraison calculée au paiement. Tout arrive dans un seul paiement.</small><button type="button" class="cpay" id="cPay">Passer au paiement</button>':'<p class="cempty">Ton panier est vide. Touche « Ajouter au panier » sur un article.</p>')+'<button type="button" class="lnk" id="cClose" style="margin-top:14px">Continuer mes achats</button>'}
+function open(){var s=document.getElementById('cartSh');if(!s){s=document.createElement('div');s.id='cartSh';s.innerHTML='<div class="cbox" role="dialog" aria-label="Panier"></div>';document.body.appendChild(s);s.addEventListener('click',function(e){if(e.target===s||e.target.id==='cClose'){s.hidden=true;return}var q=e.target.closest('[data-cq]');if(q){var it=CART[+q.dataset.cq];it.q=Math.max(1,it.q+ +q.dataset.d);save();render();return}var x=e.target.closest('[data-cx]');if(x){CART.splice(+x.dataset.cx,1);save();render();return}if(e.target.id==='cPay'){window.open(url(),'_blank','noopener');try{localStorage.setItem(CK+'.last',JSON.stringify(CART))}catch(_){}CART=[];save();s.hidden=true;toast('Paiement ouvert. Ton panier a été vidé.')}})}s.hidden=false;render()}
+document.addEventListener('click',function(e){var a=e.target.closest('a[href*="/cart/"]');if(!a||a.href.indexOf(SHOP_URL)!==0||a.closest('#cartSh'))return;var m=a.href.match(/\/cart\/(\d+):/);if(!m)return;e.preventDefault();e.stopPropagation();add(m[1],a)},true);
+function relabel(){[].forEach.call(document.querySelectorAll('a[href*="/cart/"]'),function(a){if(a.textContent.trim()==='Commander')a.textContent='Ajouter au panier'})}
+new MutationObserver(function(){relabel()}).observe(document.body,{childList:true,subtree:true});
+badge();relabel();
+/* ---- Édition MEMBER ---- */
+var MIMG='https://files.cdn.printful.com/upload/product-templates/0d/0daa9557407f39c1412517924203a6d1_l';
+window.MEMTILE=MIMG;
+window.loadMem=function(){var box=document.getElementById('memBox');if(!box)return;var no=(typeof MEM!=='undefined'&&MEM)?MEM.no:0;var au=(typeof AU!=='undefined'&&AU);
+if(!au||!no){box.innerHTML='<div class="mlock"><div class="big">🔒</div><b>Réservée aux 50 premiers membres</b><p class="mut">Une gourde et un sweat à ton numéro de membre, en un seul exemplaire. Connecte-toi à ton compte ushhh. pour voir si tu en fais partie.</p><button type="button" class="cpay" data-menu="compte">Me connecter</button></div>';return}
+if(no>50){box.innerHTML='<div class="mlock"><div class="big">🔒</div><b>Réservée aux membres 001 à 050</b><p class="mut">Tu es membre N° '+String(no).padStart(4,'0')+'. Les 50 premières places sont prises. D’autres éditions arriveront pour les membres.</p></div>';return}
+var s=String(no).padStart(3,'0');box.innerHTML='<div class="mhead"><small>MEMBER</small><div class="no">N° '+s+'</div><span class="mut">Tes pièces. Il n’en existe qu’une de chaque, à ton numéro.</span></div><div class="coll-g" id="memG"><p class="mut">Chargement de tes pièces…</p></div>';
+Promise.all(['gourde-noire','sweat'].map(function(k){return fetch(SHOP_URL+'/products/member-n-'+s+'-'+k+'.js').then(function(r){return r.ok?r.json():null}).catch(function(){return null})})).then(function(R){var g=document.getElementById('memG');if(!g)return;var h='';R.forEach(function(p,i){if(!p)return;var img=(p.featured_image||'').replace(/^\/\//,'https://');img=img+(img.indexOf('?')>0?'&':'?')+'width=520';var pr=eur(p.price/100);var nm=i===0?'Ta gourde N° '+s:'Ton sweat N° '+s;var vs=p.variants.filter(function(v){return v.available});var btn;
+if(!vs.length||(i===1&&vs.length<p.variants.length))btn='<span class="mgone">Déjà commandé ✓</span>';
+else if(i===0)btn='<a class="mbuy" href="'+SHOP_URL+'/cart/'+vs[0].id+':1" data-mem="'+s+'" data-cn="'+nm+'" data-cp="'+pr+'" data-cim="'+img+'">Ajouter au panier</a>';
+else btn='<div class="szs" role="group" aria-label="Taille">'+p.variants.map(function(v,j){return'<button type="button" data-msz="'+v.id+'" aria-pressed="'+(j===1)+'"'+(v.available?'':' disabled')+'>'+esc(v.title)+'</button>'}).join('')+'</div><a class="mbuy" id="memSw" href="'+SHOP_URL+'/cart/'+(p.variants[1]||p.variants[0]).id+':1" data-mem="'+s+'" data-cn="'+nm+'" data-cp="'+pr+'" data-cim="'+img+'">Ajouter au panier</a>';
+h+='<div class="mugc"><span class="mimg"><img src="'+img+'" alt="'+nm+'" loading="lazy" width="520" height="520"></span><b>'+nm+'</b><div class="mprice">'+pr+'</div><small>'+(i===0?'Inox isotherme 500 ml, ton numéro à la verticale.':'ushhh. brodé ton sur ton, ton numéro brodé en blanc dessous.')+'</small>'+btn+'</div>'});g.innerHTML=h||'<p class="mut">Tes pièces arrivent très bientôt.</p>'})};
+document.addEventListener('click',function(e){var b=e.target.closest('[data-msz]');if(!b)return;var c=b.closest('.mugc');c.querySelectorAll('[data-msz]').forEach(function(x){x.setAttribute('aria-pressed',x===b)});var a=c.querySelector('#memSw');a.href=SHOP_URL+'/cart/'+b.dataset.msz+':1';a.dataset.co='Taille '+b.textContent});
+})();
 }
+
+
+
+
 </script>
+
 </body>
 </html>
