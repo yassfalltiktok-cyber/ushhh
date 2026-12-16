@@ -1094,9 +1094,9 @@ function buildMeal(d,mi,meal,T){
  const R={bf:['bfp','bfc','fr','bff'],main:['mp','mc','lg','mf'],snack:['sp','fr']}[meal.t];
  const tot=()=>its.reduce((a,x)=>(a.k+=x.f.k*x.g/100,a.p+=x.f.p*x.g/100,a.l+=x.f.l*x.g/100,a),{k:0,p:0,l:0});
  const pf=pk(0,R[0],key+'|0');
- if(pf){const pow=pf.p>50;its.push({f:pf,g:r5(clamp(Pm*.85/(pf.p/100),pow?20:60,pow?45:300)),s:0})}
- if(R[2]){const x=pick(R[2],key+'|2',its.map(y=>y.f.id));if(x)its.push({f:x,g:R[2]==='lg'?200:120,s:2})}
- if(meal.t==='snack'){const x=pick('fr',key+'|1');if(x)its.push({f:x,g:120,s:1})}
+ if(pf){const pow=pf.p>50;its.push({f:pf,g:r5(Math.min(clamp(Pm*.85/(pf.p/100),pow?20:60,pow?45:300),Math.max(pow?20:60,(meal.t==='main'?.75:.6)*K/(pf.k/100)))),s:0})}
+ if(R[2]){const x=pick(R[2],key+'|2',its.map(y=>y.f.id));if(x)its.push({f:x,g:R[2]==='lg'?200:meal.t==='bf'?r5(clamp((K-tot().k)/(x.k/100),60,120)):120,s:2})}
+ if(meal.t==='snack'){const x=pick('fr',key+'|1');if(x)its.push({f:x,g:r5(clamp((K-tot().k)/(x.k/100),80,250)),s:1})}
  if(R[3]){const x=pick(R[3],key+'|3',its.map(y=>y.f.id));if(x){const lr=Lm-tot().l;const g=r5(clamp(lr/(x.l/100),0,x.id==='huile'?15:x.id==='avocat'?80:30));if(g>0)its.push({f:x,g,s:3})}}
  if(meal.t!=='snack'){const x=pk(1,R[1],key+'|1');if(x){if(meal.t==='main'){const sc=pickSauce(pf&&pf.id,x.id,key+'|4',its.map(y=>y.f.id));if(sc&&K-tot().k>sc.f.k*sc.g/100-.05*K)its.push(sc)}const g=r5(clamp((K-tot().k)/(x.k/100),0,x.r.includes('bfc')?120:400));if(g>0)its.push({f:x,g,s:1})}}
  const t=its.reduce((a,x)=>{const q=x.g/100;a.k+=x.f.k*q;a.P+=x.f.p*q;a.G+=x.f.g*q;a.L+=x.f.l*q;return a},{k:0,P:0,G:0,L:0});
