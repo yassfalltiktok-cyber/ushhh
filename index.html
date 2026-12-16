@@ -1341,7 +1341,7 @@ whey:['Secoue la poudre au shaker avec 250 ml d’eau froide.',1,'Shake protéin
 poisprot:['Secoue la poudre au shaker avec 250 ml d’eau froide.',1,'Shake protéiné']};
 const lc=x=>x.f.n.toLowerCase().replace(/\s*cuite?s?$/,'');
 function recipe(M,meal){
- if(M.fmt==='pancakes'){const g=s=>M.its.find(x=>x.s===s),oe=g(0),av=g(1),fr=g(2),gr=g(5),mi=g(6);const st=[`Mixe ${av?av.g:40} g de flocons d’avoine en farine (10 secondes au mixeur).`,`Ajoute ${oe?Math.max(1,Math.round(oe.g/55))+' œuf'+(Math.round(oe.g/55)>1?'s':''):'les œufs'}${gr?', '+gr.g+' g de '+lc(gr):''}, une pincée de levure (facultatif) et de cannelle. Mixe encore 10 secondes.`,'Fais chauffer une poêle antiadhésive à feu moyen, avec une goutte d’huile essuyée au papier.','Verse une petite louche de pâte par pancake. Retourne quand des bulles apparaissent (environ 2 min), puis 1 min de l’autre côté.',`Empile, ajoute ${fr?fr.g+' g de '+lc(fr):'le fruit'} par-dessus${mi?' et '+mi.g+' g de miel':''}.`];return{title:'Pancakes protéinés',t:15,st,img:''}}
+ if(M.fmt==='pancakes'){const g=s=>M.its.find(x=>x.s===s),oe=g(0),av=g(1),fr=g(2),gr=g(5),mi=g(6);const st=[`Mixe ${av?av.g:40} g de flocons d’avoine en farine (10 secondes au mixeur).`,`Ajoute ${oe?Math.max(1,Math.round(oe.g/55))+' œuf'+(Math.round(oe.g/55)>1?'s':''):'les œufs'}${gr?', '+gr.g+' g de '+lc(gr):''}, une pincée de levure (facultatif) et de cannelle. Mixe encore 10 secondes.`,'Fais chauffer une poêle antiadhésive à feu moyen, avec une goutte d’huile essuyée au papier.','Verse une petite louche de pâte par pancake. Retourne quand des bulles apparaissent (environ 2 min), puis 1 min de l’autre côté.',`Empile, ajoute ${fr?fr.g+' g de '+lc(fr):'le fruit'} par-dessus${mi?' et '+mi.g+' g de miel':''}.`];return{title:'Pancakes protéinés',t:15,st,img:'pancakes'}}
  const by=s=>M.its.find(x=>x.s===s),pr=by(0),c1=by(1),c2=by(2),fa=by(3),st=[];let t=0,title='';
  const P=pr&&PM[pr.f.id];
  if(pr){if(P){st.push(P[0]+(pr.f.id==='oeuf'?` (≈ ${Math.max(1,Math.round(pr.g/55))} œufs)`:''));t+=P[1]}else if(!/skyr|fblanc|grec/.test(pr.f.id)){st.push(`Prépare ${pr.g} g de ${lc(pr)}.`);t+=3}}
@@ -1382,7 +1382,7 @@ function recipe(M,meal){
  else{const al=IMGAL[pid]||pid;img=al&&PLATIMG.has(al)?al:'lentilles'}
  return{title:title.charAt(0).toUpperCase()+title.slice(1),t,st,img};
 }
-const IMGAL={merlu:'cabillaud',maquereau:'saumon',sardine:'thon',cuisse:'poulet',veau:'dinde',calamar:'crevette',tofuf:'tofu'};const PLATIMG=new Set(['poulet','dinde','boeuf5','steak','canard','agneau','porc','saumon','cabillaud','thon','crevette','oeuf','blanc','tofu','tempeh','seitan']);
+const IMGAL={};const PLATIMG=new Set(['merlu','maquereau','sardine','cuisse','veau','calamar','tofuf','poulet','dinde','boeuf5','steak','canard','agneau','porc','saumon','cabillaud','thon','crevette','oeuf','blanc','tofu','tempeh','seitan']);
 function recipeHTML(M,meal){if(!M.its.length)return'';const R=recipe(M,meal);return`${R.img?`<div class="dish"><img src="img/ex/plat_${R.img}.jpg" alt="${esc(R.title)}" loading="lazy"><span>À quoi ça ressemble</span></div>`:''}<details class="rc"><summary>Recette : ${esc(R.title)} · ${R.t||2} min</summary><ol>${R.st.map(s=>`<li>${esc(s)}</li>`).join('')}</ol><p class="note">Quantités calculées pour ta cible. Poids crus, sauf quand « cuit » est précisé. Herbes, épices, citron, vinaigre, ail : à volonté. Sauce, sucre, fromage en plus : à peser dans le journal.</p></details>`}
 
 /* ---------- Schémas d’exercices ---------- */
