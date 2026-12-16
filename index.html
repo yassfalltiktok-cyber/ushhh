@@ -2125,7 +2125,7 @@ async function syncNow(full){if(!AU)return;const rows=await sbRest('members?id=e
  if(!row){row=(await sbRest('members',{method:'POST',body:JSON.stringify({id:AU.uid,...(isBlank(S)?{prenom:(S.p.prenom||'').trim()||null,photo:S.avatar||null,data:{},ship:S.ship||null}:syncPayload())})}))[0];S._uid=AU.uid;try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
  else applyRemote(row);
  if(!isBlank(S)){const r2=await sbRest('members?id=eq.'+AU.uid,{method:'PATCH',body:JSON.stringify(syncPayload())});if(r2&&r2[0])row=r2[0]}
- MEM=memLite(row);auSave();if(full)reRender()}
+ MEM=memLite(row);auSave();if(full)reRender();try{resetCheck()}catch(e){}}
 function reRender(){try{if(typeof applyPal==='function'&&S.pal)applyPal(S.pal)}catch(e){}try{route()}catch(e){}try{renderProf()}catch(e){}}
 let syT=null;function syncSoon(){if(!AU)return;clearTimeout(syT);syT=setTimeout(syncPush,2500)}
 async function syncPush(){if(!AU||isBlank(S))return;try{const r=await sbRest('members?id=eq.'+AU.uid,{method:'PATCH',body:JSON.stringify(syncPayload())});if(r&&r[0]){const p0=MEM&&MEM.pts;MEM=memLite(r[0]);auSave();if(p0!==MEM.pts&&$('#v-progres').classList.contains('on'))renderProf()}}catch(e){}}
@@ -2358,6 +2358,9 @@ document.addEventListener('click',e=>{const n=e.target.closest('[data-shopnotify
 function stimeHTML(){const a=S.stimes||[];if(a.length<3)return '';const B=[['le matin',0],['le midi',0],['l’après-midi',0],['le soir',0]];a.forEach(([,h])=>{B[h<11?0:h<15?1:h<18?2:3][1]++});const m=B.reduce((x,y)=>y[1]>x[1]?y:x);return `<p class="small mut" style="margin:10px 0 0">Tu t’entraînes surtout <b>${m[0]}</b> (${m[1]} séance${m[1]>1?'s':''} sur ${a.length}).</p>`}
 setTimeout(()=>{try{sgMaybe()}catch(e){}},2500);
 
+/* ---------- Remise à zéro ponctuelle des membres 1, 2 et 3 (compte et numéro gardés) ---------- */
+let _rsBusy=false;async function resetCheck(){if(_rsBusy||!AU||!MEM||![1,2,3].includes(+MEM.no))return;try{if(localStorage.getItem('ushhh.reset')==='r1')return}catch(e){return}_rsBusy=true;try{await sbRest('members?id=eq.'+AU.uid,{method:'PATCH',body:JSON.stringify({data:{v:1,_t:Date.now()}})});localStorage.setItem('ushhh.reset','r1');localStorage.removeItem(KEY);localStorage.removeItem('ushhh.intro');location.hash='';location.reload()}catch(e){_rsBusy=false}}
+setTimeout(()=>{try{resetCheck()}catch(e){}},1500);
 /* ---------- Ushhh Scan ---------- */
 let scStream=null,scDet=null,scTimer=null,scBusy=false;
 async function scDetector(){if(scDet)return scDet;const fm=['ean_13','ean_8','upc_a','upc_e'];
