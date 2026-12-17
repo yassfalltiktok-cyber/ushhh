@@ -2054,10 +2054,10 @@ bra:{t:'Brassières ushhh.',m:'Brassière rembourrée, coupe sport',sz:['XS','S'
  body:[['Tour de poitrine','84','88','92','100','108','116'],['Tour sous la poitrine','70','74','78','85','92','99']],
  flat:[['Demi-largeur poitrine','32','34','36','40','44','48'],['Demi-largeur bande','31','33','35','39','43','47'],['Hauteur devant','26','28','30','32','34','36']],
  tip:'Fie-toi surtout au <b>tour sous la poitrine</b>. Entre deux tailles, prends celle du dessus.'},
-leg:{t:'Leggings ushhh.',m:'Legging taille haute avec poches',sz:['2XS','XS','S','M','L','XL','2XL','3XL','4XL','5XL','6XL'],
- body:[['Tour de taille','60','64','68','72','80','88','96','104','112','120','128'],['Tour de hanches','86','90','94','98','106','114','122','130','138','146','154']],
- flat:[['Entrejambe','66','66','66','66','66','66','66','66','67','67','67'],['Hauteur taille devant','26','26','27','27','28','29','30','31','33','34','35']],
- tip:'Tissu gainant qui serre. Entre deux tailles : la plus petite pour un maintien ferme, la plus grande pour plus de confort.'}};
+leg:{t:'Leggings ushhh.',m:'Legging yoga taille haute',sz:['XS','S','M','L','XL'],
+ body:[['Tour de taille','64','68','72','80','88'],['Tour de hanches','90','94','98','106','114']],
+ flat:[['Entrejambe','69','70','71','73','75'],['Hauteur taille devant','25','26','27','29','31']],
+ tip:'Tissu doux et extensible qui gaine. Entre deux tailles : prends la plus petite.'}};
 function tgKey(k){return /^np-sweat|^mem-.*sweat/.test(k)?'sweat':/^np-leg/.test(k)?'leg':/^np-bra/.test(k)?'bra':k==='v-hoodie'?'crop':''}
 function tgBtn(k){const g=tgKey(k);return g?`<button type="button" class="lnk tgb" data-menu="tg-${g}">Guide des tailles</button>`:''}
 function tgTab(sz,rows){return `<div class="tgw"><table class="tgt"><thead><tr><th></th>${sz.map(x=>`<th>${x}</th>`).join('')}</tr></thead><tbody>${rows.map(r=>`<tr><th>${r[0]}</th>${r.slice(1).map(v=>`<td>${v}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`}
@@ -2319,7 +2319,7 @@ const LCAT={tasses:p=>/^(Tasse|Off |Mug)/i.test(p.title),gourdes:p=>/^Gourde/i.t
 const LSUB=[['sweats','Hoodies',p=>/^(Hoodie|Sweat|Crop)/i.test(p.title)],['tees','T-shirts',p=>/^T-shirt/i.test(p.title)],['leg','Leggings',p=>/^Legging/i.test(p.title)],['bra','Brassières',p=>/^Brassi/i.test(p.title)],['caps','Casquettes',p=>/^Casquette/i.test(p.title)]];
 const lprice=p=>{const v=(p.variants||[]).map(x=>+x.price).filter(x=>x>0);if(!v.length)return'';const m=Math.min(...v);return(Math.max(...v)>m?'Dès ':'')+m.toFixed(2).replace('.',',')+' €'};
 const LSIG=p=>/brodé — ushhh\.|— ushhh\. grand dos/i.test(p.title)?1:0;const LBACK=/grand dos|In silence|Définition|They heard nothing|No announcement|Moins tu en dis/i,LVI={};
-const lfiles=p=>{const L=(p.images||[]).map(i=>i.src.split('?')[0]);if(/^(Hoodie|Sweat|Crop|T-shirt)/i.test(p.title))return L;const isS=/^(Sweat|Crop)/i.test(p.title);const pick=re=>L.findIndex(x=>re.test(x));let f=isS&&LBACK.test(p.title)?pick(/-back-/):-1;if(f<0)f=pick(/-front-(?!2)/);if(f>0)L.unshift(L.splice(f,1)[0]);return L};
+const lfiles=p=>{const L=(p.images||[]).map(i=>i.src.split('?')[0]);if(/^(Hoodie|Sweat|Crop|T-shirt|Legging|Brassi)/i.test(p.title))return L;const isS=/^(Sweat|Crop)/i.test(p.title);const pick=re=>L.findIndex(x=>re.test(x));let f=isS&&LBACK.test(p.title)?pick(/-back-/):-1;if(f<0)f=pick(/-front-(?!2)/);if(f>0)L.unshift(L.splice(f,1)[0]);return L};
 const limg=p=>{const L=lfiles(p);return L.length?L[0]+'?width=520':''};
 const ltg=p=>/^Crop/i.test(p.title)?'crop':/^(Sweat|Hoodie)/i.test(p.title)?'sweat':/^T-shirt/i.test(p.title)?'tee':/^Legging/i.test(p.title)?'leg':/^Brassi/i.test(p.title)?'bra':'';
 function liveHTML(p){const k='lv-'+p.handle,L=lfiles(p);PVIEWS[k]={u:L.map(x=>x.split('/').pop())};LVI[k]=[k,p.title];const g=ltg(p);return `<div class="mugc" data-mk="${k}"><span class="mimg" role="button" aria-label="Voir sous tous les angles">${L.length?`<img src="${L[0]}?width=520" alt="${esc(p.title)}" loading="lazy" width="520" height="520">`:'<span style="display:block;aspect-ratio:1"></span>'}${L.length>1?'<span class="b3">360°</span>':''}</span><b>${esc(p.title)}</b><div class="mprice">${lprice(p)}</div>${g?`<button type="button" class="lnk tgb" data-menu="tg-${g}">Guide des tailles</button>`:''}${SHOP_OPEN?`<a class="mbuy" href="${SHOP_URL}/products/${p.handle}" target="_blank" rel="noopener">Commander</a>`:'<span class="mbuy" aria-disabled="true" style="opacity:.55;pointer-events:none">Bientôt disponible</span>'}</div>`}
