@@ -122,7 +122,7 @@ pre,.scroll{overflow-x:auto}
 .cree-ntf{display:flex;flex-direction:column;gap:6px;margin-top:6px;padding-top:12px;border-top:1px solid var(--line)}.cree-sz{display:flex;flex-wrap:wrap;gap:6px}.cree-sz button{min-width:46px;min-height:40px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:inherit;font-weight:700;padding:0 10px}.cree-sz button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 .sheet{position:fixed;inset:0;z-index:9998;background:#000a;display:flex;align-items:flex-end;justify-content:center}.sheet[hidden]{display:none}.sheet .ibx{background:var(--bg);color:var(--ink);width:100%;max-width:520px;border-radius:22px 22px 0 0;padding:22px 18px calc(22px + env(safe-area-inset-bottom,0px));display:flex;flex-direction:column;gap:10px;max-height:90vh;overflow:auto}.sheet h3{margin:0}.sheet p{margin:0}.sheet textarea{width:100%;box-sizing:border-box;border:1px solid var(--line);border-radius:12px;padding:10px;font:inherit;background:var(--card);color:var(--ink)}.stars{display:flex;gap:8px;justify-content:center;margin:6px 0}.stars button{font-size:34px;line-height:1;background:none;border:0;color:var(--line);min-height:44px;min-width:44px;padding:0}.stars button.on{color:#ffc23d}
 .pairqr{background:#fff;border-radius:16px;padding:10px;width:min(260px,70vw);margin:4px auto;aspect-ratio:1;display:flex;align-items:center;justify-content:center;color:#111}.pairqr svg{width:100%;height:100%}.scanv{width:100%;max-height:45vh;object-fit:cover;border-radius:16px;background:#000}.pairok{background:var(--card);border-radius:14px;padding:12px}
-.courses{margin:14px 0 18px;border-radius:20px;background:linear-gradient(135deg,var(--blue),#8b7cff 55%,var(--pink));padding:2px}.courses>summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:12px;background:var(--card);border-radius:18px;padding:14px 16px;min-height:60px}.courses>summary::-webkit-details-marker{display:none}.courses>summary::after{content:'+';margin-left:auto;font-size:24px;line-height:1}.courses[open]>summary::after{content:'−'}.courses .cico{width:40px;height:40px;flex:none;border-radius:12px;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,var(--blue),var(--pink));color:#fff;font-size:18px}.courses .ctx{display:flex;flex-direction:column;gap:2px}.courses .ctx b{font-family:Fredoka,sans-serif;font-size:19px}.courses .ctx small{font-size:13px;color:var(--mut)}.courses-in{display:flex;flex-direction:column;gap:12px;padding:12px 0 2px;background:var(--bg)}.courses-in>.sec{margin:0}
+.courses{margin-top:18px;margin:14px 0 18px;border-radius:20px;background:linear-gradient(135deg,var(--blue),#8b7cff 55%,var(--pink));padding:2px}.courses>summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:12px;background:var(--card);border-radius:18px;padding:14px 16px;min-height:60px}.courses>summary::-webkit-details-marker{display:none}.courses>summary::after{content:'+';margin-left:auto;font-size:24px;line-height:1}.courses[open]>summary::after{content:'−'}.courses .cico{width:40px;height:40px;flex:none;border-radius:12px;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,var(--blue),var(--pink));color:#fff;font-size:18px}.courses .ctx{display:flex;flex-direction:column;gap:2px}.courses .ctx b{font-family:Fredoka,sans-serif;font-size:19px}.courses .ctx small{font-size:13px;color:var(--mut)}.courses-in{display:flex;flex-direction:column;gap:12px;padding:12px 0 2px;background:var(--bg)}.courses-in>.sec{margin:0}
 </style>
 <style>
 .membar{display:block;width:100%;margin:12px 0 4px;padding:16px 14px;border-radius:20px;border:1px solid #ffffff2a;background:radial-gradient(120% 140% at 0% 0%,#3a3a44 0%,#0b0b0e 60%);color:#fff;text-align:center;font-family:inherit;box-shadow:inset 0 1px 0 #ffffff22}
@@ -768,6 +768,12 @@ details{margin-top:14px}summary{cursor:pointer;font-weight:600;min-height:44px;d
 <div id="sStart"></div><h1 id="sTitle">Sport</h1>
 <div class="card cal" id="sCal"></div>
 <p class="mut" id="sSub"></p>
+<div class="card">
+ <div style="display:none"><div class="days" id="sDays"></div><div class="seg" id="sMode"></div><div class="seg" id="sLvl"></div></div>
+ <details><summary>Comment la charge progresse</summary><p class="small" style="margin:8px 0 0">Les séries se notent sur la date d’aujourd’hui. Double progression : quand toutes tes séries atteignent le haut de la fourchette de répétitions, la charge monte à la séance suivante.</p></details>
+ <details><summary>Mon matériel (le programme s’adapte)</summary><div class="eq ck" id="sEq" style="margin-top:8px"></div><p class="note" id="sEqNote"></p></details>
+</div>
+<div id="sList"></div>
 <details class="courses" id="secCours"><summary><span class="cico" aria-hidden="true">✦</span><span class="ctx"><b>Tous les cours</b><small>Abdos du jour · Élastiques · Apprendre à courir · Pilates · Corde à sauter</small></span></summary><div class="courses-in"><details class="sec ph" id="secAbs" style="--c:#ff4f7b"><summary><img src="img/sec_abs.jpg" alt="" loading="lazy"><span><b>Abdos du jour</b><small id="absSum"></small></span></summary>
 <div id="sAbs"></div></details>
 <details class="sec ph" style="--c:#22c7bb"><summary><img src="img/sec_ela.jpg" alt="" loading="lazy"><span><b>Élastiques</b><small id="elaSum"></small></span></summary>
@@ -780,12 +786,6 @@ details{margin-top:14px}summary{cursor:pointer;font-weight:600;min-height:44px;d
 <details class="sec ph" style="--c:#ffd23f"><summary><img src="img/sec_rope.jpg" alt="" loading="lazy"><span><b>Corde à sauter guidée</b><small>3 séances minutées</small></span></summary>
 <p class="mut">Minutée pas à pas, comme le Pilates. Pas de corde ? Fais les mêmes mouvements en mimant la corde : le cardio est presque le même. Saute sur un sol amorti, avec des baskets, et commence par la séance découverte : mollets et tendons d’Achille s’habituent en 2 à 3 semaines.</p>
 <div class="pil" id="sRope"></div></details></div></details>
-<div class="card">
- <div style="display:none"><div class="days" id="sDays"></div><div class="seg" id="sMode"></div><div class="seg" id="sLvl"></div></div>
- <details><summary>Comment la charge progresse</summary><p class="small" style="margin:8px 0 0">Les séries se notent sur la date d’aujourd’hui. Double progression : quand toutes tes séries atteignent le haut de la fourchette de répétitions, la charge monte à la séance suivante.</p></details>
- <details><summary>Mon matériel (le programme s’adapte)</summary><div class="eq ck" id="sEq" style="margin-top:8px"></div><p class="note" id="sEqNote"></p></details>
-</div>
-<div id="sList"></div>
 
 </div></section>
 
