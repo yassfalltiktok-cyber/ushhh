@@ -2591,6 +2591,8 @@ $('#w250').onclick=()=>water(250);$('#w500').onclick=()=>water(500);$('#wm').onc
 window.addEventListener('hashchange',route);route();
 /* ---------- Tuto ---------- */
 const TOUR=[
+ ['aujourdhui','#tBan .tpill','Ta transformation','Le compte à rebours avant le début de ton programme. Touche la pastille pour savoir quoi préparer d’ici là.'],
+ ['aujourdhui','.coach','Ton coach','Touche la photo pour revoir la vidéo de bienvenue ushhh.'],
  ['aujourdhui','#tBatt','Aujourd’hui · ta batterie','Chaque matin, dis comment tu te sens : ta séance s’adapte toute seule, de la version complète à la version minimum.'],
  ['aujourdhui','.ringbox','Tes calories du jour','Ce qu’il te reste à manger aujourd’hui, avec tes protéines, glucides et lipides.'],
  ['aujourdhui','#tSess','Ta séance du jour','Le programme du jour en un coup d’œil. Touche le bouton pour lancer ta séance complète.'],
@@ -2611,6 +2613,13 @@ const TOUR=[
  ['journal','#jQ','Journal','Cherche un aliment, indique les grammes, ajoute. Ton total du jour se met à jour.'],
  ['courses','#dShop','Courses','Ta liste par rayon, calculée sur tes menus. Coche au supermarché. Le mode Tupperware prépare tes repas de la semaine.'],
  ['shop','#v-shop .stog','Le shop','Mes compléments conseillés, et la collection ushhh. : mugs, gourdes, vêtements, sacs.'],
+ ['shop','#v-shop .membar','L’édition Member','Des pièces numérotées N° 001 à 050, réservées aux 50 premières. Ton numéro de membre est le tien pour toujours.','do:[data-st="coll"]'],
+ ['shop','#v-shop .cree-duo','Je vote · Crée avec moi','La boutique se construit avec toi : vote pour ce qui sort en premier, et propose tes idées.','do:[data-st="coll"]'],
+ ['shop','#v-shop .cree-g3','Ton vote','Touche la pièce que tu veux porter : la plus votée est fabriquée en premier. Tu vois les résultats en direct.','do:#v-shop .cduo[data-cgo="vote"]'],
+ ['shop','#v-shop [data-like]','Tes coups de cœur','Touche le cœur sur les pièces que tu aimes, puis donne ta taille : je sais quoi produire et en quelle quantité.','do:#v-shop .cduo[data-cgo="vote"]'],
+ ['shop','#creeTxt','Ta phrase sur un vêtement','Propose une phrase. Si je la choisis, la fiche du produit dira que l’idée vient de toi, avec ton numéro de membre.','do:#v-shop .cduo[data-cgo="idee"]'],
+ ['shop','#v-shop [data-chu]','Les Chuchoteuses','Tu veux faire découvrir ushhh. à ta communauté ? Candidate pour devenir Chuchoteuse : ton code perso, les pièces en avant-première et le cercle privé.','do:#v-shop .cduo[data-cgo="idee"]'],
+ ['shop','#v-shop [data-st="supp"]','Mes compléments','Les compléments que je conseille, avec quand les prendre.'],
  ['progres','#mCard','Moi · ta carte membre','Touche-la ou fais-la glisser pour la retourner : au dos, tes points et ton niveau.'],
  ['progres','#pProf .ppill','Ton Premium','Ton essai gratuit et ce qu’il te reste. Touche pour voir les tarifs.'],
  ['progres','#pProf .mc-cta','Ton compte','Crée ton compte : tes progrès sont sauvegardés et ta carte membre s’active. Juste un code par e-mail.'],
@@ -2626,7 +2635,7 @@ const TOUR=[
  ['progres','#mBody [data-mv="tour"]','Tuto ushhh.','Pour refaire ce tour quand tu veux.','menu'],
  ['progres','#mBody [data-mv="amb"]','Ambiance de l’app','Change les couleurs de l’app : Nuit rose, Cerise, Poudre…','menu'],
  ['progres','#mBody [data-mv="reset"]','Réinitialiser','Tout effacer et recommencer à zéro. Attention, c’est définitif.','menu']];
-let _tI=0;
+let _tI=0,_tDid=-1;
 function tourSteps(){return TOUR.filter(t=>t[1]!=='#hdrCyc'||cycOn())}
 function tourWelcome(){if(document.getElementById('tourW')||document.getElementById('tour'))return;const w=document.createElement('div');w.id='tourW';w.innerHTML=`<div class="tw"><h2>Bienvenue sur ushhh.</h2><p>Je te montre où se trouve chaque chose, page par page. Ça prend 2 minutes.</p><button class="pri" id="tGo">Faire le tour</button><br><button class="tlater" id="tLater">Plus tard</button></div>`;document.body.appendChild(w);
  $('#tGo').onclick=()=>{w.remove();tourStart()};$('#tLater').onclick=()=>{w.remove();S.tourSeen=1;save()}}
@@ -2635,7 +2644,7 @@ function tourStart(){S.tourSeen=1;save();_tI=0;let t=document.getElementById('to
  tourShow()}
 function tourEnd(){const t=document.getElementById('tour');t&&t.remove();const ms=$('#menuSh');if(ms&&!ms.hidden){ms.hidden=true;document.body.style.overflow=''}location.hash=S.bdone?'aujourdhui':'bilan';if(!S.bdone)setTimeout(()=>ushToast('À toi : ton bilan en 2 minutes pour avoir ton vrai plan'),500)}
 function tourShow(){const L=tourSteps();if(_tI>=L.length)return tourEnd();const[v,sel,h,p,mode]=L[_tI],t=document.getElementById('tour');const ms=$('#menuSh');if(mode==='menu'){if(ms.hidden){if(location.hash.slice(1)!==v){location.hash=v;setTimeout(tourShow,350);return}menuOpen('main');setTimeout(tourShow,350);return}}else if(ms&&!ms.hidden){ms.hidden=true;document.body.style.overflow=''}if(location.hash.slice(1)!==v){location.hash=v;setTimeout(tourShow,350);return}
- const el=document.querySelector(sel);if(!el||!el.getClientRects().length||getComputedStyle(el).display==='none'){_tI++;return tourShow()}
+ const el=document.querySelector(sel);if(!el||!el.getClientRects().length||getComputedStyle(el).display==='none'){if(mode&&mode.indexOf('do:')===0&&_tDid!==_tI){_tDid=_tI;const c=document.querySelector(mode.slice(3));if(c){c.click();setTimeout(tourShow,600);return}}_tI++;return tourShow()}
  const fx=getComputedStyle(el).position==='fixed',big=el.getBoundingClientRect().height>innerHeight*.42;if(fx){}else if(big){window.scrollTo(0,el.getBoundingClientRect().top+scrollY-90)}else el.scrollIntoView({block:'center'});setTimeout(()=>{const r0=el.getBoundingClientRect(),r={left:r0.left,top:r0.top,width:r0.width,height:Math.min(r0.height,innerHeight*.4),bottom:r0.top+Math.min(r0.height,innerHeight*.4)},pad=8,sp=t.querySelector('.tspot'),b=t.querySelector('.tbub');Object.assign(sp.style,{left:r.left-pad+'px',top:r.top-pad+'px',width:r.width+pad*2+'px',height:r.height+pad*2+'px'});
   b.querySelector('h3').textContent=h;b.querySelector('p').textContent=p;b.querySelector('.tdots').innerHTML=L.map((_,i)=>`<i class="${i===_tI?'on':''}"></i>`).join('');b.querySelector('.tnext').textContent=_tI===L.length-1?'Terminé':'Suivant';
   const below=r.bottom+16,bh=b.offsetHeight||170;b.style.top=(below+bh<innerHeight?below:Math.max(12,r.top-bh-16))+'px'},250)}
