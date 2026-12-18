@@ -332,10 +332,10 @@ window.USHHH_GATED=true;
 <div class="top">
 <svg class="inf" id="spInf" viewBox="0 22 100 56" aria-hidden="true"><defs><linearGradient id="spG" x1="0" x2="1"><stop offset=".35" stop-color="#ff4f7b"/><stop offset="1" stop-color="#ff4f7b" stop-opacity=".15"/></linearGradient></defs><path d="M50 50C42 38 35 32 26 32a18 18 0 0 0 0 36c9 0 16-6 24-18s15-18 24-18a18 18 0 0 1 0 36c-9 0-16-6-24-18z" fill="none" stroke="url(#spG)" stroke-width="8" stroke-linecap="round"/></svg><script>(function(){try{var s=document.getElementById('spInf'),p=s.querySelector('path'),L=p.getTotalLength(),A=.615,G=L*(.755-.615),D=[.655,.685,.715],C=['#fbf3f5','#ff4f7b','#fbf3f5'],rm=matchMedia('(prefers-reduced-motion:reduce)').matches,E=L*(1-A)-G;p.style.animation='none';
 var ds=D.map(function(f,k){var q=p.getPointAtLength(L*f),c=document.createElementNS('http://www.w3.org/2000/svg','circle');c.setAttribute('cx',q.x);c.setAttribute('cy',q.y);c.setAttribute('r',3.1);c.setAttribute('fill',C[k]);s.appendChild(c);return c});
-if(rm||!p.animate){p.setAttribute('stroke-dasharray',L*A+' '+G+' '+E+' '+L*2);return}
-p.setAttribute('stroke-dasharray',L*A+' '+L*2);p.animate([{strokeDashoffset:L*A},{strokeDashoffset:0}],{duration:1300,delay:150,easing:'cubic-bezier(.6,.1,.2,1)',fill:'both'});
+if(rm||!p.animate){p.style.setProperty('stroke-dasharray',L*A+' '+G+' '+E+' '+L*2);return}
+p.style.setProperty('stroke-dasharray',L*A+' '+L*2);p.animate([{strokeDashoffset:L*A},{strokeDashoffset:0}],{duration:1300,delay:150,easing:'cubic-bezier(.6,.1,.2,1)',fill:'both'});
 ds.forEach(function(c,k){c.style.opacity=0;c.style.transformOrigin=c.getAttribute('cx')+'px '+c.getAttribute('cy')+'px';c.style.transformBox='view-box';c.animate([{opacity:0,transform:'scale(0)'},{opacity:1,transform:'scale(1.5)'},{opacity:1,transform:'scale(1)'}],{duration:380,delay:1450+k*260,easing:'ease-out',fill:'forwards'})});
-setTimeout(function(){var t0=performance.now();(function f(t){var k=Math.min(1,(t-t0)/600),e=1-Math.pow(1-k,3);p.setAttribute('stroke-dasharray',L*A+' '+G+' '+Math.max(.001,E*e)+' '+L*2);if(k<1)requestAnimationFrame(f)})(t0)},1450+3*260+250)}catch(_){}})()</script>
+setTimeout(function(){var t0=performance.now();(function f(t){var k=Math.min(1,(t-t0)/600),e=1-Math.pow(1-k,3);p.style.setProperty('stroke-dasharray',L*A+' '+G+' '+Math.max(.001,E*e)+' '+L*2);if(k<1)requestAnimationFrame(f)})(t0)},1450+3*260+250)}catch(_){}})()</script>
 <div class="lg">ush<i class="ha">h</i><i class="hb">h</i><span class="dt">.</span></div>
 <p class="tag" id="spHi">Bienvenue.</p>
 <p class="sub" id="spLine">Travaille en silence.</p>
