@@ -2659,7 +2659,7 @@ document.addEventListener('click',function(e){var b=e.target.closest('[data-info
 new MutationObserver(function(){relabel();addInfo();clearTimeout(npT);npT=setTimeout(hydrateNP,60)}).observe(document.body,{childList:true,subtree:true});
 badge();relabel();addInfo();hydrateNP();
 /* ---- Édition MEMBER ---- */
-var MIMG='https://files.cdn.printful.com/upload/product-templates/0d/0daa9557407f39c1412517924203a6d1_l';
+var MIMG='img/member-tile.jpg';
 window.MEMTILE=MIMG;
 window.loadMem=function(){var box=document.getElementById('memBox');if(!box)return;var no=(typeof MEM!=='undefined'&&MEM)?MEM.no:0;var au=(typeof AU!=='undefined'&&AU);
 if(!au||!no){box.innerHTML='<div class="mlock"><div class="big">🔒</div><b>Réservée aux 50 premiers membres</b><p class="mut">Une gourde et un sweat à ton numéro de membre, en un seul exemplaire. Connecte-toi à ton compte ushhh. pour voir si tu en fais partie.</p><button type="button" class="cpay" data-menu="compte">Me connecter</button></div>';return}
