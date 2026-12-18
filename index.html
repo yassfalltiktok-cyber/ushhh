@@ -2187,7 +2187,7 @@ function mergeS(a,b){const nw=(b._t||0)>(a._t||0)?b:a,od=nw===a?b:a,o=JSON.parse
  un('w',r=>r[0]);if(o.w)o.w.sort((x,y)=>x[0]<y[0]?-1:1);un('custom',r=>r.id);un('cycH',r=>JSON.stringify(r));return o}
 function memLite(r){return r?{no:r.member_no,pts:r.points||0,since:r.created_at,prenom:r.prenom||''}:null}
 function syncPayload(){const d=JSON.parse(JSON.stringify(S));delete d.avatar;return{data:d,photo:S.avatar||null,prenom:(S.p.prenom||'').trim()||null,ship:S.ship||null}}
-function applyRemote(row){const R=row.data||{};let next=S;if(S._uid&&S._uid!==AU.uid&&!isBlank(R))next=R;else if(isBlank(S)&&!isBlank(R))next=R;else if(!isBlank(R))next=mergeS(S,R);
+function applyRemote(row){const R=row.data||{};let next=S;if(S._uid&&S._uid!==AU.uid&&!isBlank(R))next=R;else if(isBlank(S)&&!isBlank(R))next=R;else if(!isBlank(R))next=(!S.bdone&&R.bdone)?mergeS(Object.assign({},S,{_t:0}),R):mergeS(S,R);
  if(next!==S){const keepPal=S.pal;S=next;if(!S.pal&&keepPal)S.pal=keepPal}if(!S.avatar&&row.photo)S.avatar=row.photo;if(!S.ship&&row.ship)S.ship=row.ship;S._uid=AU.uid;try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
 async function syncNow(full){if(!AU)return;const rows=await sbRest('members?id=eq.'+AU.uid+'&select=*');let row=rows&&rows[0];
  if(!row){row=(await sbRest('members',{method:'POST',body:JSON.stringify({id:AU.uid,...(isBlank(S)?{prenom:(S.p.prenom||'').trim()||null,photo:S.avatar||null,data:{},ship:S.ship||null}:syncPayload())})}))[0];S._uid=AU.uid;try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
