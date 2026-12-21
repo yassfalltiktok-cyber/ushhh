@@ -1302,8 +1302,8 @@ function renderToday(){try{renderSuppToday()}catch(e){}
  const hs=$('#hdrSum');hs.innerHTML=`<b>${fmt(A.k)}</b> kcal aujourd’hui<br>${esc(D.t)}`;try{renderHdrCyc()}catch(_){}
 }
 function water(d){const was=S.water[TODAY]||0;S.water[TODAY]=Math.max(0,was+d);save();if(d>0)glou();renderToday()}
-function drop(){try{ac=ac||new AudioContext();const t=ac.currentTime,o=ac.createOscillator(),g=ac.createGain();o.type='sine';o.frequency.setValueAtTime(1150,t);o.frequency.exponentialRampToValueAtTime(380,t+.11);o.frequency.exponentialRampToValueAtTime(720,t+.2);g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.16,t+.008);g.gain.exponentialRampToValueAtTime(.001,t+.26);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+.3)}catch(e){}}
-function glou(){try{ac=ac||new AudioContext();const t0=ac.currentTime;for(let k=0;k<6;k++){const t=t0+k*.085+Math.random()*.03,o=ac.createOscillator(),g=ac.createGain(),f=260+Math.random()*180;o.type='sine';o.frequency.setValueAtTime(f,t);o.frequency.exponentialRampToValueAtTime(f*2.6,t+.07);g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.09,t+.01);g.gain.exponentialRampToValueAtTime(.0001,t+.09);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+.1)}}catch(e){}}
+function drop(){try{acOn();const t=ac.currentTime,o=ac.createOscillator(),g=ac.createGain();o.type='sine';o.frequency.setValueAtTime(1150,t);o.frequency.exponentialRampToValueAtTime(380,t+.11);o.frequency.exponentialRampToValueAtTime(720,t+.2);g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.16,t+.008);g.gain.exponentialRampToValueAtTime(.001,t+.26);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+.3)}catch(e){}}
+function glou(){try{acOn();const t0=ac.currentTime;for(let k=0;k<6;k++){const t=t0+k*.085+Math.random()*.03,o=ac.createOscillator(),g=ac.createGain(),f=260+Math.random()*180;o.type='sine';o.frequency.setValueAtTime(f,t);o.frequency.exponentialRampToValueAtTime(f*2.6,t+.07);g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.09,t+.01);g.gain.exponentialRampToValueAtTime(.0001,t+.09);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+.1)}}catch(e){}}
 $('#tWater').addEventListener('click',e=>{const b=e.target.closest('[data-btl]');if(!b)return;const k=+b.dataset.btl,ml=S.water[TODAY]||0,full=(k+1)*500;water(ml>=full?k*500-ml:full-ml)});
 function logMeal(d,mi,M){(S.j[d]=S.j[d]||[]).push(...M.its.map(x=>({f:x.f.id,g:x.g,m:mi})));save()}
 
@@ -2127,7 +2127,9 @@ $('#v-sport').addEventListener('change',e=>{const t=e.target;if(t.id==='runOn'){
 
 /* ---------- Minuteur ---------- */
 let tm=null,seq=[],si=0,left=0,paused=false,ac=null;
-function beep(f){try{ac=ac||new AudioContext();const o=ac.createOscillator(),g=ac.createGain();o.frequency.value=f;g.gain.value=.08;o.connect(g).connect(ac.destination);o.start();o.stop(ac.currentTime+.18)}catch(e){}}
+function acOn(){ac=ac||new (window.AudioContext||window.webkitAudioContext)();if(ac.state!=='running'){try{ac.resume()}catch(e){}}return ac}
+['touchend','click'].forEach(ev=>document.addEventListener(ev,()=>{try{if(ac&&ac.state!=='running')ac.resume()}catch(e){}},{passive:true}));
+function beep(f){try{acOn();const o=ac.createOscillator(),g=ac.createGain();o.frequency.value=f;g.gain.value=.08;o.connect(g).connect(ac.destination);o.start();o.stop(ac.currentTime+.18)}catch(e){}}
 let runCat=null;function run(s,title,cat){runCat=cat||null;seq=s;si=0;left=s[0].s;paused=false;$('#ovS').textContent=title;$('#ov').classList.add('on');beep(880);draw();clearInterval(tm);tm=setInterval(tick,1000);$('#ovQ').focus()}
 function draw(){const x=seq[si];$('#ovF').innerHTML=x.fig||'';const v=$('#ovV');if(x.v){v.href=x.v;v.style.display=''}else v.style.display='none';$('#ovT').textContent=x.n;$('#ovN').textContent=left>90?mmss(left):left;$('#ovC').textContent=x.c;$('#ovX').textContent=seq[si+1]?'Ensuite : '+seq[si+1].n:'Dernier mouvement';$('#ovP').textContent=paused?'Reprendre':'Pause'}
 function tick(){if(paused)return;left--;if(left<=3&&left>0)beep(660);if(left<=0)next();else draw()}
