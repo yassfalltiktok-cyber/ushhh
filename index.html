@@ -1360,7 +1360,7 @@ const MULTI_HINT={zones:'Rien à signaler ? Touche Suivant.',prio:'Tous pareil ?
 function fvis(id){const p=S.p;if(/^cyc[LCR]$/.test(id))return['regulier','irregulier'].includes(p.cyc);if(id==='ryt')return p.but==='perte';if(id==='evtD')return!!p.evt&&p.evt!=='non';return true}
 function SCR(){const o=[];for(const st of VS()){if(!st.f.length){o.push({sec:st.t,f:[],last:1});continue}let first=true;const seen=new Set();
  for(const id of st.f){if(seen.has(id)||!fvis(id))continue;const g=(GRP[id]||[id]).filter(fvis);g.forEach(x=>seen.add(x));o.push({sec:st.t,f:g,s:first?st.s:''});first=false;if(id==='split')o.push({sec:st.t,f:[],info:'prog'})}}
- o.splice(o.length-1,0,{sec:'Ton ambiance',f:['pal']});const tail=[];if(!AU&&S.mailSkip!==TODAY)tail.push({sec:'Ton plan',f:[],info:'mail'});tail.push({sec:'Ton plan',f:[],info:'mkt'});o.splice(o.length-1,0,...tail);return o}
+ o.splice(o.length-1,0,{sec:'Ton ambiance',f:['pal']});const tail=[];let _au=false;try{_au=!!AU}catch(_){}if(!_au&&S.mailSkip!==TODAY)tail.push({sec:'Ton plan',f:[],info:'mail'});tail.push({sec:'Ton plan',f:[],info:'mkt'});o.splice(o.length-1,0,...tail);return o}
 if(S.bv!==2){S.bstep=S.bdone||!S.sample?SCR().length-1:0;S.bv=2}
 if(S.bstep===undefined)S.bstep=S.sample?0:SCR().length-1;
 ['zones','prio','obst'].forEach(k=>{if(!Array.isArray(S.p[k]))S.p[k]=[]});if(!S.p.split)S.p.split='coach';
