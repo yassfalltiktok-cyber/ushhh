@@ -1367,11 +1367,11 @@ if(S.bstep===undefined)S.bstep=S.sample?0:SCR().length-1;
 const BMIC=b0=>{const b=Math.round(b0*10)/10;return b<18.5?'insuffisance pondérale':b<25?'corpulence normale':b<30?'surpoids':'obésité'};
 const BFL={F:[15,20,25,30,35,40],H:[10,15,20,25,30,35]};
 function bfLvl(v){const L=BFL[S.p.sexe==='H'?'H':'F'];return L.reduce((a,b)=>Math.abs(b-v)<Math.abs(a-v)?b:a,L[0])}
-function bfSrc(v){return`img/bilan/${S.p.sexe==='H'?'m':'f'}${bfLvl(+v||25)}.webp`}
+function bfSrc(v){return`${S.p.sexe==='H'?'m':'f'}${bfLvl(+v||25)}.webp`}
 function bfRange(){return S.p.sexe==='H'?[8,38]:[13,43]}
 function bfCur(){return +S.p.bf||bfEst()}
 function bfVdef(){const c=bfCur(),[mn]=bfRange();return['masse','muscle'].includes(S.p.but)?clamp(c-2,mn,c):clamp(c-7,mn+2,c)}
-function bfPre(){if(window._bfPre===S.p.sexe)return;window._bfPre=S.p.sexe;BFL[S.p.sexe==='H'?'H':'F'].forEach(l=>{const i=new Image();i.src=`img/bilan/${S.p.sexe==='H'?'m':'f'}${l}.webp`})}
+function bfPre(){if(window._bfPre===S.p.sexe)return;window._bfPre=S.p.sexe;BFL[S.p.sexe==='H'?'H':'F'].forEach(l=>{const i=new Image();i.src=`${S.p.sexe==='H'?'m':'f'}${l}.webp`})}
 const ZIMG={genoux:'zgenoux',dos:'zdos',epaules:'zepaules',coudes:'zcoudes'};
 function bfEst(){const p=S.p,h=(+p.taille||165)/100,b=(+p.poids||65)/(h*h);return Math.round(clamp(1.2*b+.23*(+p.age||30)-10.8*(p.sexe==='H'?1:0)-5.4,8,50))}
 function bLive(k){const p=S.p,h=(+p.taille||0)/100,w=+p.poids||0;if(!h||!w)return'';const b=w/(h*h),f1=x=>x.toFixed(1).replace('.',',');
@@ -1391,7 +1391,7 @@ function fieldHTML(id){
  if(t==='silh')return`<div class="q"><span>${lb}</span><div class="opts silh" role="radiogroup">${o.map(([x,l])=>`<button type="button" role="radio" data-set="${id}" data-v="${x}" aria-pressed="${String(v)===String(x)}" aria-checked="${String(v)===String(x)}">${silSVG(x,id)}<span>${l}</span></button>`).join('')}</div></div>`;
  if(t==='bf'||t==='bfV'){bfPre();const[a,b]=bfRange(),cur=bfCur(),hi=t==='bfV'?cur:b,val=t==='bf'?clamp(cur,a,b):clamp(+v||bfVdef(),a,hi);if(t==='bfV'&&!+v)S.p.silhV=val;
   return`<div class="q"><span>${lb}</span><p class="small mut" style="margin:0 0 6px">${t==='bf'?'Fais glisser la jauge : le corps change avec elle. Arrête-toi sur celui qui te ressemble le plus.':'Fais glisser jusqu’à la silhouette que tu aimerais avoir.'}</p><div class="bfimg"><img id="bfImg" src="${bfSrc(val)}" alt="" width="768" height="1024"></div><div class="bfv">≈ <b id="bfVal">${val}</b> %<span class="small mut"> de masse grasse</span></div><input type="range" data-k="${id}" min="${a}" max="${hi}" step="1" value="${val}" aria-label="${lb}"><div class="gl small mut"><span>Plus sec</span><span>Plus enrobé</span></div>${t==='bf'?`<div class="blive" id="lvBox">${bLive('bf')}</div><button type="button" id="bBfNo" style="margin-top:8px">Je ne sais pas, utilise l’estimation</button>`:'<p class="small mut" style="margin-top:10px">Une estimation pour te donner un repère, pas une mesure médicale.</p>'}</div>`}
- if(id==='zones'){const fem=S.p.sexe!=='H';return`<div class="q"><span>${lb}</span><p class="small mut" style="margin:0 0 8px">${MULTI_HINT.zones}</p><div class="zgrid${fem?'':' noimg'}">${o.map(([x,l])=>`<label class="zc">${fem?`<img src="img/bilan/${ZIMG[x]}.webp" alt="" loading="lazy" width="768" height="1024">`:''}<span><input type="checkbox" data-l="zones" value="${x}"${(v||[]).includes(x)?' checked':''}>${l}</span></label>`).join('')}</div></div>`}
+ if(id==='zones'){const fem=true,mp=S.p.sexe==='H'?'m':'';return`<div class="q"><span>${lb}</span><p class="small mut" style="margin:0 0 8px">${MULTI_HINT.zones}</p><div class="zgrid${fem?'':' noimg'}">${o.map(([x,l])=>`<label class="zc">${fem?`<img src="${mp}${ZIMG[x]}.webp" alt="" loading="lazy" width="768" height="1024">`:''}<span><input type="checkbox" data-l="zones" value="${x}"${(v||[]).includes(x)?' checked':''}>${l}</span></label>`).join('')}</div></div>`}
  if(t==='fdate')return`<label class="q"><span>${lb}</span><input data-k="${id}" type="date" min="${TODAY}" value="${esc(v||'')}"><span class="small mut" style="font-weight:400;margin-top:4px">Facultatif : la date sert à placer ton événement sur ta courbe.</span></label>`;
  if(/^cyc[LCR]$/.test(id)&&!['regulier','irregulier'].includes(S.p.cyc))return'';
  if(id==='ryt'&&S.p.but!=='perte')return'';
@@ -1412,7 +1412,7 @@ function renderBilanForm(){
  let body;
  if(sc.info==='mail')body=mailHTML();
  else if(sc.info==='mkt')body=mktHTML();
- else if(sc.info==='prog')body=`${S.p.sexe!=='H'?'<div class="bimg"><img src="img/bilan/prog.webp" alt="" width="768" height="1024"></div>':''}<h1>Un peu plus fort à chaque séance</h1><p>ushhh. note tes charges et tes répétitions. Quand tu réussis le haut de la fourchette sur toutes tes séries, la séance suivante te propose un peu plus de poids.</p><p class="mut">C’est ce qui fait progresser, bien plus qu’un programme figé.</p>`;
+ else if(sc.info==='prog')body=`<div class="bimg"><img src="${S.p.sexe==='H'?'m':''}prog.webp" alt="" width="768" height="1024"></div><h1>Un peu plus fort à chaque séance</h1><p>ushhh. note tes charges et tes répétitions. Quand tu réussis le haut de la fourchette sur toutes tes séries, la séance suivante te propose un peu plus de poids.</p><p class="mut">C’est ce qui fait progresser, bien plus qu’un programme figé.</p>`;
  else if(last){const c0=calc(),pn=(S.p.prenom||'').trim();body=`<h1>${pn?esc(pn)+', ton':'Ton'} plan${c0.weeks?' de '+c0.weeks+' semaines':''} est prêt !</h1><div id="bOut"></div>`}
  else body=`<h1>${solo?(BTITLE[sc.f[0]]||FD[sc.f[0]][0]):sc.sec}</h1>${sc.s?`<p class="mut">${sc.s}</p>`:''}${sc.f.map(fieldHTML).join('')}`;
  $('#bForm').innerHTML=`<div class="small mut">${head}</div><div class="prog"><i style="width:${i/(N-1)*100}%"></i></div>
