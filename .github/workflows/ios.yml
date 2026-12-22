@@ -1,0 +1,50 @@
+name: App iPhone ushhh.
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'native/**'
+      - '.github/workflows/ios.yml'
+
+jobs:
+  build:
+    runs-on: macos-latest
+    defaults:
+      run:
+        working-directory: native
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+
+      - name: Choisir le Xcode le plus récent
+        run: |
+          X=$(ls -d /Applications/Xcode_*.app | sort -V | tail -1)
+          echo "Xcode : $X"
+          sudo xcode-select -s "$X"
+          xcodebuild -version
+
+      - name: Installer Capacitor
+        run: npm install --no-audit --no-fund
+
+      - name: Préparer l'app (copie du site + couche native)
+        run: node prep-www.js
+
+      - name: Créer le projet iPhone
+        run: |
+          rm -rf ios
+          npx cap add ios --packagemanager CocoaPods
+          npx capacitor-assets generate --ios --iconBackgroundColor '#ff4f7b' --iconBackgroundColorDark '#ff4f7b' --splashBackgroundColor '#0b0b0e' --splashBackgroundColorDark '#0b0b0e'
+          node patch-native.js
+          npx cap sync ios
+
+      - name: Compiler (test, sans signature)
+        working-directory: native/ios/App
+        run: |
+          xcodebuild -workspace App.xcworkspace -scheme App -configuration Release \
+            -sdk iphoneos -destination 'generic/platform=iOS' \
+            CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO build | tail -40
+          test ${PIPESTATUS[0]} -eq 0
