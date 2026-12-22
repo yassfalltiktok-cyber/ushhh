@@ -1,0 +1,97 @@
+/* ushhh. — couche native (Android / iOS). Ne fait rien sur le site web. */
+(function () {
+  var C = window.Capacitor;
+  if (!C || !C.isNativePlatform || !C.isNativePlatform()) return;
+  var P = C.Plugins || {};
+  var platform = C.getPlatform ? C.getPlatform() : '';
+
+  // L'app est installée : pas d'écran « installe l'app ».
+  try { localStorage.setItem('ushhhGateOff', '1'); } catch (e) {}
+  document.documentElement.classList.add('native', 'native-' + platform);
+
+  function lang() { try { return localStorage.getItem('ushhh.lang') || 'fr'; } catch (e) { return 'fr'; } }
+  function state() { try { return JSON.parse(localStorage.getItem('cadence.v1') || '{}'); } catch (e) { return {}; } }
+
+  /* ---------- Barre d'état ---------- */
+  try { P.StatusBar && P.StatusBar.setStyle({ style: 'DARK' }); } catch (e) {}
+
+  /* ---------- Bouton retour Android ---------- */
+  try {
+    P.App && P.App.addListener('backButton', function (ev) {
+      var open = document.querySelector('[role="dialog"]:not([hidden]) .x, .ov.on .x, #menuSh:not([hidden]) .x');
+      if (open) { open.click(); return; }
+      if (ev && ev.canGoBack) history.back(); else P.App.minimizeApp();
+    });
+  } catch (e) {}
+
+  /* ---------- Petites vibrations ---------- */
+  document.addEventListener('click', function (e) {
+    var t = e.target.closest && e.target.closest('button.pri, nav button, nav a, [data-like], .like, [data-proxy="fullGo"]');
+    if (!t || !P.Haptics) return;
+    try { P.Haptics.impact({ style: 'LIGHT' }); } catch (x) {}
+  }, true);
+
+  /* ---------- Scanner de code-barres natif ---------- */
+  var bypass = false;
+  async function nativeScan() {
+    var B = P.BarcodeScanner; if (!B) throw new Error('no plugin');
+    if (platform === 'android') {
+      var a = await B.isGoogleBarcodeScannerModuleAvailable();
+      if (!a.available) { await B.installGoogleBarcodeScannerModule(); }
+    } else {
+      var p = await B.checkPermissions();
+      if (p.camera !== 'granted') { p = await B.requestPermissions(); if (p.camera !== 'granted') throw new Error('perm'); }
+    }
+    var r = await B.scan({ formats: ['EAN_13', 'EAN_8', 'UPC_A', 'UPC_E'] });
+    var c = r && r.barcodes && r.barcodes[0] && (r.barcodes[0].rawValue || r.barcodes[0].displayValue);
+    return c || null;
+  }
+  document.addEventListener('click', function (e) {
+    if (bypass) return;
+    var t = e.target.closest && e.target.closest('#scGo, #xScGo');
+    if (!t) return;
+    e.preventDefault(); e.stopImmediatePropagation();
+    nativeScan().then(function (code) {
+      if (!code) return;
+      try { P.Haptics && P.Haptics.notification({ type: 'SUCCESS' }); } catch (x) {}
+      if (t.id === 'scGo') {
+        var i = document.getElementById('scCode'), f = document.getElementById('scForm');
+        if (i && f) { i.value = code; f.requestSubmit ? f.requestSubmit() : f.dispatchEvent(new Event('submit', { cancelable: true, bubbles: true })); }
+      } else {
+        var bx = document.getElementById('xScBox'); if (bx) bx.hidden = false;
+        var j = document.getElementById('xScCode'), ok = document.getElementById('xScOk');
+        if (j && ok) { j.value = code; ok.click(); }
+      }
+    }).catch(function () {
+      // Si le scanner natif ne marche pas, on garde le scanner de l'app.
+      bypass = true; t.click(); bypass = false;
+    });
+  }, true);
+
+  /* ---------- Rappel de séance (notification locale) ---------- */
+  var HOURS = { matin: 9, midi: 11, soir: 18, libre: 17 };
+  async function scheduleReminder() {
+    var N = P.LocalNotifications; if (!N) return;
+    var S = state(); if (!S.p || !S.p.plan) return;
+    var perm = await N.checkPermissions();
+    if (perm.display !== 'granted') {
+      var asked = localStorage.getItem('ushhh.nperm');
+      if (asked) return;
+      localStorage.setItem('ushhh.nperm', '1');
+      perm = await N.requestPermissions();
+      if (perm.display !== 'granted') return;
+    }
+    var h = HOURS[S.p.hs] != null ? HOURS[S.p.hs] : 17;
+    var es = lang() === 'es';
+    try { await N.cancel({ notifications: [{ id: 101 }] }); } catch (x) {}
+    await N.schedule({ notifications: [{
+      id: 101,
+      title: 'ushhh.',
+      body: es ? 'Tu sesión de hoy te espera. Sin ruido, solo hazla.' : 'Ta séance du jour t’attend. Sans bruit, fais-la.',
+      schedule: { on: { hour: h, minute: 0 }, allowWhileIdle: true }
+    }] });
+  }
+  setTimeout(function () { scheduleReminder().catch(function () {}); }, 20000);
+  try { P.App && P.App.addListener('resume', function () { scheduleReminder().catch(function () {}); }); } catch (e) {}
+  try { P.LocalNotifications && P.LocalNotifications.addListener('localNotificationActionPerformed', function () { location.hash = 'sport'; }); } catch (e) {}
+})();

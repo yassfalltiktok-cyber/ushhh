@@ -1,0 +1,15 @@
+{
+  "appId": "com.ushhh.app",
+  "appName": "ushhh.",
+  "webDir": "www",
+  "backgroundColor": "#0b0b0e",
+  "server": { "androidScheme": "https" },
+  "android": { "allowMixedContent": false },
+  "ios": { "contentInset": "never", "backgroundColor": "#0b0b0e" },
+  "plugins": {
+    "CapacitorHttp": { "enabled": true },
+    "SplashScreen": { "launchShowDuration": 900, "launchAutoHide": true, "backgroundColor": "#0b0b0e", "showSpinner": false },
+    "StatusBar": { "style": "DARK", "backgroundColor": "#0b0b0e", "overlaysWebView": false },
+    "LocalNotifications": { "iconColor": "#ff4f7b" }
+  }
+}
