@@ -1,0 +1,29 @@
+workflows:
+  ios-test:
+    name: App iPhone ushhh. (test sans signature)
+    instance_type: mac_mini_m2
+    max_build_duration: 60
+    environment:
+      node: 24
+      xcode: latest
+      cocoapods: default
+    scripts:
+      - name: Installer Capacitor
+        script: cd native && npm install --no-audit --no-fund
+      - name: Préparer l'app (copie du site + couche native)
+        script: cd native && node prep-www.js
+      - name: Créer le projet iPhone
+        script: |
+          cd native
+          rm -rf ios
+          npx cap add ios --packagemanager CocoaPods
+          npx capacitor-assets generate --ios --iconBackgroundColor '#ff4f7b' --iconBackgroundColorDark '#ff4f7b' --splashBackgroundColor '#0b0b0e' --splashBackgroundColorDark '#0b0b0e'
+          node patch-native.js
+          npx cap sync ios
+      - name: Compiler (test, sans signature)
+        script: |
+          cd native/ios/App
+          xcodebuild -workspace App.xcworkspace -scheme App -configuration Release \
+            -sdk iphoneos -destination 'generic/platform=iOS' \
+            CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO build | tail -60
+          exit ${PIPESTATUS[0]}
