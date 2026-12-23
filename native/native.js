@@ -71,7 +71,8 @@
 
   /* ---------- Abonnement Premium (Apple / Google) ---------- */
   var PID = 'com.ushhh.app.premium.mensuel';
-  var IAP = { ready: false, active: false, price: '8,99 €', pid: PID };
+  var PIDY = 'com.ushhh.app.premium.annuel';
+  var IAP = { ready: false, active: false, price: '9,99 €', priceY: '69,99 €', hasY: false, pid: PID, pidY: PIDY };
   window.ushhhIAP = IAP;
   function iapEmit() { try { window.dispatchEvent(new Event('ushhh-iap')); } catch (e) {} }
   async function iapRefresh() {
@@ -80,7 +81,7 @@
       var r = await N.getPurchases({ productType: 'subs' });
       var now = Date.now();
       IAP.active = (r.purchases || []).some(function (t) {
-        if (t.productIdentifier !== PID) return false;
+        if (t.productIdentifier !== PID && t.productIdentifier !== PIDY) return false;
         if (t.isActive === true) return true;
         return !!(t.expirationDate && new Date(t.expirationDate).getTime() > now);
       });
@@ -90,16 +91,20 @@
     var N = P.NativePurchases; if (!N) return;
     try { var s = await N.isBillingSupported(); if (!s || !s.isBillingSupported) return; } catch (e) { return; }
     try {
-      var r = await N.getProducts({ productIdentifiers: [PID], productType: 'subs' });
-      var p = r && r.products && r.products[0];
-      if (p) { IAP.price = p.priceString || IAP.price; IAP.ready = true; }
+      var r = await N.getProducts({ productIdentifiers: [PID, PIDY], productType: 'subs' });
+      (r && r.products || []).forEach(function (p) {
+        var id = p.identifier || p.productIdentifier;
+        if (id === PID) { IAP.price = p.priceString || IAP.price; IAP.ready = true; }
+        if (id === PIDY) { IAP.priceY = p.priceString || IAP.priceY; IAP.hasY = true; IAP.ready = true; }
+      });
     } catch (e) {}
     if (!IAP.ready) return;
     await iapRefresh(); iapEmit();
   }
-  IAP.buy = async function () {
+  IAP.buy = async function (plan) {
     var N = P.NativePurchases;
-    await N.purchaseProduct({ productIdentifier: PID, productType: 'subs', quantity: 1 });
+    var id = (plan === 'y' && IAP.hasY) ? PIDY : PID;
+    await N.purchaseProduct({ productIdentifier: id, productType: 'subs', quantity: 1 });
     await iapRefresh(); iapEmit(); return IAP.active;
   };
   IAP.restore = async function () {
