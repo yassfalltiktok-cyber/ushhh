@@ -72,22 +72,32 @@
   /* ---------- Abonnement Premium (Apple / Google) ---------- */
   var PID = 'com.ushhh.app.premium.mensuel';
   var PIDY = 'com.ushhh.app.premium.annuel';
-  var IAP = { ready: false, active: false, price: '9,99 €', priceY: '69,99 €', hasY: false, pid: PID, pidY: PIDY };
+  var IAP = { ready: false, loading: true, active: false, price: '9,99 €', priceY: '69,99 €', hasY: false, pid: PID, pidY: PIDY };
+  try { var ce = +localStorage.getItem('ushhh.iapExp') || 0; if (ce > Date.now()) IAP.active = true; } catch (e) {}
   window.ushhhIAP = IAP;
   function iapEmit() { try { window.dispatchEvent(new Event('ushhh-iap')); } catch (e) {} }
   async function iapRefresh() {
     var N = P.NativePurchases; if (!N) return;
     try {
       var r = await N.getPurchases({ productType: 'subs' });
-      var now = Date.now();
+      var now = Date.now(), exp = 0;
       IAP.active = (r.purchases || []).some(function (t) {
         if (t.productIdentifier !== PID && t.productIdentifier !== PIDY) return false;
-        if (t.isActive === true) return true;
-        return !!(t.expirationDate && new Date(t.expirationDate).getTime() > now);
+        var e = t.expirationDate ? new Date(t.expirationDate).getTime() : 0;
+        if (e > exp) exp = e;
+        if (t.isActive === true) { if (!e) exp = Math.max(exp, now + 864e5); return true; }
+        return e > now;
       });
+      try { if (IAP.active) localStorage.setItem('ushhh.iapExp', String(exp)); else localStorage.removeItem('ushhh.iapExp'); } catch (e) {}
     } catch (e) {}
   }
   async function iapInit() {
+    IAP.loading = true;
+    try { await iapLoad(); } catch (e) {}
+    IAP.loading = false; iapEmit();
+  }
+  IAP.retry = function () { IAP.loading = true; iapEmit(); return iapInit(); };
+  async function iapLoad() {
     var N = P.NativePurchases; if (!N) return;
     try { var s = await N.isBillingSupported(); if (!s || !s.isBillingSupported) return; } catch (e) { return; }
     try {
@@ -99,7 +109,7 @@
       });
     } catch (e) {}
     if (!IAP.ready) return;
-    await iapRefresh(); iapEmit();
+    await iapRefresh();
   }
   IAP.buy = async function (plan) {
     var N = P.NativePurchases;
