@@ -85,12 +85,24 @@
         if (t.productIdentifier !== PID && t.productIdentifier !== PIDY) return false;
         var e = t.expirationDate ? new Date(t.expirationDate).getTime() : 0;
         if (e > exp) exp = e;
-        if (t.isActive === true) { if (!e) exp = Math.max(exp, now + 864e5); return true; }
+        if (t.revocationDate) return false;
+        if (t.isActive === true || t.subscriptionState === 'subscribed' || t.subscriptionState === 'inGracePeriod' || t.subscriptionState === 'inBillingRetryPeriod') { if (!e) exp = Math.max(exp, now + 864e5); return true; }
+        if (!e && t.isActive == null && !t.subscriptionState) { exp = Math.max(exp, now + 864e5); return true; }
         return e > now;
       });
+      if (!IAP.active) { var bt = +localStorage.getItem('ushhh.iapBuyT') || 0, ce = +localStorage.getItem('ushhh.iapExp') || 0; if (bt && now - bt < 15 * 6e4 && ce > now) { IAP.active = true; exp = ce; } }
       try { if (IAP.active) localStorage.setItem('ushhh.iapExp', String(exp)); else localStorage.removeItem('ushhh.iapExp'); } catch (e) {}
     } catch (e) {}
   }
+  function iapMark(t) {
+    if (!t || (t.productIdentifier && t.productIdentifier !== PID && t.productIdentifier !== PIDY) || t.revocationDate) return false;
+    var now = Date.now(), e = t.expirationDate ? new Date(t.expirationDate).getTime() : 0;
+    if (!(e > now)) e = now + 15 * 864e5;
+    IAP.active = true;
+    try { localStorage.setItem('ushhh.iapExp', String(e)); localStorage.setItem('ushhh.iapBuyT', String(now)); } catch (x) {}
+    return true;
+  }
+  try { P.NativePurchases && P.NativePurchases.addListener && P.NativePurchases.addListener('transactionUpdated', function (t) { if (iapMark(t)) iapEmit(); }); } catch (e) {}
   async function iapInit() {
     IAP.loading = true;
     try { await iapLoad(); } catch (e) {}
@@ -114,8 +126,11 @@
   IAP.buy = async function (plan) {
     var N = P.NativePurchases;
     var id = (plan === 'y' && IAP.hasY) ? PIDY : PID;
-    await N.purchaseProduct({ productIdentifier: id, productType: 'subs', quantity: 1 });
-    await iapRefresh(); iapEmit(); return IAP.active;
+    var tx = await N.purchaseProduct({ productIdentifier: id, productType: 'subs', quantity: 1 });
+    if (tx && (tx.transactionId || tx.productIdentifier)) iapMark(tx.productIdentifier ? tx : Object.assign({ productIdentifier: id }, tx));
+    for (var k = 0; k < 6 && !IAP.active; k++) { await iapRefresh(); if (!IAP.active) await new Promise(function (r) { setTimeout(r, 2500); }); }
+    if (IAP.active) iapRefresh().then(iapEmit);
+    iapEmit(); return IAP.active;
   };
   IAP.restore = async function () {
     var N = P.NativePurchases;
