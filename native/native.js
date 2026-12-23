@@ -68,6 +68,48 @@
     });
   }, true);
 
+
+  /* ---------- Abonnement Premium (Apple / Google) ---------- */
+  var PID = 'com.ushhh.app.premium.mensuel';
+  var IAP = { ready: false, active: false, price: '8,99 €', pid: PID };
+  window.ushhhIAP = IAP;
+  function iapEmit() { try { window.dispatchEvent(new Event('ushhh-iap')); } catch (e) {} }
+  async function iapRefresh() {
+    var N = P.NativePurchases; if (!N) return;
+    try {
+      var r = await N.getPurchases({ productType: 'subs' });
+      var now = Date.now();
+      IAP.active = (r.purchases || []).some(function (t) {
+        if (t.productIdentifier !== PID) return false;
+        if (t.isActive === true) return true;
+        return !!(t.expirationDate && new Date(t.expirationDate).getTime() > now);
+      });
+    } catch (e) {}
+  }
+  async function iapInit() {
+    var N = P.NativePurchases; if (!N) return;
+    try { var s = await N.isBillingSupported(); if (!s || !s.isBillingSupported) return; } catch (e) { return; }
+    try {
+      var r = await N.getProducts({ productIdentifiers: [PID], productType: 'subs' });
+      var p = r && r.products && r.products[0];
+      if (p) { IAP.price = p.priceString || IAP.price; IAP.ready = true; }
+    } catch (e) {}
+    if (!IAP.ready) return;
+    await iapRefresh(); iapEmit();
+  }
+  IAP.buy = async function () {
+    var N = P.NativePurchases;
+    await N.purchaseProduct({ productIdentifier: PID, productType: 'subs', quantity: 1 });
+    await iapRefresh(); iapEmit(); return IAP.active;
+  };
+  IAP.restore = async function () {
+    var N = P.NativePurchases;
+    await N.restorePurchases(); await iapRefresh(); iapEmit(); return IAP.active;
+  };
+  IAP.manage = async function () { var N = P.NativePurchases; if (N && N.manageSubscriptions) await N.manageSubscriptions(); };
+  iapInit();
+  try { P.App && P.App.addListener('resume', function () { if (IAP.ready) iapRefresh().then(iapEmit); }); } catch (e) {}
+
   /* ---------- Rappel de séance (notification locale) ---------- */
   var HOURS = { matin: 9, midi: 11, soir: 18, libre: 17 };
   async function scheduleReminder() {

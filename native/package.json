@@ -7,6 +7,7 @@
     "prep": "node prep-www.js"
   },
   "dependencies": {
+    "@capacitor-mlkit/barcode-scanning": "^9.0.0",
     "@capacitor/android": "9.2.0",
     "@capacitor/app": "^9.0.0",
     "@capacitor/core": "9.2.0",
@@ -15,7 +16,7 @@
     "@capacitor/local-notifications": "^9.0.0",
     "@capacitor/splash-screen": "^9.0.0",
     "@capacitor/status-bar": "^9.0.0",
-    "@capacitor-mlkit/barcode-scanning": "^9.0.0"
+    "@capgo/native-purchases": "9.0.1"
   },
   "devDependencies": {
     "@capacitor/assets": "^4.0.0",
