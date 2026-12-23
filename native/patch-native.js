@@ -12,4 +12,12 @@ if(fs.existsSync(pl)){let x=fs.readFileSync(pl,'utf8');
   if(!x.includes('ITSAppUsesNonExemptEncryption'))x=x.replace('<dict>','<dict>\n\t<key>ITSAppUsesNonExemptEncryption</key>\n\t<false/>');add('NSPhotoLibraryUsageDescription','ushhh. accède à tes photos pour analyser une photo de ton assiette.');
   x=x.replace(/<key>UISupportedInterfaceOrientations<\/key>\s*<array>[\s\S]*?<\/array>/,'<key>UISupportedInterfaceOrientations</key>\n\t<array>\n\t\t<string>UIInterfaceOrientationPortrait</string>\n\t</array>');
   x=x.replace(/<key>CFBundleDevelopmentRegion<\/key>\s*<string>[^<]*<\/string>/,'<key>CFBundleDevelopmentRegion</key>\n\t<string>fr</string>');
+  if(!x.includes('<key>CFBundleLocalizations</key>'))x=x.replace('<dict>','<dict>\n\t<key>CFBundleLocalizations</key>\n\t<array>\n\t\t<string>fr</string>\n\t\t<string>es</string>\n\t</array>');
+  x=x.replace(/\s*<key>UISupportedInterfaceOrientations~ipad<\/key>\s*<array>[\s\S]*?<\/array>/,'');
   fs.writeFileSync(pl,x);console.log('iOS ok')}
+// iPhone uniquement (Debug et Release)
+const pbx=path.join(__dirname,'ios/App/App.xcodeproj/project.pbxproj');
+if(fs.existsSync(pbx)){let p=fs.readFileSync(pbx,'utf8');
+  p=p.replace(/TARGETED_DEVICE_FAMILY = "?[0-9,]+"?;/g,'TARGETED_DEVICE_FAMILY = 1;');
+  if(!/TARGETED_DEVICE_FAMILY/.test(p))p=p.replace(/(PRODUCT_BUNDLE_IDENTIFIER = [^;]+;)/g,'$1\n\t\t\t\tTARGETED_DEVICE_FAMILY = 1;');
+  fs.writeFileSync(pbx,p);console.log('iPhone seul :',(p.match(/TARGETED_DEVICE_FAMILY = 1;/g)||[]).length,'réglages')}
