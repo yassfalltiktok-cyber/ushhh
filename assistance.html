@@ -13,13 +13,13 @@ main{max-width:720px;margin:0 auto;padding:32px 20px 64px}
 h1{font:600 28px/1.2 Georgia,serif;margin:28px 0 6px}h2{font-size:18px;margin:28px 0 6px}
 p,li{color:#e7e3dd}small,.mut{color:var(--mut)}a{color:var(--pk)}
 .lg{display:flex;gap:8px;margin-top:18px}.lg button{background:none;border:1px solid #333;color:var(--ink);border-radius:20px;padding:6px 14px;font:inherit;cursor:pointer}.lg button.on{background:var(--pk);border-color:var(--pk);color:#fff}
-[data-l="es"]{display:none}body.es [data-l="es"]{display:block}body.es [data-l="fr"]{display:none}
+[data-l="es"],[data-l="en"]{display:none}body.es [data-l="es"],body.en [data-l="en"]{display:block}body.es [data-l="fr"],body.en [data-l="fr"]{display:none}
 .tb{width:100%;border-collapse:collapse;font-size:14.5px;margin:10px 0}.tb td,.tb th{border-top:1px solid #2a2830;padding:9px 8px;vertical-align:top;text-align:left}.tb th{color:var(--mut);font-weight:600}</style>
 </head>
 <body>
 <main>
 <div class="logo">ushhh<i>.</i></div>
-<div class="lg"><button id="bfr" class="on">Français</button><button id="bes">Español</button></div>
+<div class="lg"><button id="bfr" class="on">Français</button><button id="bes">Español</button><button id="ben">English</button></div>
 <section data-l="fr">
 <h1>Assistance</h1>
 <p class="mut">ushhh. Sport &amp; Diète · une question, un souci ? On est là.</p>
@@ -62,13 +62,34 @@ p,li{color:#e7e3dd}small,.mut{color:var(--mut)}a{color:var(--pk)}
 <h2>Tus datos</h2>
 <p>Todo está explicado en nuestra <a href="confidentialite.html#es">política de privacidad</a>. Condiciones de uso: <a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/">contrato de licencia estándar de Apple</a>.</p>
 </section>
+<section data-l="en">
+<h1>Support</h1>
+<p class="mut">ushhh. Fitness &amp; Diet · a question, a problem? We're here.</p>
+<h2>Contact us</h2>
+<p>Write to us at <a href="mailto:hello@ushhh.com">hello@ushhh.com</a>. We usually reply within 48 h (business days). Include your ushhh. account email address and, if possible, a screenshot.</p>
+<h2>Manage or cancel your subscription</h2>
+<p>The Premium subscription (€9.99 per month or €69.99 per year) is managed by Apple, with your Apple ID.</p>
+<ul><li>On your iPhone: <b>Settings › your name › Subscriptions › ushhh.</b>, then <b>Cancel Subscription</b>.</li>
+<li>In the app: <b>☰ menu › Premium › Manage my subscription</b>.</li></ul>
+<p>The subscription renews automatically at the end of each period (month or year), unless you cancel at least 24 hours before. After you cancel, you keep access until the end of the paid period.</p>
+<h2>14-day free trial</h2>
+<p>The trial is for your first sign-up only, once per Apple ID. If you cancel at least 24 hours before the trial ends, nothing is charged.</p>
+<h2>Refunds</h2>
+<p>Payments go through Apple: refund requests are made at <a href="https://reportaproblem.apple.com">reportaproblem.apple.com</a>.</p>
+<h2>Restore your purchases</h2>
+<p>New phone or reinstalled the app? Open the <b>Premium</b> page and tap <b>Restore my purchases</b>, with the same Apple ID you used to buy.</p>
+<h2>Delete your account</h2>
+<p>In the app: <b>☰ menu › My account › Delete my account</b>. Your account and all its data are erased. Note: deleting your account does not cancel your Apple subscription; cancel it in your iPhone Settings too.</p>
+<h2>Your data</h2>
+<p>Everything is explained in our <a href="confidentialite.html#en">privacy policy</a>. Terms of use: <a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/">Apple's standard license agreement</a>.</p>
+</section>
 <p class="mut" style="margin-top:36px">© ushhh. · <a href="https://ushhh.com">ushhh.com</a></p>
 </main>
 <script>
-(function(){var b=document.body,f=document.getElementById('bfr'),e=document.getElementById('bes');
-function set(l){b.classList.toggle('es',l==='es');f.classList.toggle('on',l!=='es');e.classList.toggle('on',l==='es');document.documentElement.lang=l}
-f.onclick=function(){set('fr')};e.onclick=function(){set('es')};
-var l=(location.hash==='#es'||/^es/i.test(navigator.language||''))?'es':'fr';try{var s=localStorage.getItem('ushhh.lang');if(s)l=s}catch(x){}if(location.hash==='#fr')l='fr';if(location.hash==='#es')l='es';set(l)})();
+(function(){var b=document.body,B={fr:document.getElementById('bfr'),es:document.getElementById('bes'),en:document.getElementById('ben')};
+function set(l){b.classList.toggle('es',l==='es');b.classList.toggle('en',l==='en');for(var k in B)B[k].classList.toggle('on',k===l);document.documentElement.lang=l}
+B.fr.onclick=function(){set('fr')};B.es.onclick=function(){set('es')};B.en.onclick=function(){set('en')};
+var nl=(navigator.language||'').toLowerCase(),l=/^es/.test(nl)?'es':/^fr/.test(nl)?'fr':'en';try{var s=localStorage.getItem('ushhh.lang');if(s)l=s}catch(x){}var hs=location.hash.slice(1);if(hs==='fr'||hs==='es'||hs==='en')l=hs;set(l)})();
 </script>
 </body>
 </html>

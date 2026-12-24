@@ -13,13 +13,13 @@ main{max-width:720px;margin:0 auto;padding:32px 20px 64px}
 h1{font:600 28px/1.2 Georgia,serif;margin:28px 0 6px}h2{font-size:18px;margin:28px 0 6px}
 p,li{color:#e7e3dd}small,.mut{color:var(--mut)}a{color:var(--pk)}
 .lg{display:flex;gap:8px;margin-top:18px}.lg button{background:none;border:1px solid #333;color:var(--ink);border-radius:20px;padding:6px 14px;font:inherit;cursor:pointer}.lg button.on{background:var(--pk);border-color:var(--pk);color:#fff}
-[data-l="es"]{display:none}body.es [data-l="es"]{display:block}body.es [data-l="fr"]{display:none}
+[data-l="es"],[data-l="en"]{display:none}body.es [data-l="es"],body.en [data-l="en"]{display:block}body.es [data-l="fr"],body.en [data-l="fr"]{display:none}
 .tb{width:100%;border-collapse:collapse;font-size:14.5px;margin:10px 0}.tb td,.tb th{border-top:1px solid #2a2830;padding:9px 8px;vertical-align:top;text-align:left}.tb th{color:var(--mut);font-weight:600}</style>
 </head>
 <body>
 <main>
 <div class="logo">ushhh<i>.</i></div>
-<div class="lg"><button id="bfr" class="on">Français</button><button id="bes">Español</button></div>
+<div class="lg"><button id="bfr" class="on">Français</button><button id="bes">Español</button><button id="ben">English</button></div>
 
 <section data-l="fr">
 <h1>Politique de confidentialité</h1>
@@ -58,7 +58,8 @@ p,li{color:#e7e3dd}small,.mut{color:var(--mut)}a{color:var(--pk)}
 <p>Tes données ne sont jamais vendues. Elles sont confiées uniquement à des prestataires qui agissent pour le compte d'ushhh., selon un contrat qui les oblige à les protéger, ou à des services que tu choisis d'utiliser :</p>
 <table class="tb"><tr><th>Prestataire</th><th>Rôle</th><th>Lieu</th></tr>
 <tr><td>Supabase</td><td>Hébergement de ton compte et de tes données</td><td>Union européenne (Francfort)</td></tr>
-<tr><td>Brevo</td><td>Envoi des codes de connexion et des e-mails de conseils</td><td>Union européenne (France)</td></tr>
+<tr><td>Resend</td><td>Envoi des codes de connexion</td><td>Union européenne (Irlande)</td></tr>
+<tr><td>Brevo</td><td>Envoi des e-mails de conseils, et des codes de connexion en secours</td><td>Union européenne (France)</td></tr>
 <tr><td>Anthropic</td><td>Analyse de la photo de ton assiette par intelligence artificielle</td><td>États-Unis</td></tr>
 <tr><td>Apple et Google</td><td>Paiement et gestion de l'abonnement, distribution de l'app</td><td>Selon leurs propres règles</td></tr>
 <tr><td>Shopify</td><td>Boutique et paiement des achats</td><td>Selon ses propres règles</td></tr>
@@ -136,7 +137,8 @@ p,li{color:#e7e3dd}small,.mut{color:var(--mut)}a{color:var(--pk)}
 <p>Tus datos nunca se venden. Solo se confían a proveedores que actúan por cuenta de ushhh., con un contrato que les obliga a protegerlos, o a servicios que tú decides usar:</p>
 <table class="tb"><tr><th>Proveedor</th><th>Función</th><th>Ubicación</th></tr>
 <tr><td>Supabase</td><td>Alojamiento de tu cuenta y tus datos</td><td>Unión Europea (Fráncfort)</td></tr>
-<tr><td>Brevo</td><td>Envío de los códigos de acceso y de los correos de consejos</td><td>Unión Europea (Francia)</td></tr>
+<tr><td>Resend</td><td>Envío de los códigos de acceso</td><td>Unión Europea (Irlanda)</td></tr>
+<tr><td>Brevo</td><td>Envío de los correos de consejos y, como respaldo, de los códigos de acceso</td><td>Unión Europea (Francia)</td></tr>
 <tr><td>Anthropic</td><td>Análisis de la foto de tu plato con inteligencia artificial</td><td>Estados Unidos</td></tr>
 <tr><td>Apple y Google</td><td>Pago y gestión de la suscripción, distribución de la app</td><td>Según sus propias normas</td></tr>
 <tr><td>Shopify</td><td>Tienda y pago de las compras</td><td>Según sus propias normas</td></tr>
@@ -177,13 +179,92 @@ p,li{color:#e7e3dd}small,.mut{color:var(--mut)}a{color:var(--pk)}
 <p>Dado el tamaño de la actividad, no se ha designado un delegado de protección de datos. Para cualquier pregunta sobre tus datos, escribe a la dirección indicada aquí.</p>
 </section>
 
+<section data-l="en">
+<h1>Privacy policy</h1>
+<p class="mut">ushhh. app (iPhone, Android and ushhh.com) · Last updated: December 24, 2026</p>
+<p>This page explains what data the app uses, why, on what legal basis, who it is shared with, how long it is kept and what your rights are, in accordance with the General Data Protection Regulation (GDPR) and the Spanish data protection law (LOPDGDD).</p>
+
+<h2>1. The data used</h2>
+<ul>
+<li><b>Your account</b>: your email address (to sign in with a code sent by email) and your first name (shown in the app and on your member card).</li>
+<li><b>Your program</b>: your assessment (sex, age, height, goal, food preferences, allergies, level, equipment, availability), your workouts and loads, your meal log, your groceries, your supplements, your member card and your points.</li>
+<li><b>Health data</b>: your weight, your measurements and, if you turn it on, your cycle tracking. These are "special categories of data" under Article 9 of the GDPR.</li>
+<li><b>Your profile photo</b>, if you add one.</li>
+<li><b>Your messages</b> to the coach, if you write to her in the app.</li>
+<li><b>Your votes, ideas and ratings</b> in the Shop and "Create with me", saved with your member number.</li>
+<li><b>Your Premium subscription</b>: only whether it is active or not. Payment is handled by Apple or Google; ushhh. never sees your credit card.</li>
+<li><b>Technical data</b>: a random identifier on your device to count visits, and your device's IP address, used by our providers to run the service and, for the plate photo, to limit the number of analyses per day.</li>
+</ul>
+<p>The assessment is required to calculate your program: without it, the app cannot work. Your first name, photo, messages, cycle tracking and tip emails are optional.</p>
+
+<h2>2. Why, and on what legal basis</h2>
+<table class="tb"><tr><th>Use</th><th>Legal basis (GDPR)</th></tr>
+<tr><td>Create and manage your account, sign you in, calculate your program and menus, sync your devices, manage your points and subscription</td><td>Performance of the contract (terms of use you accept) – Art. 6.1.b</td></tr>
+<tr><td>Save and use your weight, measurements and cycle</td><td>Your explicit consent, given with the checkbox in the assessment – Art. 9.2.a and 6.1.a</td></tr>
+<tr><td>Analyze the photo of your plate</td><td>Your consent, given when you start the analysis yourself – Art. 6.1.a</td></tr>
+<tr><td>Send you tips, the shop opening and new drops by email</td><td>Your consent – Art. 6.1.a and Spanish law 34/2002 (LSSI)</td></tr>
+<tr><td>Reply when you write to the coach or to hello@ushhh.com</td><td>Performance of the contract or legitimate interest in answering your requests – Art. 6.1.b and 6.1.f</td></tr>
+<tr><td>Count visits anonymously, prevent abuse and keep the service secure</td><td>Legitimate interest in running and protecting the app – Art. 6.1.f</td></tr>
+<tr><td>Take your votes and ideas into account to choose the next pieces and improve the app</td><td>Legitimate interest – Art. 6.1.f</td></tr>
+<tr><td>Comply with our legal obligations and defend our rights in case of a dispute</td><td>Legal obligation and legitimate interest – Art. 6.1.c and 6.1.f</td></tr></table>
+<p>No targeted advertising, no selling of data, no ad tracking. The automatic calculation of your program is only used to suggest workouts and menus: it produces no legal effect concerning you and does not significantly affect you within the meaning of Article 22 of the GDPR.</p>
+
+<h2>3. Withdrawing your consent</h2>
+<p>You can withdraw your consent at any time, as easily as you gave it: uncheck the health data box in your assessment, turn off cycle tracking, unsubscribe from emails in one click, or write to hello@ushhh.com. Withdrawal does not affect what was done before. Without health data, the app can no longer calculate a personalized program.</p>
+
+<h2>4. Who has access to your data</h2>
+<p>Your data is never sold. It is only entrusted to providers acting on behalf of ushhh., under a contract that requires them to protect it, or to services you choose to use:</p>
+<table class="tb"><tr><th>Provider</th><th>Role</th><th>Location</th></tr>
+<tr><td>Supabase</td><td>Hosting your account and your data</td><td>European Union (Frankfurt)</td></tr>
+<tr><td>Resend</td><td>Sending sign-in codes</td><td>European Union (Ireland)</td></tr>
+<tr><td>Brevo</td><td>Sending tip emails, and sign-in codes as a backup</td><td>European Union (France)</td></tr>
+<tr><td>Anthropic</td><td>Analyzing the photo of your plate with artificial intelligence</td><td>United States</td></tr>
+<tr><td>Apple and Google</td><td>Payment and subscription management, app distribution</td><td>Under their own rules</td></tr>
+<tr><td>Shopify</td><td>Shop and payment for purchases</td><td>Under its own rules</td></tr>
+<tr><td>Open Food Facts</td><td>Information on scanned products (only the barcode is sent)</td><td>European Union (France)</td></tr>
+<tr><td>Google Fonts, jsDelivr</td><td>Loading fonts and app components (your IP address is sent to them)</td><td>Global network</td></tr></table>
+<p>Amazon links are affiliate links: if you click, Amazon processes your data under its own rules. YouTube videos are provided by Google under its own rules. ushhh. may also share data with the authorities when required by law.</p>
+
+<h2>5. Transfers outside the European Union</h2>
+<p>When you use the plate photo, the photo is sent to Anthropic, in the United States. This transfer is covered by the safeguards provided for by the GDPR (the European Commission's standard contractual clauses and, where applicable, the EU–US Data Privacy Framework). The photo is used only for the analysis and is not kept by ushhh. The global providers listed above apply the same safeguards.</p>
+
+<h2>6. How long</h2>
+<ul>
+<li>Your account and program data: as long as your account exists. When it is deleted, the data is erased, then disappears from technical backups within 30 days at most.</li>
+<li>Health data: until you withdraw your consent or delete your account.</li>
+<li>Your email for tips: until you unsubscribe.</li>
+<li>The photo analysis counter linked to your IP address: reset every day.</li>
+<li>Data may be kept longer, blocked, only if the law requires it or to defend our rights, for the legal limitation periods.</li>
+</ul>
+
+<h2>7. Security</h2>
+<p>Exchanges are encrypted (HTTPS). Data is protected so that only your account can read it, and access to administration tools is limited and protected. ushhh. does not see your health data when replying to your messages. Since no system is infallible, if a data breach posing a risk occurred, the AEPD and, if necessary, the people concerned would be notified as required by law.</p>
+
+<h2>8. Your rights</h2>
+<p>At any time, you can request <b>access</b> to your data, its <b>rectification</b> or <b>erasure</b>, the <b>restriction</b> of processing, <b>object</b> to processing based on legitimate interest, receive your data in a readable format (<b>portability</b>) and withdraw your consent. You can delete your account directly in the app: <b>☰ menu › My account › Delete my account</b>. For anything else, write to <a href="mailto:hello@ushhh.com">hello@ushhh.com</a>; you will get a reply within one month.</p>
+<p>If you believe your rights are not being respected, you can file a complaint with the <b>Agencia Española de Protección de Datos (AEPD)</b>, C/ Jorge Juan 6, 28001 Madrid, <a href="https://www.aepd.es">www.aepd.es</a>, or with the authority in your country of residence.</p>
+
+<h2>9. Minimum age</h2>
+<p>ushhh. is for adults only. The app is not intended for anyone under 18. If we learn that an account belongs to a minor, it is deleted.</p>
+
+<h2>10. Health</h2>
+<p>ushhh. gives personal fitness and nutrition tips, with no medical value. They do not replace the advice of a health professional. Cycle tracking is not a method of contraception.</p>
+
+<h2>11. Changes</h2>
+<p>This policy may change with the app or the law. The date at the top of the page shows the last update. In case of a significant change, you will be informed in the app or by email, and your consent will be asked again when the law requires it.</p>
+
+<h2>12. Data controller</h2>
+<p><b>Yassmine Faloss</b>, who operates the app under the trade name <b>"ushhh."</b><br>Urbanización Playas Andaluzas, 53, 29604 Marbella (Málaga), Spain<br>Contact: <a href="mailto:hello@ushhh.com">hello@ushhh.com</a></p>
+<p>Given the size of the business, no data protection officer has been appointed. For any question about your data, write to the address shown here.</p>
+</section>
+
 <p class="mut" style="margin-top:36px">© ushhh. · <a href="https://ushhh.com">ushhh.com</a></p>
 </main>
 <script>
-(function(){var b=document.body,f=document.getElementById('bfr'),e=document.getElementById('bes');
-function set(l){b.classList.toggle('es',l==='es');f.classList.toggle('on',l!=='es');e.classList.toggle('on',l==='es');document.documentElement.lang=l}
-f.onclick=function(){set('fr')};e.onclick=function(){set('es')};
-var l=(location.hash==='#es'||/^es/i.test(navigator.language||''))?'es':'fr';try{var s=localStorage.getItem('ushhh.lang');if(s)l=s}catch(x){}if(location.hash==='#fr')l='fr';if(location.hash==='#es')l='es';set(l)})();
+(function(){var b=document.body,B={fr:document.getElementById('bfr'),es:document.getElementById('bes'),en:document.getElementById('ben')};
+function set(l){b.classList.toggle('es',l==='es');b.classList.toggle('en',l==='en');for(var k in B)B[k].classList.toggle('on',k===l);document.documentElement.lang=l}
+B.fr.onclick=function(){set('fr')};B.es.onclick=function(){set('es')};B.en.onclick=function(){set('en')};
+var nl=(navigator.language||'').toLowerCase(),l=/^es/.test(nl)?'es':/^fr/.test(nl)?'fr':'en';try{var s=localStorage.getItem('ushhh.lang');if(s)l=s}catch(x){}var hs=location.hash.slice(1);if(hs==='fr'||hs==='es'||hs==='en')l=hs;set(l)})();
 </script>
 </body>
 </html>
