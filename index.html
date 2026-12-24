@@ -631,7 +631,7 @@ body.shopmode #cartFab{display:flex}
 .mgone{display:block;text-align:center;padding:11px;border-radius:14px;background:#ffffff12;color:#bbb;font-weight:700;margin-top:8px}
 </style>
 <style id="collTabs">#shopColl .ctabs{display:flex!important;gap:8px!important;flex-wrap:nowrap!important;grid-template-columns:none!important;padding:4px 0 10px!important;background:none!important;position:static!important;margin:14px 0 14px!important}#shopColl .ctabs button,#shopColl .ctabs button[aria-selected=true]{flex:1 1 0!important;width:auto!important;max-width:none!important;min-height:0!important;height:auto!important;display:flex!important;flex-direction:column!important;align-items:center!important;gap:6px!important;padding:12px 4px 10px!important;border:0!important;outline:0!important;border-radius:22px!important;font:600 14px Fredoka,system-ui,sans-serif!important;color:#2a1020!important;opacity:1;overflow:visible!important;transition:transform .18s,box-shadow .18s,opacity .18s;box-shadow:inset 0 2px 0 rgba(255,255,255,.55),inset 0 -6px 12px rgba(0,0,0,.10),0 8px 18px rgba(0,0,0,.35)!important}#shopColl .ctabs button::before,#shopColl .ctabs button::after{display:none!important}#shopColl .ctabs button svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}#shopColl .ctabs button span{padding:0!important;font-size:14px!important;color:#2a1020!important;opacity:1!important;position:static!important;background:none!important}#shopColl .ctabs button[aria-selected=false]{opacity:.72!important;transform:scale(.94)}#shopColl .ctabs button[aria-selected=true]{transform:translateY(-3px) scale(1.04);box-shadow:inset 0 2px 0 rgba(255,255,255,.6),inset 0 -6px 12px rgba(0,0,0,.08),0 0 0 3px #fff,0 14px 28px rgba(255,79,123,.45)!important}#shopColl .ctabs [data-ct=tasses]{background:linear-gradient(150deg,#ffb3c7,#ff4f7b)!important}#shopColl .ctabs [data-ct=gourdes]{background:linear-gradient(150deg,#ffc58a,#ff8a3d)!important}#shopColl .ctabs [data-ct=vetements]{background:linear-gradient(150deg,#fff0a0,#ffcf3a)!important}#shopColl .ctabs [data-ct=sacs]{background:linear-gradient(150deg,#b8f5cf,#3fd68a)!important}@media (prefers-reduced-motion:reduce){#shopColl .ctabs button{transition:none}}</style>
-<style id="v162">
+<style id="v163">
 html.sxH #shopColl .cree-card[data-chu],html.sxH .cree-card[data-chu]{background:linear-gradient(135deg,#0047ff,#00b7ff)!important;box-shadow:0 12px 32px #0a5cff66!important}
 html.sxH #creeBig{background:linear-gradient(135deg,#0047ff,#00b7ff)!important;box-shadow:0 14px 34px #0a5cff55!important}
 html.sxH #creeBig em{color:#0047ff!important}
@@ -3656,6 +3656,35 @@ document.addEventListener('click',e=>{const t=e.target.closest('#lgSend,#lgVer,#
 document.addEventListener('keydown',e=>{if(e.key!=='Enter')return;if(e.target.id==='lgMail'){e.preventDefault();lgSend()}else if(e.target.id==='lgCode'){e.preventDefault();lgVerify()}});
 document.addEventListener('input',e=>{if(e.target.id!=='lgCode')return;const v=e.target.value.replace(/\D/g,'').slice(0,6);e.target.value=v;if(v.length===6&&!LG.busy)lgVerify()});
 lgSync();setInterval(lgSync,800);
+(function(){
+var CUT=Date.parse('2026-12-24T07:35:00Z'),GK='ushhh.gate',T={
+fr:{b:'Bientôt disponible',h:'ushhh. arrive très bientôt',p:'L’app sort officiellement sur l’App Store dans quelques jours. Voici tout ce qui t’attend.',ok:'Tu es sur la liste ✓ On t’écrit à <b>{e}</b> dès l’ouverture.',out:'Ce n’est pas ton e-mail ? Changer',sig:'Travaille en silence. Ton programme t’attend.'},
+es:{b:'Muy pronto',h:'ushhh. llega muy pronto',p:'La app sale oficialmente en la App Store en unos días. Esto es todo lo que te espera.',ok:'Estás en la lista ✓ Te escribimos a <b>{e}</b> en cuanto abra.',out:'¿No es tu correo? Cambiar',sig:'Entrena en silencio. Tu programa te espera.'},
+en:{b:'Coming soon',h:'ushhh. is almost here',p:'The app officially launches on the App Store in a few days. Here’s everything waiting for you.',ok:'You’re on the list ✓ We’ll email <b>{e}</b> as soon as it opens.',out:'Not your email? Change it',sig:'Work in silence. Your program is waiting.'}};
+function L(){return T[window.USH_LANG]||T.fr}
+function nat(){try{return isNat()}catch(e){return false}}
+function esc2(s){return String(s||'').replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function rd(){try{return JSON.parse(localStorage.getItem(GK))||null}catch(e){return null}}
+function wr(v){try{localStorage.setItem(GK,JSON.stringify(v))}catch(e){}}
+var busy=false;
+function check(){if(busy||!AU||!AU.at)return;busy=true;fetch(SB_URL+'/auth/v1/user',{headers:{apikey:SB_KEY,Authorization:'Bearer '+AU.at}}).then(function(r){return r.ok?r.json():null}).then(function(u){busy=false;if(!u||!u.id)return;var c=Date.parse(u.created_at||'');wr({uid:u.id,ok:!(c>=CUT)});sync()}).catch(function(){busy=false})}
+function mq(){var had=S.p;try{if(!S.p)S.p={};return uvMarquee()}catch(e){return''}finally{S.p=had}}
+var shown='';
+function render(){var t=L(),em=esc2(AU&&AU.email),k=(window.USH_LANG||'fr')+'|'+em;if(shown===k)return;shown=k;var g=document.getElementById('soon');
+g.innerHTML='<div class="soonw"><div class="lockcard uvc"><div class="uvhero"><img src="img/xt/pay_hero.jpg" alt=""><span class="uvlk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="5" y="11" width="14" height="10" rx="2.5"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span></div><span class="soonbadge" data-noi18n>'+t.b+'</span><h2 data-noi18n>'+t.h+'</h2><p class="uvsub" data-noi18n>'+t.p+'</p>'+mq()+'<p class="soonok" data-noi18n>'+t.ok.replace('{e}',em)+'</p><p class="soonsig" data-noi18n>'+t.sig+'</p><button type="button" class="soonout" data-noi18n>'+t.out+'</button></div></div>';
+g.querySelector('.soonout').onclick=function(){try{AU=null;MEM=null;auSave()}catch(e){}try{localStorage.removeItem(GK)}catch(e){}shown='';g.hidden=true};}
+function sync(){var g=document.getElementById('soon');if(!g)return;var want=false;
+if(!nat()&&AU&&AU.at&&String(AU.email||'').toLowerCase()!==REVIEW_EMAIL){var v=rd();if(!v||v.uid!==AU.uid){check()}else want=!v.ok}
+if(want){render();if(g.hidden){g.hidden=false;document.documentElement.style.overflow='hidden'}}else if(!g.hidden){g.hidden=true;shown='';document.documentElement.style.overflow=''}}
+window.ushSoonSync=sync;sync();setInterval(sync,800);
+var WB=false;function welc(){if(WB||!AU||!AU.at||!AU.uid)return;var lg=window.USH_LANG||'fr',uid=AU.uid,h={apikey:SB_KEY,Authorization:'Bearer '+AU.at,'Content-Type':'application/json'};
+try{if(localStorage.getItem('ushhh.langSaved')!==uid+'|'+lg){fetch(SB_URL+'/auth/v1/user',{method:'PUT',headers:h,body:JSON.stringify({data:{lang:lg}})}).then(function(r){if(r.ok)localStorage.setItem('ushhh.langSaved',uid+'|'+lg)}).catch(function(){})}}catch(e){}
+try{if(localStorage.getItem('ushhh.welc')===uid)return}catch(e){}
+if(!MEM||!MEM.no)return;WB=true;fetch(SB_URL+'/functions/v1/ushhh-welcome',{method:'POST',headers:h,body:JSON.stringify({mode:'me',lang:lg})}).then(function(r){return r.json()}).then(function(j){WB=false;if(j&&j.ok&&j.r!=='no-member'){try{localStorage.setItem('ushhh.welc',uid)}catch(e){}}else WB=true}).catch(function(){WB=false})}
+setTimeout(function(){welc();setInterval(welc,20000)},6000);
+
+})();
+
 /* ---------- achats Apple (app iPhone) ---------- */
 document.addEventListener('scroll',e=>{const c=e.target;if(!c||!c.classList||!c.classList.contains('uvcar'))return;const B=c.closest('.iapbox');const i=Math.round(c.scrollLeft/Math.max(1,c.firstElementChild.offsetWidth+10));const cd=c.children[i];if(cd)window._iapPlan=cd.dataset.plan;B.querySelectorAll('.uvdots i').forEach((d,j)=>d.classList.toggle('on',j===i));const hi=B.querySelector('.uvhint');if(hi)hi.textContent=window.USH_LANG==='es'?(i?'Desliza para volver al anual':'Desliza para ver el mensual'):(i?'Glisse pour revoir l’annuel':'Glisse pour voir le mensuel');const nx=B.querySelector('.uvnx');if(nx){nx.textContent=i?'‹':'›';nx.classList.toggle('l',!!i)}},true);
 document.addEventListener('click',e=>{const n=e.target.closest&&e.target.closest('.uvnx');if(!n)return;const c=n.parentElement.querySelector('.uvcar');if(c)c.scrollTo({left:c.scrollLeft>10?0:c.scrollWidth,behavior:'smooth'})});
@@ -4484,5 +4513,19 @@ document.addEventListener('click',e=>{const p=e.target.closest('#shPills [data-s
  const w=e.target.closest('[data-cw]');if(w){modal(w.dataset.cw);return}
  setTimeout(sync,160)},true);
 const mo=new MutationObserver(()=>{mo.disconnect();sync();const c=document.getElementById('shopColl');c&&mo.observe(c,{childList:true})});
-setTimeout(()=>{const c=document.getElementById('shopColl');if(c)mo.observe(c,{childList:true});sync()},800)})()</script></body>
+setTimeout(()=>{const c=document.getElementById('shopColl');if(c)mo.observe(c,{childList:true});sync()},800)})()</script><div id="soon" hidden></div>
+<style>
+#soon{position:fixed;inset:0;z-index:198;background:#07050c;overflow-y:auto;-webkit-overflow-scrolling:touch;color:#fff;font-family:Inter,system-ui,sans-serif}
+#soon[hidden]{display:none!important}
+#soon .soonw{max-width:440px;margin:0 auto;padding:calc(18px + env(safe-area-inset-top)) 16px calc(26px + env(safe-area-inset-bottom))}
+#soon .lockcard{margin:0}
+#soon .soonbadge{display:inline-block;margin:0 0 10px;padding:5px 12px;border-radius:99px;background:linear-gradient(120deg,#9d4dff,#ff4f7b);font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase}
+#soon h2{font-family:'Libre Caslon Text',Georgia,serif;font-size:30px;line-height:1.15;margin:0 0 10px}
+#soon .uvsub{margin:0 0 6px}
+#soon .soonok{margin:16px 0 0;padding:12px 14px;border-radius:14px;background:rgba(157,77,255,.14);border:1px solid rgba(157,77,255,.35);font-size:14px;line-height:1.45}
+#soon .soonok b{color:#fff}
+#soon .soonout{display:block;margin:18px auto 0;background:none;border:0;color:rgba(255,255,255,.55);font:inherit;font-size:13px;text-decoration:underline;cursor:pointer}
+#soon .soonsig{margin:20px 0 0;text-align:center;font-family:'Libre Caslon Text',Georgia,serif;font-size:15px;color:rgba(255,255,255,.75)}
+</style>
+</body>
 </html>
