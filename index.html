@@ -3078,7 +3078,7 @@ const of=window.fetch.bind(window);window.fetch=function(u,o){let url='';try{url
 #ug .ug-qr svg{width:100%;height:100%;display:block}
 @media (prefers-reduced-motion:reduce){#ug *{animation:none!important;transition:none!important}}
 </style>
-<script>(function(){var L='fr';try{L=localStorage.getItem('ushhh.lang')||''}catch(e){}if(L!=='fr'&&L!=='es'&&L!=='en'){var nl=((navigator.languages&&navigator.languages[0])||navigator.language||'').toLowerCase();L=nl.indexOf('es')===0?'es':nl.indexOf('fr')===0?'fr':'en'}if(L!=='fr')document.write('<script src="i18n/x-'+L+'.js?v=514"><\/script>')})()</script>
+<script>(function(){var L='fr';try{L=localStorage.getItem('ushhh.lang')||''}catch(e){}if(L!=='fr'&&L!=='es'&&L!=='en'){var nl=((navigator.languages&&navigator.languages[0])||navigator.language||'').toLowerCase();L=nl.indexOf('es')===0?'es':nl.indexOf('fr')===0?'fr':'en'}if(L!=='fr')document.write('<script src="i18n/x-'+L+'.js?v=515"><\/script>')})()</script>
 <script>
 /* ---------- ushhh. i18n : FR (par défaut) / ES ---------- */
 (function(){
@@ -7956,7 +7956,7 @@ window.addEventListener('message',e=>{const d=e.data;if(!d||!d.s3||e.origin!==lo
  if(d.s3==='want'&&/^[a-z]{2}$/.test(d.k||'')){try{if(location.hash!=='#shop')location.hash='shop';S.collTab='coffrets';renderColl()}catch(_){}setTimeout(()=>{const b=document.querySelector('[data-cw="'+d.k+'"]');if(b){b.closest('.coffc').scrollIntoView({block:'center'});setTimeout(()=>b.click(),350)}},250)}});
 document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-s3]');if(b){e.preventDefault();window.ushShop3D(null,false)}});
 /* v236 — journal des erreurs (visible dans Founder) */
-(function(){let Q=[],seen=new Set(),n=0;const VER='v514';try{window.USH_VER=VER}catch(_){}
+(function(){let Q=[],seen=new Set(),n=0;const VER='v515';try{window.USH_VER=VER}catch(_){}
  const push=(kind,msg,ctx)=>{try{msg=String(msg||'').slice(0,300);if(!msg||n>=25)return;const k=kind+'|'+msg;if(seen.has(k))return;seen.add(k);n++;Q.push({kind:String(kind).slice(0,20),msg,ctx:String(ctx||location.hash||'').slice(0,120),ver:VER,lang:window.USH_LANG||'fr',ua:(navigator.userAgent||'').slice(0,160)})}catch(_){}};
  window.ushErr=push;
  window.addEventListener('error',e=>{if(e&&e.message&&!/Script error|ResizeObserver/.test(e.message))push('js',e.message,(e.filename||'').split('/').pop()+':'+(e.lineno||0)+' '+location.hash)});
@@ -11672,10 +11672,19 @@ window.ushZWelcome=function(){try{if(document.getElementById('zwO'))return;
 </script>
 
 <script>
-/* v386 — l'écran reste allumé pendant une séance (seul ou en duo) */
-(function(){var lock=null,busy=false;
-function want(){try{if(document.visibilityState!=='visible')return false;if(window.ushSesOn&&window.ushSesOn())return true;var h=document.querySelector('.du-hero.lv');if(h&&h.offsetParent!==null)return true}catch(e){}return false}
-async function tick(){if(!('wakeLock' in navigator)||busy)return;var w=want();busy=true;try{if(w&&!lock){lock=await navigator.wakeLock.request('screen');lock.addEventListener('release',function(){lock=null})}else if(!w&&lock){var l=lock;lock=null;await l.release()}}catch(e){lock=null}busy=false}
+/* v386, v515 — l'écran reste allumé pendant toute la séance : échauffement, muscu, abdos, cardio, étirements, cours, défis, seul ou en duo */
+(function(){var lock=null,busy=false,vid=null,told=false;
+function want(){try{if(document.visibilityState!=='visible')return false;if(window.ushSesOn&&window.ushSesOn())return true;if(document.querySelector('#ov.on,#jxO'))return true;var h=document.querySelector('.du-hero.lv');if(h&&h.offsetParent!==null)return true}catch(e){}return false}
+/* plan B si le téléphone refuse : vidéo muette plein écran, invisible (une petite vidéo muette ne suffit pas sur Android) */
+async function vOn(){if(!vid){vid=document.createElement('video');vid.muted=true;vid.loop=true;vid.playsInline=true;vid.setAttribute('muted','');vid.setAttribute('playsinline','');vid.setAttribute('aria-hidden','true');vid.tabIndex=-1;vid.disableRemotePlayback=true;vid.src='img/veille.mp4';vid.style.cssText='position:fixed;inset:0;width:100vw;height:100vh;object-fit:cover;opacity:.01;pointer-events:none;z-index:-1';document.body.appendChild(vid)}if(vid.paused)await vid.play()}
+function vOff(){if(vid){try{vid.pause()}catch(e){}vid.remove();vid=null}}
+function tell(){if(told)return;told=true;try{var l=window.USH_LANG;window.ushToast&&window.ushToast(l==='en'?'Your phone is in power saving mode. Turn it off to keep the screen on during your workout.':l==='es'?'Tu teléfono está en modo de ahorro de batería. Desactívalo para que la pantalla siga encendida durante tu sesión.':'Ton téléphone est en économie d’énergie. Désactive-la pour garder l’écran allumé pendant ta séance.')}catch(e){}}
+function kp(){try{var C=window.Capacitor;return C&&C.isNativePlatform&&C.isNativePlatform()&&C.Plugins&&C.Plugins.KeepAwake||null}catch(e){return null}}
+async function on(){var K=kp();if(K){try{await K.keepAwake();lock={k:K};return}catch(e){}}
+ if('wakeLock' in navigator){try{var l=await navigator.wakeLock.request('screen');lock=l;l.addEventListener('release',function(){if(lock===l)lock=null});vOff();return}catch(e){}}
+ try{await vOn()}catch(e){vOff();tell()}}
+async function off(){var l=lock;lock=null;vOff();if(l){try{l.k?await l.k.allowSleep():await l.release()}catch(e){}}}
+async function tick(){if(busy)return;busy=true;try{var w=want();if(w&&!lock)await on();else if(!w&&(lock||vid))await off()}catch(e){}busy=false}
 setInterval(tick,2000);document.addEventListener('visibilitychange',function(){setTimeout(tick,300)});document.addEventListener('click',function(){setTimeout(tick,200)},true);
 })();
 </script>
@@ -13876,6 +13885,6 @@ html.native .coll-soon,html.native .mbuy[aria-disabled],html.native [data-shopno
 body.nc.mcarte.cs1 #clubApps>#nCl{display:none!important}body.nc.mcarte.cs1 #clubApps>.cman:not(#nCl){display:block!important;margin:6px 0 0;padding:14px 14px 12px}
 body.nc.mcarte.cs1 .cm-play{margin:0 0 8px;padding:9px 12px}body.nc.mcarte.cs1 .cm-eco{height:164px;margin-bottom:2px}body.nc.mcarte.cs1 .cm-t{font-size:26px;margin:2px 0 6px}body.nc.mcarte.cs1 .cm-l{font-size:14px;line-height:1.45;max-width:42ch;margin-bottom:9px}body.nc.mcarte.cs1 .cm-pil{flex-wrap:nowrap;gap:4px;margin:2px 0 10px}body.nc.mcarte.cs1 .cm-pil span{font-size:10px;letter-spacing:.03em;padding:6px 8px}@media(max-width:400px){body.nc.mcarte.cs1 .cm-pil{flex-wrap:wrap}}
 </style><script id="v513zj">(function(){setInterval(function(){var o=document.getElementById('ebO');if(!o||!o.classList.contains('txt'))return;var i=o.querySelector('.eb-in input'),said=o.querySelector('.eb-thr .eb-m:not(.ai)');var s=o.querySelector('.eb-st');if(s)s.classList.toggle('zlg',s.textContent.length>42);o.classList.toggle('zt0',!said&&document.activeElement!==i&&!(i&&i.value))},200)})();</script>
-<script src="js/ghost.js?v=514"></script><script src="js/mindset.js?v=514"></script><script src="js/sources.js?v=514"></script>
+<script src="js/ghost.js?v=515"></script><script src="js/mindset.js?v=515"></script><script src="js/sources.js?v=515"></script>
 </body>
 </html>
