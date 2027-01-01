@@ -166,7 +166,7 @@
     await N.schedule({ notifications: [{
       id: 101,
       title: 'ushhh.',
-      body: es ? 'Tu sesión de hoy te espera. Sin ruido, solo hazla.' : 'Ta séance du jour t’attend. Sans bruit, fais-la.',
+      body: es ? 'Tu sesión de hoy te espera. Sin ruido, solo hazla.' : lang() === 'en' ? 'Today’s workout is waiting. No noise, just do it.' : 'Ta séance du jour t’attend. Sans bruit, fais-la.',
       schedule: { on: { hour: h, minute: 0 }, allowWhileIdle: true }
     }] });
   }
