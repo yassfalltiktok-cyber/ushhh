@@ -12205,7 +12205,7 @@ window.ushLevelRender=render;setInterval(render,1500);setTimeout(render,600);win
 /* v420 — nouvel accueil : scan 3D vivant, 4 jauges, Ensuite en cartes photo */
 body.nh #v-aujourdhui #tAg,body.nh #v-aujourdhui #tDay,body.nh #v-aujourdhui #tTitle,body.nh #v-aujourdhui #tSub,body.nh #v-aujourdhui .coach,body.nh #ulvB,body.nh #zshD,body.nh #v-aujourdhui #tMore,body.nh #v-aujourdhui .tnext,body.nh #v-aujourdhui #tSess{display:none!important}
 body.nh:not(.nh-bat) #v-aujourdhui #tBatt{display:none!important}
-body.nh #v-aujourdhui .wrap>*:not(#nHome):not(#tBatt){display:none!important}body.nhv #v-aujourdhui{padding-top:6px!important}
+body.nh #v-aujourdhui .wrap>*:not(#nHome):not(#tBatt):not(.lockcard){display:none!important}body.nhv #v-aujourdhui{padding-top:6px!important}
 body.nh.nhv main>footer.wrap{display:none!important}
 #nHome{display:none}body.nh #nHome{display:flex;flex-direction:column;gap:9px;margin:4px 0 12px}
 .nh-hero{position:relative;height:min(42vh,340px);min-height:268px;margin:0 -18px;overflow:hidden;background:radial-gradient(70% 75% at 50% 45%,rgba(60,24,140,.55) 0,rgba(10,6,20,0) 72%);border:0}
@@ -12412,7 +12412,7 @@ body.nhv #v-aujourdhui,body.nb #v-sport,body.nm:not(.nm-all) #v-diete,body.nc #v
 /* Bouger resserré : séance, duo, onglets, étapes du jour, bonus en pastilles, semaine */
 body.nb #v-sport .wrap{display:flex;flex-direction:column}
 body.nb #nBg{order:1}body.nb #v-sport .bseg{display:none!important}body.nb #sList{order:3}body.nb #sCal{order:6;margin-top:8px!important}body.nb #nBgT{order:5}
-body.nb #v-sport .wrap>*:not(#nBg):not(#sList):not(#sCal):not(#sStart):not(#nBgB):not(#nBgT){display:none!important}
+body.nb #v-sport .wrap>*:not(#nBg):not(#sList):not(#sCal):not(#sStart):not(#nBgB):not(#nBgT):not(.lockcard){display:none!important}
 #nBgT{display:none}body.nb #nBgT{display:block;margin-top:8px}
 .nbt.all{display:block;width:100%;height:74px}.nbt.all span{font-size:14px;left:12px;bottom:9px}.nbt.all span small{font-size:10.5px}.nbt.all em{position:absolute;right:12px;top:50%;transform:translateY(-50%);z-index:2;font-style:normal;font-size:12px;font-weight:700;padding:6px 12px;border-radius:13px;background:linear-gradient(90deg,#6b2cff,#b38cff);box-shadow:0 0 12px rgba(139,92,255,.6)}
 .nbt{position:relative;height:66px;border-radius:14px;overflow:hidden;border:1px solid rgba(255,255,255,.16);box-shadow:0 0 0 1px rgba(179,140,255,.2),0 0 14px -4px rgba(139,92,255,.7);padding:0;min-height:0;isolation:isolate;text-align:left;color:#fff}
@@ -12427,7 +12427,7 @@ body.nb #sCal{padding:8px 12px!important}body.nb #sCal .wkh{margin:0 0 4px!impor
 #nBgB{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;margin-top:6px}#nBgB::-webkit-scrollbar{display:none}
 #nBgB button{flex:none;font-size:11.5px;font-weight:600;padding:6px 11px;border-radius:13px;border:1px solid rgba(193,79,255,.45);background:rgba(193,79,255,.1);color:#fff;min-height:0;white-space:nowrap}
 /* Manger : rien d'autre que le nouveau bloc, sauf si on déplie le menu */
-body.nm:not(.nm-all) #v-diete .wrap>*:not(nav.seg):not(#nMg){display:none!important}
+body.nm:not(.nm-all) #v-diete .wrap>*:not(nav.seg):not(#nMg):not(.lockcard){display:none!important}
 /* BOUGER */
 #nBg{display:none}body.nb #nBg{display:flex;flex-direction:column;gap:10px;margin:2px 0 12px}
 body.nb #v-sport .hero,body.nb #ptB,body.nb #v-sport .bsd{display:none!important}
