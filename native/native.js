@@ -132,7 +132,10 @@
   IAP.buy = async function (plan) {
     var N = P.NativePurchases;
     var id = plan === 'py' && IAP.hasPY ? PIDPY : (plan === 'pm' || plan === 'py') && IAP.hasP ? PIDP : (plan === 'y' && IAP.hasY) ? PIDY : PID;
-    var tx = await N.purchaseProduct({ productIdentifier: id, productType: 'subs', quantity: 1 });
+    var opt = { productIdentifier: id, productType: 'subs', quantity: 1 };
+    /* build 7 : l'achat porte l'identifiant du membre (UUID), pour que le serveur relie les notifications Apple au bon compte */
+    try { var au = JSON.parse(localStorage.getItem('ushhh.auth') || 'null'); if (au && /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(au.uid || '')) opt.appAccountToken = au.uid.toLowerCase(); } catch (x) {}
+    var tx = await N.purchaseProduct(opt);
     if (tx && (tx.transactionId || tx.productIdentifier)) iapMark(tx.productIdentifier ? tx : Object.assign({ productIdentifier: id }, tx));
     var want = isPlus(id) ? 'plus' : 'base', done = function () { return IAP.active && (want === 'base' || IAP.tier === 'plus'); };
     for (var k = 0; k < 6 && !done(); k++) { await iapRefresh(); if (!done()) await new Promise(function (r) { setTimeout(r, 2500); }); }
