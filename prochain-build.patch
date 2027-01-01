@@ -19176,6 +19176,23 @@ index 3861637..7d36780 100644
 +    "LocalNotifications": { "smallIcon": "ic_stat_ushhh", "iconColor": "#a855f7" }
    }
  }
+diff --git a/native/native.js b/native/native.js
+index 727d6d0..1a023a4 100644
+--- a/native/native.js
++++ b/native/native.js
+@@ -18,9 +18,9 @@
+   /* ---------- Bouton retour Android ---------- */
+   try {
+     P.App && P.App.addListener('backButton', function (ev) {
+-      var open = document.querySelector('[role="dialog"]:not([hidden]) .x, .ov.on .x, #menuSh:not([hidden]) .x');
+-      if (open) { open.click(); return; }
+-      if (ev && ev.canGoBack) history.back(); else P.App.minimizeApp();
++      /* v524 : même retour que dans l'app, une couche à la fois */
++      if (window.ushPeutRetour ? window.ushPeutRetour() : false) { window.ushBack(); return; }
++      P.App.minimizeApp();
+     });
+   } catch (e) {}
+ 
 diff --git a/native/patch-native.js b/native/patch-native.js
 index 04ff3bb..1450f90 100644
 --- a/native/patch-native.js
