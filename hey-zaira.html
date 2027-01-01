@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Test « Hey Zaïra »</title>
+<style>
+:root{color-scheme:dark}
+body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 50% 30%,#2a1240,#0b0612 70%);color:#f3eaff;font:16px/1.45 -apple-system,system-ui,sans-serif;display:flex;flex-direction:column;align-items:center;padding:28px 20px 40px;box-sizing:border-box;text-align:center}
+h1{font:600 22px Georgia,serif;margin:6px 0 2px;letter-spacing:.5px}
+.sub{opacity:.7;font-size:14px;max-width:340px}
+#orb{width:170px;height:170px;border-radius:50%;margin:34px 0 22px;background:radial-gradient(circle at 40% 35%,#c9a7ff,#7b3fe4 55%,#2b0f52);box-shadow:0 0 40px #7b3fe480;transition:transform .25s,box-shadow .25s}
+#orb.on{animation:br 2.4s ease-in-out infinite}
+#orb.hit{transform:scale(1.18);box-shadow:0 0 90px #ff7ad9,0 0 30px #fff}
+@keyframes br{50%{box-shadow:0 0 60px #9d6bffaa}}
+button{appearance:none;border:0;border-radius:999px;padding:14px 26px;font:600 16px system-ui;background:#f3eaff;color:#2b0f52}
+button.stop{background:#ffffff22;color:#fff}
+#st{margin-top:16px;min-height:22px;font-size:15px}
+.bar{width:260px;height:8px;border-radius:9px;background:#ffffff1a;margin:18px auto 6px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#9d6bff,#ff7ad9);transition:width .15s}
+.cnt{display:flex;gap:26px;justify-content:center;margin-top:18px;font-size:14px;opacity:.9}
+.cnt b{display:block;font-size:28px;font-family:Georgia,serif}
+label{display:block;margin-top:22px;font-size:13px;opacity:.75}
+input[type=range]{width:240px}
+.note{margin-top:26px;font-size:12px;opacity:.55;max-width:340px}
+</style></head><body>
+<h1>Hey Zaïra</h1>
+<div class="sub" data-i="sub">Page de test du réveil vocal. Dis « Hey Zaïra » ou « Hola Zaïra » et regarde si l’orbe réagit.</div>
+<div id="orb"></div>
+<button id="go" data-i="go">Activer le micro</button>
+<div id="st"></div>
+<div class="bar"><i id="lv"></i></div>
+<div class="cnt"><div><b id="nh">0</b><span data-i="hits">réveils</span></div></div>
+<label><span data-i="sens">Sensibilité</span> <span id="sv"></span><br><input id="th" type="range" min="50" max="98" value="85"></label>
+<div class="note" data-i="note">Tout se passe sur ton téléphone : aucun son n’est envoyé ni enregistré.</div>
+<script src="https://cdn.jsdelivr.net/npm/onnxruntime-web@1.20.1/dist/ort.min.js"></script>
+<script>
+(()=>{
+const L=(navigator.language||'fr').slice(0,2),T={
+ es:{sub:'Página de prueba del despertar por voz. Di « Hey Zaïra » u « Hola Zaïra » y mira si el orbe reacciona.',go:'Activar el micro',stop:'Parar',hits:'despertares',sens:'Sensibilidad',note:'Todo ocurre en tu teléfono: ningún sonido se envía ni se graba.',load:'Cargando…',listen:'Te escucho… di « Hola Zaïra »',hit:'¡Te he oído!',err:'Micro no disponible'},
+ en:{sub:'Voice wake-up test page. Say “Hey Zaïra” and see if the orb reacts.',go:'Turn on the mic',stop:'Stop',hits:'wake-ups',sens:'Sensitivity',note:'Everything happens on your phone: no sound is sent or recorded.',load:'Loading…',listen:'Listening… say “Hey Zaïra”',hit:'I heard you!',err:'Mic unavailable'},
+ fr:{go:'Activer le micro',stop:'Arrêter',load:'Chargement…',listen:'J’écoute… dis « Hey Zaïra »',hit:'Je t’ai entendue !',err:'Micro indisponible'}};
+const t=k=>(T[L]&&T[L][k])||T.fr[k];
+document.querySelectorAll('[data-i]').forEach(e=>{const v=T[L]&&T[L][e.dataset.i];if(v)e.textContent=v});
+const $=id=>document.getElementById(id),orb=$('orb'),st=$('st'),go=$('go'),th=$('th');
+const sv=()=>$('sv').textContent=th.value+' %';th.oninput=sv;sv();
+let mel,emb,W,ctx,src,proc,stream,timer,busy=false,hits=0,cool=0;
+const N=32000,buf=new Float32Array(N);let filled=0;
+async function load(){
+ if(mel)return;st.textContent=t('load');
+ ort.env.wasm.numThreads=1;
+ const o={executionProviders:['wasm']};
+ [mel,emb,W]=await Promise.all([ort.InferenceSession.create('oww-mel.onnx',o),ort.InferenceSession.create('oww-emb.onnx',o),fetch('hey_zaira.json').then(r=>r.json())]);
+}
+function push(x,sr){ // resample to 16 kHz, scale to int16 range
+ const r=sr/16000,n=Math.floor(x.length/r),y=new Float32Array(n);
+ for(let i=0;i<n;i++){const p=i*r,a=Math.floor(p),f=p-a;y[i]=((x[a]||0)*(1-f)+(x[a+1]||x[a]||0)*f)*32767}
+ if(n>=N){buf.set(y.subarray(n-N))}else{buf.copyWithin(0,n);buf.set(y,N-n)}
+ filled=Math.min(N,filled+n);
+ let s=0;for(let i=0;i<x.length;i+=16)s+=x[i]*x[i];$('lv').style.width=Math.min(100,Math.sqrt(s/(x.length/16))*400)+'%';
+}
+async function score(){
+ if(busy||filled<N)return;busy=true;
+ try{
+  const m=await mel.run({input:new ort.Tensor('float32',buf.slice(),[1,N])});
+  const d=m.output.data,F=d.length/32; // frames x 32
+  const wins=[];for(let i=0;i+76<=F;i+=8)wins.push(i);
+  const B=new Float32Array(wins.length*76*32);
+  wins.forEach((s,w)=>{for(let k=0;k<76*32;k++)B[w*2432+k]=d[s*32+k]/10+2});
+  const e=(await emb.run({input_1:new ort.Tensor('float32',B,[wins.length,76,32,1])})).conv2d_19.data;
+  const nw=wins.length,first=Math.max(0,nw-16),feat=new Float32Array(16*96);
+  for(let w=first;w<nw;w++)feat.set(e.subarray(w*96,w*96+96),(16-(nw-first)+(w-first))*96);
+  const H=W.b1.length;let z=W.b2;
+  for(let j=0;j<H;j++){let a=W.b1[j];for(let i=0;i<1536;i++)a+=feat[i]*W.W1[i][j];if(a>0)z+=a*W.W2[j]}
+  const p=1/(1+Math.exp(-z));window._hzP=p;
+  if(p>th.value/100&&Date.now()>cool){cool=Date.now()+1800;hits++;$('nh').textContent=hits;orb.classList.add('hit');st.textContent=t('hit');
+   try{navigator.vibrate&&navigator.vibrate(60)}catch(_){}
+   setTimeout(()=>{orb.classList.remove('hit');st.textContent=t('listen')},1400)}
+ }catch(err){console.error(err)}
+ busy=false;
+}
+async function start(){
+ try{await load();
+  stream=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true,autoGainControl:true}});
+  ctx=new (window.AudioContext||window.webkitAudioContext)();src=ctx.createMediaStreamSource(stream);
+  proc=ctx.createScriptProcessor(4096,1,1);proc.onaudioprocess=e=>push(e.inputBuffer.getChannelData(0),ctx.sampleRate);
+  src.connect(proc);proc.connect(ctx.destination);
+  timer=setInterval(score,320);orb.classList.add('on');st.textContent=t('listen');go.textContent=t('stop');go.className='stop';
+ }catch(err){console.error(err);st.textContent=t('err')}
+}
+function stop(){clearInterval(timer);try{proc.disconnect();src.disconnect();ctx.close()}catch(_){}
+ try{stream.getTracks().forEach(x=>x.stop())}catch(_){};filled=0;orb.classList.remove('on');st.textContent='';go.textContent=t('go');go.className=''}
+go.onclick=()=>go.className==='stop'?stop():start();
+})();
+</script></body></html>

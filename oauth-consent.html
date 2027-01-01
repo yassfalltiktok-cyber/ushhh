@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#07040f">
+<title>ushhh. · Autoriser</title>
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%;background:#07040f;color:#efeaff;font:15px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",Inter,system-ui,sans-serif;overscroll-behavior:none}
+body{display:flex;align-items:center;justify-content:center;padding:28px 18px calc(28px + env(safe-area-inset-bottom));background:radial-gradient(120% 70% at 50% -10%,#5b21b655,transparent 60%),radial-gradient(90% 50% at 50% 110%,#ff4f7b22,transparent 60%),#07040f}
+.c{width:100%;max-width:420px;padding:26px 22px;border-radius:26px;background:#120a24cc;border:1px solid #a855f744;box-shadow:0 0 60px -20px #a855f7aa;-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+.wm{font:600 30px/1 Georgia,"Times New Roman",serif;letter-spacing:-.02em;text-align:center;margin:0 0 4px}.wm i{color:#ff4f7b;font-style:normal}
+.sub{text-align:center;color:#c4b5fd;font-size:12px;letter-spacing:.18em;text-transform:uppercase;margin:0 0 22px}
+h1{font-size:19px;margin:0 0 10px;text-align:center}
+p{margin:8px 0;color:#d9d0f5}
+.app{display:flex;align-items:center;gap:12px;padding:12px;border-radius:16px;background:#ffffff0a;border:1px solid #ffffff14;margin:14px 0}
+.app b{display:block;font-size:16px}.app small{color:#b7abd6}
+.app .ic{width:42px;height:42px;border-radius:12px;display:grid;place-items:center;background:linear-gradient(135deg,#d97757,#f4a27e);font-weight:800;color:#fff;flex:none}
+ul{margin:10px 0 4px;padding:0;list-style:none}li{padding:7px 0 7px 26px;position:relative;color:#e9e2ff}li:before{content:"✓";position:absolute;left:4px;color:#6ee7b7;font-weight:800}li.no:before{content:"✕";color:#ff8fab}
+.btn{display:block;width:100%;height:52px;border-radius:16px;border:1px solid #c084fc88;background:linear-gradient(120deg,#ff4f7b55,#9b6bff77);color:#fff;font:700 16px system-ui;margin-top:16px;cursor:pointer}
+.btn.sec{background:none;border-color:#ffffff22;color:#d9d0f5;font-weight:600;height:46px;margin-top:10px}
+.btn:disabled{opacity:.5}
+input{width:100%;height:50px;border-radius:14px;border:1px solid #a855f766;background:#0c0820;color:#fff;font-size:16px;padding:0 14px;margin-top:10px}
+.err{color:#ffb3c6;font-size:13.5px;margin-top:10px;min-height:1em}
+.warn{padding:10px 12px;border-radius:12px;background:#ff4f7b1a;border:1px solid #ff4f7b55;color:#ffd1dc;font-size:13.5px}
+.me{font-size:13px;color:#b7abd6;text-align:center;margin-top:14px}.me a{color:#e9d5ff}
+.ld{text-align:center;color:#c4b5fd;padding:30px 0}
+</style>
+</head>
+<body>
+<div class="c" id="c"><p class="wm">ushhh<i>.</i></p><p class="sub" id="sub"></p><div id="v" class="ld">…</div></div>
+<script>
+(function(){
+const SB='https://qlpkkhxchopvrmmjvbnw.supabase.co',KEY='sb_publishable_sOyIjSE4cuTZHSAjEqrjeQ_rK-a78Er',AK='ushhh.auth';
+const L=(()=>{try{const l=localStorage.getItem('ushhh.lang');if(l)return l}catch(_){}const n=(navigator.language||'fr').slice(0,2);return n==='es'?'es':n==='en'?'en':'fr'})();
+document.documentElement.lang=L;const T=(f,e,s)=>L==='en'?e:L==='es'?s:f;
+const esc=x=>String(x==null?'':x).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const V=document.getElementById('v');document.getElementById('sub').textContent=T('Connexion sécurisée','Secure sign-in','Conexión segura');
+const aid=new URLSearchParams(location.search).get('authorization_id');
+const OK_HOSTS=/(^|\.)(claude\.ai|claude\.com|anthropic\.com)$/i;
+const SK='ushhh.oauthSess';let USE=null;function rd(k){try{return JSON.parse(localStorage.getItem(k)||'null')}catch(_){return null}}
+function auth(){if(USE)return rd(USE);const s=rd(SK);if(s&&s.at){USE=SK;return s}const a=rd(AK);if(a&&a.at){USE=AK;return a}return null}
+function saveAuth(j,key){const k=key||USE||SK,old=rd(k)||{},u=j.user||{};const a={at:j.access_token,rt:j.refresh_token,exp:Date.now()+((j.expires_in||3600)-90)*1000,uid:u.id||old.uid,email:u.email||old.email,phone:old.phone||''};try{localStorage.setItem(k,JSON.stringify(a))}catch(_){}USE=k;return a}
+async function api(path,opt){const r=await fetch(SB+'/auth/v1/'+path,Object.assign({},opt,{headers:Object.assign({'Content-Type':'application/json',apikey:KEY},(opt&&opt.headers)||{})}));const j=await r.json().catch(()=>({}));if(!r.ok){const e=new Error(j.msg||j.message||j.error_description||j.error||('HTTP '+r.status));e.status=r.status;throw e}return j}
+async function token(){let a=auth();if(!a||!a.at)return null;if(a.exp&&a.exp>Date.now()+10000)return a.at;if(!a.rt)return null;try{const j=await api('token?grant_type=refresh_token',{method:'POST',body:JSON.stringify({refresh_token:a.rt})});return saveAuth(j).at}catch(_){return null}}
+function fail(msg){V.className='';V.innerHTML='<h1>'+T('Impossible de continuer','Can’t continue','No se puede continuar')+'</h1><p class="warn">'+esc(msg)+'</p><button class="btn sec" onclick="history.back()">'+T('Retour','Back','Volver')+'</button>'}
+function login(){V.className='';V.innerHTML='<h1>'+T('Connecte-toi à ushhh.','Sign in to ushhh.','Conéctate a ushhh.')+'</h1><p>'+T('Pour relier Claude à ton QG, connecte-toi avec le mail de ton compte ushhh. Tu vas recevoir un code.','To link Claude to your QG, sign in with the email of your ushhh. account. You’ll receive a code.','Para conectar Claude a tu QG, conéctate con el correo de tu cuenta ushhh. Recibirás un código.')+'</p><input id="em" type="email" inputmode="email" autocomplete="email" placeholder="'+T('ton@mail.com','you@mail.com','tu@correo.com')+'"><button class="btn" id="go">'+T('Recevoir mon code','Get my code','Recibir mi código')+'</button><div class="err" id="er"></div>';
+ const go=document.getElementById('go'),er=document.getElementById('er');go.onclick=async()=>{const em=document.getElementById('em').value.trim().toLowerCase();if(!/^\S+@\S+\.\S+$/.test(em)){er.textContent=T('Écris ton adresse mail.','Enter your email.','Escribe tu correo.');return}go.disabled=true;er.textContent='';try{await api('otp',{method:'POST',body:JSON.stringify({email:em,create_user:false})});code(em)}catch(e){go.disabled=false;er.textContent=T('Aucun compte ushhh. avec ce mail, ou trop d’essais. Réessaie dans un instant.','No ushhh. account with this email, or too many tries. Try again shortly.','No hay cuenta ushhh. con este correo, o demasiados intentos. Inténtalo en un momento.')}}}
+function code(em){V.innerHTML='<h1>'+T('Ton code','Your code','Tu código')+'</h1><p>'+T('Écris le code reçu à ','Enter the code sent to ','Escribe el código enviado a ')+'<b>'+esc(em)+'</b>.</p><input id="cd" inputmode="numeric" autocomplete="one-time-code" maxlength="10" placeholder="123456"><button class="btn" id="ok">'+T('Valider','Confirm','Confirmar')+'</button><div class="err" id="er"></div>';
+ const ok=document.getElementById('ok'),er=document.getElementById('er');ok.onclick=async()=>{const c=document.getElementById('cd').value.replace(/\D/g,'');if(c.length<6){er.textContent=T('Le code a 6 chiffres.','The code has 6 digits.','El código tiene 6 cifras.');return}ok.disabled=true;er.textContent='';try{saveAuth(await api('verify',{method:'POST',body:JSON.stringify({type:'email',email:em,token:c})}),SK);start()}catch(e){ok.disabled=false;er.textContent=T('Code incorrect ou expiré.','Wrong or expired code.','Código incorrecto o caducado.')}}}
+async function decide(tk,action,btn){btn.disabled=true;try{const j=await api('oauth/authorizations/'+encodeURIComponent(aid)+'/consent',{method:'POST',headers:{Authorization:'Bearer '+tk},body:JSON.stringify({action})});if(j.redirect_url){location.replace(j.redirect_url);return}fail(T('Réponse inattendue. Réessaie depuis Claude.','Unexpected answer. Try again from Claude.','Respuesta inesperada. Inténtalo de nuevo desde Claude.'))}catch(e){btn.disabled=false;fail(T('La demande a expiré. Recommence depuis Claude.','The request has expired. Start again from Claude.','La solicitud ha caducado. Empieza de nuevo desde Claude.'))}}
+async function start(){if(!aid){fail(T('Lien incomplet : ouvre cette page depuis Claude.','Incomplete link: open this page from Claude.','Enlace incompleto: abre esta página desde Claude.'));return}
+ const tk=await token();if(!tk){login();return}
+ let d;try{d=await api('oauth/authorizations/'+encodeURIComponent(aid),{headers:{Authorization:'Bearer '+tk}})}catch(e){if(e.status===401||e.status===403){if(USE===SK){try{localStorage.removeItem(SK)}catch(_){}}USE=null;login();return}fail(T('Cette demande n’existe plus. Recommence depuis Claude.','This request no longer exists. Start again from Claude.','Esta solicitud ya no existe. Empieza de nuevo desde Claude.'));return}
+ if(d.redirect_url){location.replace(d.redirect_url);return}
+ let host='';try{host=new URL(d.redirect_uri).hostname}catch(_){}
+ const name=(d.client&&(d.client.name||d.client.client_name))||T('Une application','An app','Una aplicación'),known=OK_HOSTS.test(host),who=(d.user&&d.user.email)||(auth()||{}).email||'';
+ V.className='';V.innerHTML='<h1>'+T('Relier Claude à ton QG','Link Claude to your QG','Conectar Claude a tu QG')+'</h1><div class="app"><div class="ic">✳</div><div><b>'+esc(name)+'</b><small>'+esc(host||'?')+'</small></div></div>'+
+  (known?'<p>'+T('Si tu acceptes, cette application pourra :','If you accept, this app will be able to:','Si aceptas, esta aplicación podrá:')+'</p><ul><li>'+T('déposer dans ton QG ushhh. les dépenses et factures qu’elle trouve, chiffrées pour ton téléphone','drop the expenses and bills it finds into your ushhh. QG, encrypted for your phone','dejar en tu QG ushhh. los gastos y facturas que encuentre, cifrados para tu teléfono')+'</li><li class="no">'+T('lire ton QG, ton journal, tes notes ou tes données de santé','read your QG, journal, notes or health data','leer tu QG, tu diario, tus notas o tus datos de salud')+'</li></ul><p style="font-size:13px;color:#b7abd6">'+T('Tu vérifies chaque ligne dans l’app avant qu’elle soit ajoutée. Tu peux retirer cet accès à tout moment.','You check every line in the app before it is added. You can remove this access at any time.','Revisas cada línea en la app antes de añadirla. Puedes retirar este acceso cuando quieras.')+'</p><button class="btn" id="yes">'+T('Accepter','Accept','Aceptar')+'</button><button class="btn sec" id="no">'+T('Refuser','Decline','Rechazar')+'</button>'
+  :'<p class="warn">'+T('Cette application n’est pas reconnue par ushhh. Pour ta sécurité, seul Claude peut être relié à ton QG pour l’instant.','This app isn’t recognised by ushhh. For your safety, only Claude can be linked to your QG for now.','ushhh. no reconoce esta aplicación. Por tu seguridad, por ahora solo Claude puede conectarse a tu QG.')+'</p><button class="btn sec" id="no">'+T('Refuser','Decline','Rechazar')+'</button>')+
+  '<p class="me">'+T('Connectée en tant que ','Signed in as ','Conectada como ')+esc(who)+' · <a href="#" id="sw">'+T('changer','switch','cambiar')+'</a></p>';
+ const y=document.getElementById('yes');if(y)y.onclick=()=>decide(tk,'approve',y);const n=document.getElementById('no');n.onclick=()=>decide(tk,'deny',n);
+ document.getElementById('sw').onclick=e=>{e.preventDefault();try{localStorage.removeItem(SK)}catch(_){}USE='none';login()}}
+start();
+})();
+</script>
+</body>
+</html>

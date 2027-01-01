@@ -1,0 +1,123 @@
+<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Shop futuriste</title>
+<style>*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}html,body{margin:0;height:100%;background:#05040a;color:#fff;font-family:Inter,system-ui,sans-serif;overflow:hidden}
+.mono{font:600 10px 'Space Mono',ui-monospace,monospace;letter-spacing:.2em;text-transform:uppercase}
+#bg{position:fixed;inset:0;width:100%;height:100%}
+.top{position:fixed;left:16px;right:16px;top:calc(14px + env(safe-area-inset-top));display:flex;align-items:center;gap:10px}.wm{font:700 22px Georgia,serif}.wm i{color:#a855f7;font-style:normal}.top .mono{margin-left:auto;color:#b9a9ff}
+.rail{position:fixed;left:0;right:0;top:calc(56px + env(safe-area-inset-top));display:flex;gap:8px;padding:0 16px}
+.rail button{flex:1;height:38px;padding:0 4px;white-space:nowrap;border-radius:99px;border:1px solid #ffffff1f;background:#ffffff0a;color:#c9bfe6;font:600 12.5px Inter;transition:.3s}.rail button.on{color:#fff;border-color:#a855f7;background:linear-gradient(90deg,#a855f733,#b98cff33);box-shadow:0 0 22px -6px #a855f7}
+.kick{position:fixed;left:0;right:0;top:calc(112px + env(safe-area-inset-top));text-align:center;color:#67e8f9}
+h1{position:fixed;left:0;right:0;top:calc(128px + env(safe-area-inset-top));margin:0;text-align:center;font:700 26px Georgia,serif;letter-spacing:.01em}
+.sub{position:fixed;left:24px;right:24px;top:calc(164px + env(safe-area-inset-top));text-align:center;font-size:13px;color:#a79bc4}
+#st{position:fixed;left:0;right:0;top:calc(190px + env(safe-area-inset-top));bottom:calc(238px + env(safe-area-inset-bottom));touch-action:none}
+#st canvas,#st iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.hint{position:fixed;left:0;right:0;bottom:calc(240px + env(safe-area-inset-bottom));text-align:center;color:#ffffff66}
+.sw{position:fixed;left:0;right:0;bottom:calc(196px + env(safe-area-inset-bottom));display:flex;justify-content:center;gap:10px;align-items:center}
+.sw button{width:30px;height:30px;border-radius:50%;border:2px solid #ffffff30;padding:0;position:relative}.sw button.on{border-color:#fff;box-shadow:0 0 14px #ffffff88}.sw button i{position:absolute;inset:3px;border-radius:50%}.sw span{font-size:12px;color:#c9bfe6;margin-left:4px}
+.dock{position:fixed;left:0;right:0;bottom:calc(88px + env(safe-area-inset-bottom));display:flex;gap:10px;overflow-x:auto;padding:6px 16px;scrollbar-width:none}.dock::-webkit-scrollbar{display:none}
+.dock button{flex:none;width:74px;height:92px;border-radius:16px;border:1px solid #ffffff1c;background:#0c0912cc;padding:6px;color:#c9bfe6;font:600 9.5px Inter;display:flex;flex-direction:column;align-items:center;gap:4px;transition:.3s}.dock button img{width:58px;height:58px;border-radius:10px;object-fit:cover;background:#fff}.dock button span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:62px}
+.dock button.on{border-color:#a855f7;box-shadow:0 0 20px -4px #a855f7;color:#fff;transform:translateY(-4px)}
+.cta{position:fixed;left:16px;right:16px;bottom:calc(18px + env(safe-area-inset-bottom));display:flex;gap:10px;align-items:center}
+.cta .pr{flex:none}.cta .pr b{display:block;font:700 20px 'Space Mono',monospace}.cta .pr small{color:#a79bc4;font-size:11px}
+.cta button{flex:1;height:52px;border:0;border-radius:99px;font:700 15px Inter;color:#fff;background:linear-gradient(90deg,#a855f7,#b98cff);box-shadow:0 0 26px -6px #a855f7}
+.card{position:absolute;left:50%;top:50%;width:200px;height:300px;margin:-150px 0 0 -100px;transform-style:preserve-3d;will-change:transform}.card div{position:absolute;inset:0;border-radius:18px;backface-visibility:hidden;background-size:cover;background-position:center;border:1px solid #ffffff40;box-shadow:0 0 50px -10px #b98cff}.card .bk{transform:rotateY(180deg)}
+.pers{position:absolute;inset:0;perspective:900px}
+body.emb .top{display:none}body.emb .rail{top:10px}body.emb .kick{top:62px}body.emb h1{top:78px}body.emb .sub{top:114px}body.emb #st{top:140px;bottom:calc(214px + env(safe-area-inset-bottom))}body.emb .hint{bottom:calc(196px + env(safe-area-inset-bottom))}body.emb .dock{bottom:calc(84px + env(safe-area-inset-bottom))}body.emb .cta{bottom:calc(14px + env(safe-area-inset-bottom));right:74px}
+
+/* v433 — Shop ultraviolet */
+.wm i{color:#ff4f7b!important}
+.rail{left:16px;right:16px;padding:4px;gap:4px;height:48px;border-radius:24px;background:#ffffff0d;border:1px solid #ffffff17;-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
+.rail button{height:38px;border:0;background:transparent;color:#b8afcc;font:600 13.5px Inter}
+.rail button.on{color:#fff;border:0;background:linear-gradient(135deg,#7c3aed,#a855f7);box-shadow:0 0 22px #8b5cf6aa,inset 0 0 0 1px #ffffff33}
+.rail button[data-c=cree]{flex:none;padding:0 12px;color:#e9e3ff;border:1px solid #a78bfa66;background:#a78bfa14;font-size:12.5px}
+.kick{color:#c4b5fd}
+.cta button{background:linear-gradient(100deg,#6d28d9,#a855f7 55%,#67e8f9);box-shadow:0 0 28px -4px #8b5cf6;position:relative;overflow:hidden}
+.cta button::after{content:'';position:absolute;inset:0;background:linear-gradient(100deg,transparent 30%,#ffffff55 50%,transparent 70%);transform:translateX(-100%);animation:v4g 3.2s infinite}
+@keyframes v4g{to{transform:translateX(100%)}}
+.dock button{background:radial-gradient(#2a1155,#12082a);border-color:#ffffff1c}
+.dock button.on{border-color:#a78bfa;box-shadow:0 0 20px -2px #8b5cf6}
+</style></head><body><canvas id="bg"></canvas>
+<div class="top"><span class="wm">ushhh<i>.</i></span><span class="mono">shop</span></div>
+<div class="rail" id="rail"></div>
+<div class="kick mono" id="kick"></div><h1 id="nm"></h1><div class="sub" id="sb"></div>
+<div id="st"></div><div class="hint mono" id="hint">glisse pour changer</div>
+<div class="sw" id="sw"></div><div class="dock" id="dock"></div>
+<div class="cta"><div class="pr"><b id="pr"></b><small id="prs"></small></div><button id="buy">Je la veux</button></div>
+<script>
+const LG=(new URLSearchParams(location.search).get('lang')||'fr').slice(0,2),T=(f,e,sp)=>LG==='en'?e:LG==='es'?sp:f;
+let MUGS=[["off", "I’m not expensive.", "off-ushhh-im-not-expensive", "https://cdn.shopify.com/s/files/1/1085/0261/4280/files/black-glossy-mug-black-11-oz-handle-on-right-6b223b845e500.jpg?v=1797405586"], ["off", "Tozz.", "off-ushhh-tozz", "https://cdn.shopify.com/s/files/1/1085/0261/4280/files/black-glossy-mug-black-11-oz-handle-on-right-6b223b3c50d59.jpg?v=1797405515"], ["off", "Mon pré-workout : la rancune.", "off-ushhh-mon-pre-workout-la-rancune", "https://cdn.shopify.com/s/files/1/1085/0261/4280/files/white-glossy-mug-white-11-oz-handle-on-right-6b223af3d1aab.jpg?v=1797405442"], ["off", "J’aime pas les gens.", "off-ushhh-jaime-pas-les-gens", "https://cdn.shopify.com/s/files/1/1085/0261/4280/files/white-glossy-mug-white-11-oz-handle-on-right-6b223aa82e027.jpg?v=1797405366"], ["off", "Appel entrant : Ton futur toi", "off-ushhh-appel-entrant-ton-futur-toi", "https://cdn.shopify.com/s/files/1/1085/0261/4280/files/white-glossy-mug-white-11-oz-handle-on-right-6b223a5c67c27.jpg?v=1797405289"], ["off", "Appel entrant : La salle de sport", "off-ushhh-appel-entrant-la-salle-de-sport", "https://cdn.shopify.com/s/files/1/1085/0261/4280/files/black-glossy-mug-black-11-oz-handle-on-right-6b223a0c09435.jpg?v=1797405211"], ["off", "Appel entrant : C’est toujours ma faute, tu dis…", "off-ushhh-appel-entrant-cest-toujours-ma-faute-tu-dis", "https://cdn.shopify.com/s/files/1/1085/0261/4280/files/white-glossy-mug-white-11-oz-handle-on-right-6b2239bb1d1f8.jpg?v=1797405129"], ["noire", "Mode avion.", "tasse-noire-mode-avion", "https://cdn.shopify.com/s/files/1/1085/0261/4280/files/black-glossy-mug-black-11-oz-handle-on-right-6b22396a39d5a.jpg?v=1797405050"], ["noire", "Les choses précieuses restent cachées.", "tasse-noire-les-choses-precieuses-restent-cachees", "https://cdn.shopify.com/s/files/1/1085/0261/4280/files/black-glossy-mug-black-11-oz-handle-on-right-6b223921bbfc9.jpg?v=1797404978"], ["noire", "Moins tu en dis, plus tu avances.", "tasse-noire-moins-tu-en-dis-plus-tu-avances", "https://cdn.shopify.com/s/files/1/1085/0261/4280/files/black-glossy-mug-black-11-oz-handle-on-right-6b2238dbb34b7.jpg?v=1797404906"], ["noire", "The ushhh club.", "tasse-noire-the-ushhh-club", "https://cdn.shopify.com/s/files/1/1085/0261/4280/files/black-glossy-mug-black-11-oz-handle-on-right-6b223892b4110.jpg?v=1797404833"], ["noire", "ushhh.", "tasse-noire-ushhh", "https://cdn.shopify.com/s/files/1/1085/0261/4280/files/black-glossy-mug-black-11-oz-handle-on-right-6b2238465ccd6.jpg?v=1797404756"], ["blanche", "Sabr. صبر", "tasse-blanche-sabr-صبر", "https://cdn.shopify.com/s/files/1/1085/0261/4280/files/white-glossy-mug-white-11-oz-handle-on-right-6b2237e8a4b3e.jpg?v=1797404660"], ["blanche", "No spoiler.", "tasse-blanche-no-spoiler", "https://cdn.shopify.com/s/files/1/1085/0261/4280/files/white-glossy-mug-white-11-oz-handle-on-right-6b22379b23f05.jpg?v=1797404583"], ["blanche", "Discipline. Silence. Results.", "tasse-blanche-discipline-silence-results", "https://cdn.shopify.com/s/files/1/1085/0261/4280/files/white-glossy-mug-white-11-oz-handle-on-right-6b22374824a3f.jpg?v=1797404502"], ["blanche", "Les rêves n’ont de limites que celles qu’on leur donne.", "tasse-blanche-les-reves-nont-de-limites-que-celles-quon-leur-donne", "https://cdn.shopify.com/s/files/1/1085/0261/4280/files/white-glossy-mug-white-11-oz-front-view-6b2236e6c6ee1.jpg?v=1797404404"], ["blanche", "ushhh.", "tasse-blanche-ushhh", "https://cdn.shopify.com/s/files/1/1085/0261/4280/files/white-glossy-mug-white-11-oz-front-view-6b223638dbe67.jpg?v=1797404230"], ["mug", "Members only.", "mug-members-only", "https://cdn.shopify.com/s/files/1/1085/0261/4280/files/white-ceramic-mug-with-color-inside-pink-11-oz-left-6b20983371dfa.jpg?v=1797298241"]];
+const FAM={off:['Off ushhh.','Off ushhh.','Off ushhh.'],noire:['Tasse noire','Black mug','Taza negra'],blanche:['Tasse blanche','White mug','Taza blanca'],mug:['Mug','Mug','Taza']};
+const VOT=[['SOFT DISCIPLINE.','vote_soft_full.webp',T('L’infini rose dans le dos','The pink infinity on the back','El infinito rosa en la espalda')],['PRIVATE REPS.','vote_private_full.webp',T('La constellation','The constellation','La constelación')],['STARTED ANYWAY.','vote_started_full.webp',T('Les marches et l’étoile','The steps and the star','Los escalones y la estrella')]];
+let WISH={};
+let cat='mug',mi=0,col='noir',vi=0;const st=document.getElementById('st');
+/* fond : grille en perspective + particules */
+const bg=document.getElementById('bg'),bx=bg.getContext('2d');let BW,BH,D;function rs(){D=Math.min(3,devicePixelRatio||1);BW=bg.width=innerWidth*D;BH=bg.height=innerHeight*D}rs();addEventListener('resize',rs);
+const PT=Array.from({length:60},()=>[Math.random(),Math.random(),Math.random()*.6+.2]);
+function drawBg(t){bx.clearRect(0,0,BW,BH);const hz=BH*.56,g=bx.createLinearGradient(0,hz,0,BH);g.addColorStop(0,'rgba(185,140,255,0)');g.addColorStop(1,'rgba(168,85,247,.20)');bx.strokeStyle=g;bx.lineWidth=1*D;
+ for(let i=-10;i<=10;i++){bx.beginPath();bx.moveTo(BW/2+i*14*D,hz);bx.lineTo(BW/2+i*120*D,BH);bx.stroke()}
+ for(let k=0;k<9;k++){const z=((k+(t*.25)%1)/9),y=hz+(BH-hz)*z*z;bx.globalAlpha=z;bx.beginPath();bx.moveTo(0,y);bx.lineTo(BW,y);bx.stroke()}bx.globalAlpha=1;
+ PT.forEach(p=>{const y=((p[1]-t*.02*p[2])%1+1)%1;bx.fillStyle='rgba(185,160,255,'+(.15+.35*p[2])+')';bx.fillRect(p[0]*BW,y*hz,1.4*D,1.4*D)})}
+/* mug 3D */
+let ry=.5,vy=.012,drag=false,lx=0,idle=0,tex=null,texK='';
+let mugIm=null,slide=0;
+function loadTex(){const k=mi;if(texK===k&&mugIm)return;texK=k;const im=new Image();im.onload=()=>{if(texK!==k)return;mugIm=im;slide=1};im.onerror=()=>{try{parent.postMessage({sx:'err',m:'mug img '+MUGS[k][2]},location.origin)}catch(_){}};im.src=MUGS[mi][3]+'&width=900'}
+function stage(x,W,H,t,cy,rw){const cx=W/2;for(let k=0;k<3;k++){x.beginPath();x.ellipse(cx,cy,rw*(1+k*.3),rw*.2*(1+k*.3),0,0,6.283);x.strokeStyle='rgba('+(k?'185,140,255':'168,85,247')+','+(.6-k*.17)+')';x.lineWidth=1.3*D;x.stroke()}
+ const g=x.createRadialGradient(cx,cy,0,cx,cy,rw);g.addColorStop(0,'rgba(168,85,247,.38)');g.addColorStop(1,'rgba(168,85,247,0)');x.save();x.translate(cx,cy);x.scale(1,.2);x.translate(-cx,-cy);x.fillStyle=g;x.beginPath();x.arc(cx,cy,rw,0,6.283);x.fill();x.restore();
+ for(let k=0;k<26;k++){const a=k*.2417+t*.25,r=rw*(1.02+.02*Math.sin(k)),py=cy-((t*40*(1+k%3*.4)+k*37)%(H*.5));x.fillStyle='rgba(185,160,255,'+(.5*(1-(cy-py)/(H*.5)))+')';x.fillRect(cx+Math.cos(a)*r,py,1.6*D,1.6*D)}}
+function drawMug(x,W,H,t){const cx=W/2,sz=Math.min(W*.74,H*.8),fy=Math.sin(t*1.3)*4*D,cy=H*.47+fy,rd=sz*.11;stage(x,W,H,t,H*.5+sz*.5+sz*.09,sz*.46);
+ if(!mugIm)return;slide*=.86;const ox=slide*W*.5,sc=1-slide*.2;x.save();x.globalAlpha=1-slide;x.translate(cx+ox,cy);x.scale(sc,sc);
+ const rr=()=>{x.beginPath();x.roundRect(-sz/2,-sz/2,sz,sz,rd)};
+ // halo
+ x.shadowColor='rgba(168,85,247,.75)';x.shadowBlur=44*D;x.fillStyle='#fff';rr();x.fill();x.shadowColor='rgba(185,140,255,.7)';x.shadowBlur=14*D;rr();x.fill();x.shadowBlur=0;
+ // photo d'origine, intacte
+ x.save();rr();x.clip();x.drawImage(mugIm,-sz/2,-sz/2,sz,sz);
+ const sw=((t*.28)%1)*2.2-.6,sh=x.createLinearGradient(-sz/2+sw*sz-sz*.25,-sz/2,-sz/2+sw*sz+sz*.05,sz/2);sh.addColorStop(0,'rgba(255,255,255,0)');sh.addColorStop(.5,'rgba(216,180,254,.20)');sh.addColorStop(1,'rgba(255,255,255,0)');x.fillStyle=sh;x.fillRect(-sz/2,-sz/2,sz,sz);x.restore();
+ // cadre néon
+ const bd=x.createLinearGradient(-sz/2,-sz/2,sz/2,sz/2);bd.addColorStop(0,'#a855f7');bd.addColorStop(.5,'#b98cff');bd.addColorStop(1,'#67e8f9');x.strokeStyle=bd;x.lineWidth=2.2*D;rr();x.stroke();
+ x.restore();
+ // reflet au sol
+ x.save();x.globalAlpha=.16*(1-slide);x.translate(cx,cy+sz/2+sz*.03);x.scale(1,-.22);x.beginPath();x.roundRect(-sz/2,-sz,sz,sz,rd);x.clip();x.drawImage(mugIm,-sz/2,-sz,sz,sz);x.restore();
+ // repères holographiques
+ x.strokeStyle='rgba(185,140,255,.55)';x.lineWidth=1.2*D;const q=sz*.56,c=14*D;[[-1,-1],[1,-1],[-1,1],[1,1]].forEach(([a,b])=>{x.beginPath();x.moveTo(cx+a*q,cy+b*q-b*c);x.lineTo(cx+a*q,cy+b*q);x.lineTo(cx+a*q-a*c,cy+b*q);x.stroke()})}
+/* vêtement en volume : la photo face + dos devient un objet qui tourne */
+let gar=null,garK=-1,gB=null,gI=null,gZ=null;
+function loadGar(){if(garK===vi&&gar)return;garK=vi;gar=null;const k=vi,im=new Image();im.onload=()=>{if(garK!==k)return;const w=250,h=888,c=document.createElement('canvas');c.width=w*2;c.height=h;const x=c.getContext('2d');x.drawImage(im,0,0,w*2,h);const F=x.getImageData(0,0,w,h).data,Bk=x.getImageData(w,0,w,h).data;
+  const runs=d=>{const R=[];for(let y=0;y<h;y++){const r=[];let st=-1,gap=0;for(let xx=0;xx<w;xx++){const i=(y*w+xx)*4,on=d[i]+d[i+1]+d[i+2]<420;if(on){if(st<0)st=xx;gap=0}else if(st>=0){gap++;if(gap>9){if(xx-gap-st>5)r.push([st,xx-gap]);st=-1;gap=0}}}if(st>=0&&w-1-gap-st>5)r.push([st,w-1-gap]);R.push(r)}return R};
+  const rf=runs(F),rb=runs(Bk);let x0=1e9,x1=-1,y0=-1,y1=0;rf.forEach((r,y)=>{if(r.length){if(y0<0)y0=y;y1=y;x0=Math.min(x0,r[0][0]);x1=Math.max(x1,r[r.length-1][1])}});
+  gar={w,h,F,Bk,rf,rb,cx:(x0+x1)/2,y0,y1,cv:null}};im.src='img/'+VOT[vi][1]}
+function drawGar(x,W,H,t){const cx=W/2,hh=H*.84,ww=hh*500/888,fy=Math.sin(t*1.3)*5*D;stage(x,W,H,t,H*.93,ww*.5);if(!gar)return;
+ if(!gar.cv){const c=document.createElement('canvas');c.width=500;c.height=888;const im=c.getContext('2d').createImageData(500,888),d=im.data;for(let h2=0;h2<2;h2++){const src=h2?gar.Bk:gar.F;for(let y=0;y<888;y++)for(let xx=0;xx<250;xx++){const si=(y*250+xx)*4,di=(y*500+h2*250+xx)*4,sum=src[si]+src[si+1]+src[si+2],inRun=(h2?gar.rb:gar.rf)[y].some(r=>xx>=r[0]+1&&xx<=r[1]-1);d[di]=src[si]+14;d[di+1]=src[si+1]+12;d[di+2]=src[si+2]+16;d[di+3]=inRun&&sum<600?255:0}}c.getContext('2d').putImageData(im,0,0);gar.cv=c}
+ x.save();x.shadowColor='rgba(168,85,247,.7)';x.shadowBlur=22*D;x.drawImage(gar.cv,cx-ww/2,H*.05+fy,ww,hh);x.shadowColor='rgba(185,140,255,.8)';x.shadowBlur=6*D;x.drawImage(gar.cv,cx-ww/2,H*.05+fy,ww,hh);x.restore();
+ const sy=H*.05+((t*.3)%1)*hh,lg=x.createLinearGradient(cx-ww*.5,0,cx+ww*.5,0);lg.addColorStop(0,'rgba(103,232,249,0)');lg.addColorStop(.5,'rgba(103,232,249,.55)');lg.addColorStop(1,'rgba(103,232,249,0)');x.fillStyle=lg;x.fillRect(cx-ww*.5,sy,ww,1.2*D);
+ x.fillStyle='rgba(201,191,230,.8)';x.font='600 '+(9*D)+'px ui-monospace,monospace';x.textAlign='center';x.fillText('FACE',cx-ww*.25,H*.035);x.fillText('DOS',cx+ww*.25,H*.035)}
+let mc=null,mx=null,card=null,fr=null;
+function mount(){st.innerHTML='';mc=mx=card=fr=null;
+ if(cat==='mug'){mc=document.createElement('canvas');st.appendChild(mc);mx=mc.getContext('2d');const r=st.getBoundingClientRect();mc.width=r.width*D;mc.height=r.height*D;loadTex()}
+ else if(cat==='vot'){mc=document.createElement('canvas');st.appendChild(mc);mx=mc.getContext('2d');const r=st.getBoundingClientRect();mc.width=r.width*D;mc.height=r.height*D;loadGar()}
+ else{fr=document.createElement('iframe');fr.src='shop3d.html?nofilm=1&embed=1&lang='+LG+(SXK?'&k='+SXK:'');st.appendChild(fr)}
+ ui()}
+const esc=t=>String(t).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+function ui(){const $=i=>document.getElementById(i);document.querySelectorAll('#rail button').forEach(b=>b.classList.toggle('on',b.dataset.c===cat));
+ const cta=document.querySelector('.cta'),hide=cat==='cof';['kick','nm','sb','hint','dock'].forEach(i=>$(i).style.display=hide?'none':'');$('sw').style.display='none';cta.style.display=hide?'none':'';st.style.top=hide?(document.body.classList.contains('emb')?'54px':'calc(100px + env(safe-area-inset-top))'):'';st.style.bottom=hide?'0':'';
+ $('hint').textContent=T('glisse pour changer','swipe to change','desliza para cambiar');
+ if(cat==='mug'){const m=MUGS[mi],f=FAM[m[0]];$('kick').textContent=T(f[0],f[1],f[2])+' · '+String(mi+1).padStart(2,'0')+' / '+MUGS.length;$('nm').textContent=m[1];$('nm').style.fontSize=m[1].length>30?'19px':m[1].length>20?'22px':'';$('sb').textContent=T('Céramique · 325 ml','Ceramic · 11 oz','Cerámica · 325 ml');$('pr').textContent=WISH[m[2]]?'♥':'♡';$('prs').textContent=T('mes envies','my wishlist','mis deseos');$('buy').textContent=WISH[m[2]]?T('Dans mes envies ✓','In my wishlist ✓','En mis deseos ✓'):T('Je la veux','I want it','La quiero');
+  $('dock').innerHTML=MUGS.map((q,i)=>'<button data-mi="'+i+'" class="'+(i===mi?'on':'')+'"><img loading="lazy" src="'+esc(q[3])+'&width=160" alt=""><span>'+esc(q[1])+'</span></button>').join('')}
+ if(cat==='vot'){$('kick').textContent=T('à voter','to vote','a votar')+' · '+(vi+1)+' / '+VOT.length;$('nm').textContent=VOT[vi][0];$('nm').style.fontSize='';$('sb').textContent=VOT[vi][2];$('pr').textContent='♡';$('prs').textContent=T('ton vote','your vote','tu voto');$('buy').textContent=T('Je vote','Vote','Votar');
+  $('dock').innerHTML=VOT.map((q,i)=>'<button data-vi="'+i+'" class="'+(i===vi?'on':'')+'"><img src="img/'+q[1]+'" alt="" style="background:#1a0f2e"><span>'+q[0]+'</span></button>').join('')}}
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.c==='cree'){parent.postMessage({sx:'cree'},location.origin);return}if(b.dataset.c){cat=b.dataset.c;mount()}else if(b.dataset.mi){mi=+b.dataset.mi;loadTex();ui()}else if(b.dataset.vi){vi=+b.dataset.vi;loadGar();ui()}else if(b.id==='buy'){if(cat==='mug'){const h=MUGS[mi][2];WISH[h]=!WISH[h];ui();parent.postMessage({sx:'wish',h,on:!!WISH[h]},location.origin)}else parent.postMessage({sx:'cree'},location.origin)}});
+addEventListener('message',e=>{if(e.origin!==location.origin)return;const d=e.data||{};if(d.sxr==='wish'){WISH=d.map||{};ui()}else if(d.s3==='want'){parent.postMessage(d,location.origin)}});
+let sx0=null;st.addEventListener('pointerdown',e=>{sx0=e.clientX});addEventListener('pointerup',e=>{if(sx0==null||cat==='cof')return;const d=e.clientX-sx0;sx0=null;if(Math.abs(d)<40)return;const dir=d<0?1:-1;if(cat==='mug'){mi=(mi+dir+MUGS.length)%MUGS.length;loadTex()}else{vi=(vi+dir+VOT.length)%VOT.length;loadGar()}ui();const on=document.querySelector('#dock .on');on&&on.scrollIntoView({inline:'center',behavior:'smooth'})});
+function loop(n){const t=n/1000;drawBg(t);if(mc){const r=st.getBoundingClientRect(),w=Math.round(r.width*D),h=Math.round(r.height*D);if(w>0&&h>0&&(mc.width!==w||mc.height!==h)){mc.width=w;mc.height=h}}
+ if(mx){mx.clearRect(0,0,mc.width,mc.height);cat==='vot'?drawGar(mx,mc.width,mc.height,t):drawMug(mx,mc.width,mc.height,t)}
+ if(card)card.style.transform='translateY('+Math.sin(t*1.3)*6+'px) rotateY('+(ry*57.3)+'deg) rotateX(6deg)';
+ requestAnimationFrame(loop)}
+const Q=new URLSearchParams(location.search),SXK=Q.get('k')||'';if(Q.get('c'))cat=Q.get('c');
+document.getElementById('rail').innerHTML='<button data-c="cof">'+T('Coffrets','Boxes','Cofres')+'</button><button data-c="mug">Mugs</button><button data-c="vot">'+T('À voter','To vote','A votar')+'</button><button data-c="cree">✦ '+T('Crée','Create','Crea')+'</button>';
+document.querySelector('.top .mono').textContent='shop';if(Q.get('embed'))document.body.classList.add('emb');
+mount();requestAnimationFrame(loop);try{parent.postMessage({sx:'ready'},location.origin)}catch(_){}
+/* liste des tasses : lue en direct sur shop.ushhh.com, la liste intégrée sert de secours */
+function useMugs(L){if(!Array.isArray(L)||!L.length)return;const cur=MUGS[mi]&&MUGS[mi][2];MUGS=L;const i=MUGS.findIndex(m=>m[2]===cur);mi=i>=0?i:0;texK='';if(cat==='mug'){loadTex();ui()}}
+try{const c=JSON.parse(localStorage.getItem('ushhh.shopMugs')||'null');if(c&&c.length&&c.every(m=>Array.isArray(m)&&m.length===4&&/^https:\/\/cdn\.shopify\.com\//.test(m[3])))MUGS=c}catch(_){}
+fetch('https://shop.ushhh.com/products.json?limit=250').then(r=>r.ok?r.json():null).then(j=>{if(!j||!Array.isArray(j.products))return;const L=j.products.filter(p=>p.product_type==='MUG'&&!/gourde|bottle|botella/i.test(p.title+' '+p.handle)&&p.images&&p.images[0]&&/^https:\/\/cdn\.shopify\.com\//.test(p.images[0].src)).map(p=>{const t=String(p.title),k=t.indexOf(' — '),pre=(k>0?t.slice(0,k):'').toLowerCase(),fam=/off/.test(pre)?'off':/noire/.test(pre)?'noire':/blanche/.test(pre)?'blanche':'mug',src=p.images[0].src;return[fam,(k>0?t.slice(k+3):t).slice(0,90),String(p.handle),src+(src.indexOf('?')<0?'?v=1':'')]});
+ if(L.length){try{localStorage.setItem('ushhh.shopMugs',JSON.stringify(L))}catch(_){}if(JSON.stringify(L)!==JSON.stringify(MUGS))useMugs(L)}}).catch(e=>{try{parent.postMessage({sx:'err',m:'liste tasses '+(e&&e.message||e)},location.origin)}catch(_){}});
+
+</script></body></html>
