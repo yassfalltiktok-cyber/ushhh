@@ -10,6 +10,6 @@
     "CapacitorHttp": { "enabled": true },
     "SplashScreen": { "launchShowDuration": 900, "launchAutoHide": true, "backgroundColor": "#0b0b0e", "showSpinner": false },
     "StatusBar": { "style": "DARK", "backgroundColor": "#0b0b0e", "overlaysWebView": false },
-    "LocalNotifications": { "iconColor": "#ff4f7b" }
+    "LocalNotifications": { "iconColor": "#a855f7" }
   }
 }

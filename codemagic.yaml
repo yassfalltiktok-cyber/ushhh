@@ -17,7 +17,7 @@ workflows:
           cd native
           rm -rf ios
           npx cap add ios --packagemanager CocoaPods
-          npx capacitor-assets generate --ios --iconBackgroundColor '#ff4f7b' --iconBackgroundColorDark '#ff4f7b' --splashBackgroundColor '#0b0b0e' --splashBackgroundColorDark '#0b0b0e'
+          npx capacitor-assets generate --ios --iconBackgroundColor '#1c0b3a' --iconBackgroundColorDark '#1c0b3a' --splashBackgroundColor '#0b0b0e' --splashBackgroundColorDark '#0b0b0e'
           node patch-native.js
           npx cap sync ios
       - name: Compiler (test, sans signature)
@@ -52,7 +52,7 @@ workflows:
           cd native
           rm -rf ios
           npx cap add ios --packagemanager CocoaPods
-          npx capacitor-assets generate --ios --iconBackgroundColor '#ff4f7b' --iconBackgroundColorDark '#ff4f7b' --splashBackgroundColor '#0b0b0e' --splashBackgroundColorDark '#0b0b0e'
+          npx capacitor-assets generate --ios --iconBackgroundColor '#1c0b3a' --iconBackgroundColorDark '#1c0b3a' --splashBackgroundColor '#0b0b0e' --splashBackgroundColorDark '#0b0b0e'
           node patch-native.js
           npx cap sync ios
       - name: Identifiant de l'app chez Apple
