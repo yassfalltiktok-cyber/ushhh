@@ -3034,7 +3034,7 @@ const of=window.fetch.bind(window);window.fetch=function(u,o){let url='';try{url
 #ug .ug-qr svg{width:100%;height:100%;display:block}
 @media (prefers-reduced-motion:reduce){#ug *{animation:none!important;transition:none!important}}
 </style>
-<script>(function(){var L='fr';try{L=localStorage.getItem('ushhh.lang')||''}catch(e){}if(L!=='fr'&&L!=='es'&&L!=='en'){var nl=((navigator.languages&&navigator.languages[0])||navigator.language||'').toLowerCase();L=nl.indexOf('es')===0?'es':nl.indexOf('fr')===0?'fr':'en'}if(L!=='fr')document.write('<script src="i18n/x-'+L+'.js?v=492"><\/script>')})()</script>
+<script>(function(){var L='fr';try{L=localStorage.getItem('ushhh.lang')||''}catch(e){}if(L!=='fr'&&L!=='es'&&L!=='en'){var nl=((navigator.languages&&navigator.languages[0])||navigator.language||'').toLowerCase();L=nl.indexOf('es')===0?'es':nl.indexOf('fr')===0?'fr':'en'}if(L!=='fr')document.write('<script src="i18n/x-'+L+'.js?v=493"><\/script>')})()</script>
 <script>
 /* ---------- ushhh. i18n : FR (par défaut) / ES ---------- */
 (function(){
@@ -7859,7 +7859,7 @@ window.addEventListener('message',e=>{const d=e.data;if(!d||!d.s3||e.origin!==lo
  if(d.s3==='want'&&/^[a-z]{2}$/.test(d.k||'')){try{if(location.hash!=='#shop')location.hash='shop';S.collTab='coffrets';renderColl()}catch(_){}setTimeout(()=>{const b=document.querySelector('[data-cw="'+d.k+'"]');if(b){b.closest('.coffc').scrollIntoView({block:'center'});setTimeout(()=>b.click(),350)}},250)}});
 document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-s3]');if(b){e.preventDefault();window.ushShop3D(null,false)}});
 /* v236 — journal des erreurs (visible dans Founder) */
-(function(){let Q=[],seen=new Set(),n=0;const VER='v492';try{window.USH_VER=VER}catch(_){}
+(function(){let Q=[],seen=new Set(),n=0;const VER='v493';try{window.USH_VER=VER}catch(_){}
  const push=(kind,msg,ctx)=>{try{msg=String(msg||'').slice(0,300);if(!msg||n>=25)return;const k=kind+'|'+msg;if(seen.has(k))return;seen.add(k);n++;Q.push({kind:String(kind).slice(0,20),msg,ctx:String(ctx||location.hash||'').slice(0,120),ver:VER,lang:window.USH_LANG||'fr',ua:(navigator.userAgent||'').slice(0,160)})}catch(_){}};
  window.ushErr=push;
  window.addEventListener('error',e=>{if(e&&e.message&&!/Script error|ResizeObserver/.test(e.message))push('js',e.message,(e.filename||'').split('/').pop()+':'+(e.lineno||0)+' '+location.hash)});
@@ -13484,7 +13484,7 @@ const oa=window.ushAgAdd;if(typeof oa==='function'&&!oa._rem){const w=function()
 #repSh q{display:block;margin:0 0 14px;padding:10px 12px;border-radius:14px;background:#ffffff0d;font-size:13.5px;color:#ffffffd0;quotes:none;max-height:90px;overflow:auto;white-space:pre-wrap}
 #repSh button{display:block;width:100%;margin:0 0 8px;padding:13px 14px;border-radius:16px;border:1px solid #c084fc33;background:#ffffff0a;color:#fff;font:inherit;font-size:14.5px;text-align:left}
 #repSh button.x{background:none;border:0;text-align:center;color:#ffffff99}</style>
-<script id="v491repjs">window.USH_REP=false;/* v492 : signalement dans le duo, activé après validation */(function(){
+<script id="v491repjs">window.USH_REP=true;/* v493 : signalement dans le duo, validé le 01/01/2027 */(function(){
  var L=function(f,e,s){var l=window.USH_LANG;return l==='en'?e:l==='es'?s:f};
  var W=['pute','putain','salope','connard','connasse','enculé','encule','nique ta','ntm','fdp','fils de pute','batard','bâtard','pd','tapette','suce','bite','chatte','nude','nudes','sexe','puta','puto','zorra','cabrón','cabron','gilipollas','maricón','maricon','coño','polla','follar','fuck','bitch','whore','slut','cunt','dick','pussy','nigger','nigga','bougnoule','negro de mierda','kill yourself','suicide-toi','crève','creve'];
  var esc=function(x){return x.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')};
