@@ -120,6 +120,8 @@
       var r = await N.getProducts({ productIdentifiers: ALL, productType: 'subs' });
       (r && r.products || []).forEach(function (p) {
         var id = p.identifier || p.productIdentifier;
+        /* v512 : 1 = plus d'essai gratuit pour ce compte Apple */
+        if (ALL.indexOf(id) >= 0 && p.introEligibility === 1) IAP.trial = false;
         if (id === PID) { IAP.price = p.priceString || IAP.price; IAP.ready = true; }
         if (id === PIDY) { IAP.priceY = p.priceString || IAP.priceY; IAP.hasY = true; IAP.ready = true; }
         if (id === PIDP) { IAP.priceP = p.priceString || IAP.priceP; IAP.hasP = true; IAP.ready = true; }
