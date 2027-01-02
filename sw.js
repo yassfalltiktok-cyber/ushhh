@@ -1,4 +1,4 @@
-const CACHE='ushhh-v533',MEDIA='ushhh-media';
+const CACHE='ushhh-v534',MEDIA='ushhh-media';
 const CORE=['./','index.html','img/inl/scan-produit.jpg','img/inl/photo-complement.jpg','img/inl/surgeles.jpg','manifest.webmanifest','icon-192.png','icon-512.png','apple-touch-icon.png'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(CACHE).then(c=>c.addAll(CORE.map(u=>new Request(u,{cache:'reload'})))).then(()=>self.skipWaiting()))});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==CACHE&&k!==MEDIA).map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});
