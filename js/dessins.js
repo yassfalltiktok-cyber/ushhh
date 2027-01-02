@@ -42,13 +42,14 @@ function cadres(R){return(i,p,t,s)=>{const n=i%R.length,r=R[n],on=cl((s-.1-n*.45
 /* ---- affichage ---- */
 let box=null,tmo=0,hv=false,tk=0,cur='';
 const E=()=>window.__dzE();
+const CALM=()=>{try{return matchMedia('(prefers-reduced-motion:reduce)').matches}catch(_){return false}};
 const scr=()=>document.getElementById('ebO');
 function fin(){clearTimeout(tmo);clearInterval(tk);Z.sh=null;cur='';if(box){box.remove();box=null}const o=scr();if(o){o.classList.remove('dz');if(hv)o.classList.add('hv')}hv=false}
 function ouvre(sh,html,ms,nom){const o=scr();if(!o)return false;const w=o.querySelector('.eb-orbw');if(!w)return false;fin();
  const t=o.querySelector('.eb-tab');if(t)t.remove();hv=o.classList.contains('hv');o.classList.remove('hv');o.classList.add('dz');
  box=document.createElement('div');box.className='eb-dz';box.setAttribute('role','img');box.innerHTML=html;w.appendChild(box);
  const c=()=>{if(box)box.style.setProperty('--k',Math.min(box.clientWidth,box.clientHeight)/430)};c();requestAnimationFrame(c);
- const go=()=>{const s=sh.mk?sh.mk():sh;Z.t0=performance.now();Z.sh=s};if(sh.mk)requestAnimationFrame(()=>requestAnimationFrame(go));else go();
+ const go=()=>{const s=sh.mk?sh.mk():sh;Z.t0=performance.now();Z.sh=CALM()&&nom!=='souffle'?(i,p)=>s(i,p,1,9):s};if(sh.mk)requestAnimationFrame(()=>requestAnimationFrame(go));else go();
  const b=box;setTimeout(()=>b.classList.add('on'),sh.mk?250:1100);cur=nom;tmo=setTimeout(fin,ms||45000);return true}
 const lab=(x,y,t,c)=>`<span class="${c||''}" style="left:calc(50% + ${x}px*var(--k));top:calc(50% + ${y}px*var(--k))">${t}</span>`;
 const arr=v=>{if(typeof v==='string'){try{v=JSON.parse(v)}catch(_){v=v.split(/[;\n]/)}}return Array.isArray(v)?v:v==null?[]:[v]};
