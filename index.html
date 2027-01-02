@@ -8070,14 +8070,14 @@ if(t.id==='aBack'){ACC.st='mail';ACC.msg='';accRender();return}
  if(t.id==='aPhEdit'){APH.st='edit';APH.raw='';aphMsg('');accRender();return}
  if(t.id==='aPhBack'){APH.st=AU&&AU.phone?'edit':'idle';aphMsg('');accRender();return}
  if(t.id==='aPhCancel'){APH={st:'idle',num:'',busy:false,msg:'',bad:false};accRender();return}
- if(t.id==='aOut'){try{await sbAuth('logout',{},AU&&AU.at)}catch(err){}AU=null;MEM=null;auSave();ACC={st:'mail',email:'',t0:0,busy:false,msg:'Tu es déconnectée. Tes données restent sur ce téléphone.',bad:false,delArm:false};accRender();try{renderProf()}catch(err){}return}
+ if(t.id==='aOut'){/* le téléphone ne reçoit plus les notifications de ce compte */try{const su=await pushEnd();su&&await su.unsubscribe()}catch(_){}try{await sbAuth('logout',{},AU&&AU.at)}catch(err){}AU=null;MEM=null;auSave();ACC={st:'mail',email:'',t0:0,busy:false,msg:'Tu es déconnectée. Tes données restent sur ce téléphone.',bad:false,delArm:false};accRender();try{renderProf()}catch(err){}return}
  if(t.id==='aDel'){delSheet();return}});
 document.addEventListener('keydown',e=>{if(e.key!=='Enter')return;if(e.target.id==='aCode'){e.preventDefault();accVerify()}else if(e.target.id==='aMail'){e.preventDefault();accSend(false)}});
 document.addEventListener('input',e=>{if(e.target.id==='aCode'){const v=e.target.value.replace(/\D/g,'').slice(0,6);e.target.value=v;if(v.length===6&&!ACC.busy)accVerify()}});
 
 /* v550 — suppression du compte : ce qui va se passer est dit avant, puis le téléphone est désinscrit des notifications */
 async function pushEnd(){try{if(!('serviceWorker' in navigator))return null;const g=await Promise.race([navigator.serviceWorker.getRegistration(),new Promise(z=>setTimeout(()=>z(null),2500))]);return g&&g.pushManager?await g.pushManager.getSubscription():null}catch(_){return null}}
-async function delGo(){const su=await pushEnd();await sbRest('rpc/delete_me',{method:'POST',body:JSON.stringify({p_endpoint:su?su.endpoint:null})});
+async function delGo(){const su=await pushEnd();await sbRest('rpc/delete_me',{method:'POST',body:JSON.stringify(su?{p_endpoint:su.endpoint}:{})});
  try{localStorage.setItem('ushhh.pushOff','1');localStorage.removeItem('ushhh.push')}catch(_){}try{su&&await su.unsubscribe()}catch(_){}
  AU=null;MEM=null;auSave();delete S._uid;save()}
 function delSheet(){if(window.ushYas())return;const T=window.t3;let o=document.getElementById('delO');if(o)o.remove();const an=/Android/i.test(navigator.userAgent);o=document.createElement('div');o.id='delO';o.setAttribute('data-noi18n','');
