@@ -43,14 +43,15 @@ function cadres(R){return(i,p,t,s)=>{const n=i%R.length,r=R[n],on=cl((s-.1-n*.45
 let box=null,tmo=0,hv=false,tk=0,cur='';
 const E=()=>window.__dzE();
 const CALM=()=>{try{return matchMedia('(prefers-reduced-motion:reduce)').matches}catch(_){return false}};
-const scr=()=>document.getElementById('ebO');
+const scr=()=>document.getElementById('ebO')||(location.hash==='#zaira'&&document.getElementById('v-zaira'))||null;
+const kk=()=>Math.min(box.clientWidth,box.clientHeight,innerWidth*1.05,!document.getElementById('ebO')&&Z.max||9999)/430;
 function fin(){clearTimeout(tmo);clearInterval(tk);Z.sh=null;cur='';if(box){box.remove();box=null}const o=scr();if(o){o.classList.remove('dz');if(hv)o.classList.add('hv')}hv=false}
 function ouvre(sh,html,ms,nom){const o=scr();if(!o)return false;const w=o.querySelector('.eb-orbw');if(!w)return false;fin();
  const t=o.querySelector('.eb-tab');if(t)t.remove();hv=o.classList.contains('hv');o.classList.remove('hv');o.classList.add('dz');
  box=document.createElement('div');box.className='eb-dz';box.setAttribute('role','img');box.innerHTML=html;w.appendChild(box);
- const c=()=>{if(box)box.style.setProperty('--k',Math.min(box.clientWidth,box.clientHeight)/430)};c();requestAnimationFrame(c);
+ const c=()=>{if(box)box.style.setProperty('--k',kk())};c();requestAnimationFrame(c);
  const go=()=>{const s=sh.mk?sh.mk():sh;Z.t0=performance.now();Z.sh=CALM()&&nom!=='souffle'?(i,p)=>s(i,p,1,9):s};if(sh.mk)requestAnimationFrame(()=>requestAnimationFrame(go));else go();
- const b=box;setTimeout(()=>b.classList.add('on'),sh.mk?250:1100);cur=nom;tmo=setTimeout(fin,ms||45000);return true}
+ const b=box;setTimeout(()=>b.classList.add('on'),sh.mk?250:1100);cur=nom;tmo=setTimeout(()=>{fin();window.ushDzFin&&window.ushDzFin()},ms||45000);return true}
 const lab=(x,y,t,c)=>`<span class="${c||''}" style="left:calc(50% + ${x}px*var(--k));top:calc(50% + ${y}px*var(--k))">${t}</span>`;
 const arr=v=>{if(typeof v==='string'){try{v=JSON.parse(v)}catch(_){v=v.split(/[;\n]/)}}return Array.isArray(v)?v:v==null?[]:[v]};
 const F={
@@ -73,7 +74,7 @@ const F={
   return cartes('<div class="dz-l">'+(a.titre?'<h4>'+esc(String(a.titre).slice(0,40))+'</h4>':'')+L.map((x,i)=>`<div class="dz-c" style="--i:${i}"><em>${i+1}</em><span>${esc(String(x.t).trim().slice(0,90))}</span><b>${esc(String(x.v||'').trim().slice(0,12))}</b></div>`).join('')+'</div>','etapes','les '+L.length+' étapes')},
  comparer(a){const C=arr(a.colonnes||a.choix).slice(0,3).filter(c=>c&&c.titre);if(C.length<2)return 'erreur : donne colonnes, ex. [{"titre":"Riz","lignes":["Énergie=130 kcal"]},{"titre":"Quinoa","lignes":["Énergie=120 kcal"]}]';
   return cartes('<div class="dz-d" style="--n:'+C.length+'">'+C.map((c,i)=>`<div class="dz-c" style="--i:${i}"><h4>${esc(String(c.titre).slice(0,24))}</h4>${arr(c.lignes).slice(0,4).map(l=>{const q=String(l).split('=');return`<p>${esc(q[0].trim().slice(0,26))}<b>${esc((q[1]||'').trim().slice(0,18))}</b></p>`}).join('')}</div>`).join('')+'</div>','comparer','les deux choix')}};
-function cartes(html,nom,txt){const sh={mk(){const k=Math.min(box.clientWidth,box.clientHeight)/430,o=box.getBoundingClientRect(),cx=o.left+o.width/2,cy=o.top+o.height/2;return cadres([...box.querySelectorAll('.dz-c')].map(e=>{const r=e.getBoundingClientRect();return{x:(r.left-cx)/k,y:(r.top-cy)/k,w:r.width/k,h:r.height/k}}))}};ouvre(sh,html,90000,nom);return 'ok : '+txt+' s’affichent à l’écran. Ne relis pas tout, commente en une phrase.'}
+function cartes(html,nom,txt){const sh={mk(){const k=kk(),o=box.getBoundingClientRect(),cx=o.left+o.width/2,cy=o.top+o.height/2;return cadres([...box.querySelectorAll('.dz-c')].map(e=>{const r=e.getBoundingClientRect();return{x:(r.left-cx)/k,y:(r.top-cy)/k,w:r.width/k,h:r.height/k}}))}};ouvre(sh,html,90000,nom);return 'ok : '+txt+' s’affichent à l’écran. Ne relis pas tout, commente en une phrase.'}
 const ALIAS={eau:'verres',verre:'verres',progres:'courbe','progrès':'courbe',poids:'courbe',respiration:'souffle',respirer:'souffle',motivation:'coeur','cœur':'coeur','étoile':'etoile','étapes':'etapes',recette:'etapes',comparaison:'comparer',curva:'courbe',curve:'courbe',semana:'semaine',week:'semaine',vasos:'verres',glasses:'verres',agua:'verres',water:'verres',corazon:'coeur','corazón':'coeur',heart:'coeur',estrella:'etoile',star:'etoile',respiracion:'souffle','respiración':'souffle',respira:'souffle',breath:'souffle',breathing:'souffle',etapas:'etapes',pasos:'etapes',steps:'etapes',comparar:'comparer',comparacion:'comparer','comparación':'comparer',compare:'comparer'};
 /* elle traduit parfois les noms des champs : on les accepte */
 const CH={titulo:'titre','título':'titre',title:'titre',texto:'texte',text:'texte',lineas:'lignes','líneas':'lignes',lines:'lignes',pasos:'lignes',etapas:'lignes',steps:'lignes',columnas:'colonnes',columns:'colonnes',opciones:'colonnes',nombre_verres:'nombre',numero:'nombre',number:'nombre'};
