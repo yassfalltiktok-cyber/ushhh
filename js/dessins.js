@@ -43,6 +43,9 @@ function cadres(R){return(i,p,t,s)=>{const n=i%R.length,r=R[n],on=cl((s-.1-n*.45
  if(d<r.w){x=d;y=0}else if(d<r.w+r.h){x=r.w;y=d-r.w}else if(d<2*r.w+r.h){x=2*r.w+r.h-d;y=r.h}else{x=0;y=l-d}
  const c=7,ex=x<c&&(y<1||y>r.h-1)?c-x:x>r.w-c&&(y<1||y>r.h-1)?r.w-c-x:0;
  put((r.x+x+ex+p.o0*50)*on+(1-on)*p.sx*60,(r.y+y+p.o1*50)*on+(1-on)*p.sy*60,p.h<.4?'240,228,255':'170,110,255',on?.75:.5)}}
+/* un mot ou un chiffre écrit en étoiles */
+function mot(t){const c=document.createElement('canvas');c.width=420;c.height=190;const x=c.getContext('2d');let f=150;x.textAlign='center';x.textBaseline='middle';do{x.font='700 '+f+'px Inter,system-ui,sans-serif';f-=4}while(x.measureText(t).width>352&&f>26);x.fillStyle='#fff';x.fillText(t,210,100);const D=x.getImageData(0,0,420,190).data,P=[];for(let y=0;y<190;y+=3)for(let X=0;X<420;X+=3)if(D[(y*420+X)*4+3]>120)P.push([X-210,y-100]);if(!P.length)return null;
+ return(i,p,t)=>{const q=P[(i*7919)%P.length];if(p.h<.05){put(Math.cos(p.u)*190,Math.sin(p.u)*95,'150,90,255',.35);return}put(q[0]+p.o0*26+Math.sin(t*1.6+p.tw)*.8,q[1]+p.o1*26,p.h<.55?'248,236,255':'196,130,255',p.h<.8?.95:.6)}}
 /* ---- affichage ---- */
 let box=null,tmo=0,hv=false,tk=0,cur='';
 const E=()=>window.__dzE();
@@ -73,6 +76,7 @@ const F={
  verres(a){const{S,TODAY,calc}=E(),n=Math.round(cl(+a.nombre||+a.verres||1,1,4)),ml=+S.water[TODAY]||0;let g=0;try{g=calc().water}catch(_){}
   ouvre(verres(n),[...Array(n)].map((_,i)=>lab((i-(n-1)/2)*164*(n<3?1:2.3/n),-124,'+ '+nf(.25,2)+' L')).join('')+lab(0,128,'<b>'+nf(ml/1000,2)+' L</b>'+(g?T('sur ','of ','de ')+nf(g)+' L':''),'tot'),0,'verres');return 'ok : '+n+' verre(s) se remplissent. Total du jour '+nf(ml/1000,2)+' L'+(g?' sur '+nf(g)+' L':'')},
  coeur(){ouvre(coeur,'',0,'coeur');return 'ok : un cœur bat à l’écran'},
+ mot(a){const t=String(a.texte||a.titre||'').trim().slice(0,14);if(!t)return 'texte manquant';const s=mot(t);if(!s)return 'mot illisible';ouvre(s,'',a.ms||14000,'mot');return 'ok : « '+t+' » s’écrit en étoiles'},
  etoile(a){ouvre(etoile,lab(0,0,'<b>'+esc(String(a.titre||'').slice(0,26))+'</b>'+esc(String(a.texte||'').slice(0,40)),'mid et'),0,'etoile');return 'ok : une étoile fête sa réussite'},
  souffle(){ouvre(souffle,lab(0,0,'<b class="air">'+T('Inspire','Breathe in','Inspira')+'</b>','mid'),125000,'souffle');const t0=performance.now();tk=setInterval(()=>{const e=box&&box.querySelector('.air');if(!e)return;const s=(performance.now()-t0)/1000-.8,q=((s%PH)+PH)%PH<PH/2||s<0?T('Inspire','Breathe in','Inspira'):T('Souffle','Breathe out','Suelta');if(e.textContent!==q)e.textContent=q},100);return 'ok : un cercle respire à l’écran, 5 secondes pour inspirer, 5 pour souffler, pendant 2 minutes. Dis une phrase douce puis laisse-la respirer, sans compter à voix haute.'},
  etapes(a){const L=arr(a.lignes||a.etapes).slice(0,6).map(x=>typeof x==='object'&&x?x:{t:String(x).split('=')[0],v:String(x).split('=')[1]||''}).filter(x=>String(x.t||'').trim());if(!L.length)return 'erreur : donne lignes, ex. ["Cuire le riz=12 min","Ajouter les légumes"]';
