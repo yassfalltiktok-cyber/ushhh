@@ -33,6 +33,10 @@ const coeur=(i,p,t)=>{const a=p.u+.2*Math.sin(2*p.u),b=Math.pow(p.tw/7,.42),q=t*
  put(16*Math.sin(a)**3*b*m,-(13*Math.cos(a)-5*Math.cos(2*a)-2*Math.cos(3*a)-Math.cos(4*a))*b*m,p.h<.3?'255,235,255':p.h<.7?'215,140,255':'150,80,255',.35+.65*b)};
 /* ---- formes ajoutées ---- */
 const etoile=(i,p,t,s)=>{const k=p.u/TT*10,n=Math.floor(k),f=k-n,P=m=>{const a=-Math.PI/2+m*Math.PI/5,q=m%2?66:140;return[Math.cos(a)*q,Math.sin(a)*q+8]},A=P(n),B=P(n+1),x=A[0]+(B[0]-A[0])*f,y=A[1]+(B[1]-A[1])*f,w=p.h<.22?1+(p.tw/7)*.45*(.6+.4*Math.sin(t*2+p.tw)):1+p.o0*.9+.02*Math.sin(t*2);put(x*w,y*w,p.h<.22?'185,140,255':p.h<.6?'245,232,255':'205,160,255',p.h<.22?.5:1)};
+/* le 8 de « Ton point » : il se remplit du bas vers le haut */
+window.ushZHuit=v=>(i,p,t,s)=>{const q=v()*cl((s-.4)/1.6),u=p.u,x=Math.sin(2*u)*64,y=-Math.cos(u)*158,n=(158-y)/316,on=n<=q,w=p.h<.16?1+(p.tw/7)*.3:1;
+ if(p.h<.07&&q>0){const b=p.tw/7,c=158-316*q;put(x*b,cl(y,c-3,158)+Math.sin(t*3+b*9)*2,'190,130,255',.3);return}
+ const fx=Math.abs(n-q)<.025&&q>.02&&q<1?1.5:1;put(x*w+p.o0*60*fx,y+p.o1*52*fx,on?(p.h<.5?'248,236,255':'190,110,255'):'120,90,190',on?1:.34)};
 const PH=10;const souffleK=s=>(1-Math.cos(((s-.8)/PH)*TT))/2;
 const souffle=(i,p,t,s)=>{const k=s<.8?0:souffleK(s),R=(72+72*k)*(p.h<.72?1+p.o0*.8:.2+.75*Math.sqrt(p.tw/7)),a=p.u+t*.12;put(Math.cos(a)*R,Math.sin(a)*R,p.h<.72?'235,220,255':'150,90,255',p.h<.72?1:.28)};
 function cadres(R){return(i,p,t,s)=>{const n=i%R.length,r=R[n],on=cl((s-.1-n*.45)/.5),l=(r.w+r.h)*2;let d=((p.u/TT+t*.012)%1)*l,x,y;
