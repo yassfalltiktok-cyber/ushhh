@@ -92,7 +92,8 @@ window.ushDessin=function(a){try{a=norm(a);if(!scr())return 'pas d’écran';con
 window.ushDessin.recette=a=>{const L=arr(a.etapes).map(x=>{x=String(x).trim();const m=x.match(/\d+(?:\s*(?:à|-|a|to)\s*\d+)?\s*min/i);return{t:x.length>80?x.slice(0,x.lastIndexOf(' ',78))+'…':x,v:m?m[0].replace(/\s+/g,' '):''}}).filter(x=>x.t);return L.length?window.ushDessin({forme:'etapes',titre:a.titre||a.plat||'',lignes:L}):''};
 window.ushDessin.fin=fin;window.ushDessin.cur=()=>cur;
 window.ushDessin.user=m=>{if(cur&&(cur!=='souffle'||/arr[êe]te|stop|merci|mieux|fini|basta|para\b|gracias|mejor|thank|better|enough/i.test(String(m||''))))fin()};
-/* réservé à la fondatrice tant que l'étape 5 n'est pas validée */
-window.ushDzOn=()=>{try{return E().own||localStorage.getItem('ushhh.dz')==='1'}catch(_){return false}};
+/* réservé à la fondatrice : passer OUVERT à true ouvre le nouvel accueil et les dessins à tout le monde (seulement avec son oui) */
+const OUVERT=false;
+window.ushDzOn=()=>{try{return OUVERT||E().own||localStorage.getItem('ushhh.dz')==='1'}catch(_){return false}};
 window.ushDzTxt='DESSINS. Actif : suis ta section « DESSINER CE QUE TU DIS » à chaque réponse.';
 })();

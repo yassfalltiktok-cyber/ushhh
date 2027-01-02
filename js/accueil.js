@@ -9,9 +9,9 @@ const later=(ms,f)=>{const t=setTimeout(f,ms);tm.push(t);return t},stop=()=>{tm.
 const ici=()=>on&&location.hash==='#zaira';
 const BLOC=['#lg','#soon','#sexPick','#lkO','#lockM','#ioO','#intro','#introAsk','#wel','#ug','#splash','#sg','#dtO','#ebO','#zwO'];
 const bloque=()=>document.hidden||document.body.classList.contains('ioon')||BLOC.some(q=>{const e=document.querySelector(q);if(!e||e.hidden)return false;const c=getComputedStyle(e);return c.display!=='none'&&c.visibility!=='hidden'&&+c.opacity>.05});
-/* ---- voix enregistrée, avec émotion : seulement quand la phrase est vraie, et en français pour l'instant ---- */
-function voix(f,apres){const fin=()=>{apres&&apres();apres=null};if(window.ushZAcc&&window.ushZAcc()==='silence')return fin();if((window.USH_LANG||'fr')!=='fr')return fin();
- try{const a=window._zAu||(window._zAu=new Audio());a.onended=fin;a.src='son/zaira/'+f+'-fr.mp3';window._zGA=a;a.play().catch(()=>{window._zGA=null;fin()})}catch(_){fin()}}
+/* ---- voix enregistrée, avec émotion : seulement quand la phrase est vraie ---- */
+function voix(f,apres){const fin=()=>{apres&&apres();apres=null};if(window.ushZAcc&&window.ushZAcc()==='silence')return fin();const lg=/^(en|es)$/.test(window.USH_LANG)?window.USH_LANG:'fr';
+ try{const a=window._zAu||(window._zAu=new Audio());a.onended=fin;a.src='son/zaira/'+f+'-'+lg+'.mp3';window._zGA=a;a.play().catch(()=>{window._zGA=null;fin()})}catch(_){fin()}}
 const taire=()=>{try{const a=window._zGA;if(a&&!a.paused){a.onended=null;a.pause()}}catch(_){}};
 /* ---- écran ---- */
 const MIC='<svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#170626" stroke-width="2.1" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>';
@@ -153,7 +153,7 @@ const ACC={
  langue:['menu',['[data-mv="g_compte"]','!.lngsw'],'img/apps/notes.jpg',['Changer la langue','Change the language','Cambiar el idioma']],
  premium:['premium',[],'img/apps/mindset.jpg',['Voir les formules','See the plans','Ver los planes']],
  compte:['compte',[],'img/apps/notes.jpg',['Mon compte','My account','Mi cuenta']],
- duo_trouver:['duo',['^trouver$|^find$|^buscar$|^encontrar$'],'img/apps/duo.jpg',['Trouver ma binôme','Find my partner','Encontrar compañera']],
+ duo_trouver:['duo',['^trouver$|^find$|^buscar$|^encontrar$'],'img/apps/duo.jpg',['Trouver mon duo','Find my duo','Encontrar mi dúo']],
  duo:['duo',[],'img/apps/duo.jpg',['Mon duo','My duo','Mi dúo']],
  moon:['moon',[],'img/moon/moon.jpg',['Mon cycle aujourd’hui','My cycle today','Mi ciclo hoy']],
  mindset:['mindset',[],'img/apps/mindset.jpg',['Mon coaching mental','My mindset coaching','Mi coaching mental']],
@@ -185,15 +185,20 @@ function va(k,cible){taire();const A=ACC[k];
  if(k==='eau'){point('eau');return'ok'}if(k==='point'){point();return'ok'}if(k==='journee'){jour();return'ok'}
  if(k==='recette'){const p=plat(cible);if(!p)return'';if(p.c){if(!ici())location.hash='zaira';setTimeout(()=>{V.classList.remove('point','feuil','rpe','dic');fiche(p.c);accorde()},ici()?0:500);return p.n}voir('recettes');setTimeout(()=>{const e=(RC().find(r=>r.img===p.img&&r.fr===p.fr)||{}).e;if(!e)return;for(let d=e.parentElement;d;d=d.parentElement)if(d.tagName==='DETAILS')d.open=true;const r=e.parentElement.querySelector('details.rc');if(r)r.open=true;anneau(e)},700);return p.n}
  if(k==='exercice'){if(!ici()&&!PJ)return'';PJ=1;parle();const b=window.ushXoVa&&window.ushXoVa(cible);if(!b){if(ici())PJ=0;return''}setTimeout(()=>{if(PJ&&!V.classList.contains('pj')&&!ici())projette()},80);return b.n}
- if(!A||(A[0]==='shop'&&!boutique()))return'';if(k==='journal_intime')window._ushLastNote='journal';if(k==='moon'&&E().S.p.sexe==='H')return'';voir(A[0]);if(A[1].length)guide(A[1]);return T(...A[3])}
+ if(!A||(A[0]==='shop'&&!boutique()))return'';if(window.ushPrem&&window.ushPrem(A[0])){window.ushPrem(A[0],1);return'#'}if(k==='journal_intime')window._ushLastNote='journal';if(k==='moon'&&E().S.p.sexe==='H')return'';voir(A[0]);if(A[1].length)guide(A[1]);return T(...A[3])}
 window.ushZhVa=(k,c)=>va(k,c);
 /* ---- toujours illustré : un dessin et la porte directe ---- */
+const PREMT='réservé à Premium : rien n’est ouvert, la fenêtre Premium s’affiche. Dis-le simplement en une phrase, sans insister, et propose ce que tu peux faire toi-même tout de suite.';
+/* images : version homme quand c'est un homme */
+const HIM={'img/apps/evo.jpg':'img/bilan/m20.webp','img/apps/glow-p.jpg':'img/glow/h-matin.jpg'};
 let PO=null,UT='',ILL=0,ILP=0;
 const SUJ=[['noter_nuit',/\b(nuit|sommeil|dormi|dors|dormir|coucher|sleep|slept|sueno|dormid|noche)/],['scan_peau',/\b(peau|visage|bouton|acne|serum|creme|hydrat\w* ta peau|skin|piel|cara)\b/],['moon',/\b(cycle|regles|ovulation|folliculaire|luteale|period|ciclo|regla)\b/],['echeances',/\b(facture|loyer|echeance|payer|bill|rent|factura|alquiler)/],['depenses',/\b(depens|budget|argent|euros?|money|spend|gasto|dinero)/],['agenda',/\b(rendez ?vous|agenda|rappel|dentiste|planning|appointment|reminder|cita|recordatorio)/],['mesures',/\b(tour de taille|mesure|mensuration|waist|measure|cintura|medida)/],['progres',/\b(poids|pesee|kilos?|balance|weight|peso|bascula)\b/],['niveaux',/\b(niveau|semaines? reussies?|level|nivel)/],['carte',/\b(points|carte de membre|member card|tarjeta)\b/],['premium',/\b(premium|abonnement|formule|subscription|suscripcion)/],['courses_go',/\b(courses|supermarche|liste de courses|groceries|shopping|compra)\b/],['fourneaux',/\b(tupperware|batch|prepare\w* (?:tes|mes) repas|meal prep|taper)/],['duo',/\b(binome|duo|partner|companer)/],['priere',/\b(priere|prier|fajr|dhuhr|asr|maghrib|isha|pray|oracion|rezar)/],['journal_intime',/\b(journal intime|carnet|journal|diario)\b/],...(boutique()?[['coffrets',/\b(coffret|boutique|shop|hoodie|tienda)\b/]]:[]),['mindset',/\b(motiv|courage|confiance|mental|mindset|flemme|envie|animo|confianza)/],['eau',/\b(eau|verres?|hydrat|water|glass|agua|vaso)/]];
 const MUSC=/\b(jambes?|cuisses?|fess\w+|dos|pecs?|pectoraux|epaules?|biceps|triceps|bras|abdos?|squats?|fentes?|hip thrust|tractions?|pompes?|gainage|souleve de terre|rowing|developpe|legs?|glutes?|back|chest|shoulders?|arms?|abs|piernas?|gluteos?|espalda|pecho|hombros?|brazos?|abdominales|sentadillas?)\b/;
 const GRAVE=/\b(triste|pleure|deuil|mort|decede|suicid|me faire du mal|violence|frapp\w+|depress|angoiss|vomi|hopital|urgence|112|3114|sad|died|death|grief|murio|muerte|lloro|luto|medecin|doctor|medico|fausse couche)\b/;
 const ferpor=()=>{PO=null;if(V){cls(V,'porte',false);accorde()}};
-function porte(k,c,img,t,s){PO=[k,c];const b=$('.zh-k');b.innerHTML=(img?`<img src="${esc(img)}" alt="">`:'')+`<span><b>${esc(t)}</b><small>${esc(s||T('Touche pour y aller directement','Tap to go straight there','Toca para ir directamente'))}</small></span><em>›</em>`;cls(V,'porte',true);accorde()}
+function porte(k,c,img,t,s){PO=[k,c];try{if(E().S.p.sexe==='H')img=HIM[img]||img;const A=ACC[k];if(!s&&A&&window.ushPrem&&window.ushPrem(A[0]))s=T('Inclus dans Premium','Included in Premium','Incluido en Premium')}catch(_){}const b=$('.zh-k');b.innerHTML=(img?`<img src="${esc(img)}" alt="">`:'')+`<span><b>${esc(t)}</b><small>${esc(s||T('Touche pour y aller directement','Tap to go straight there','Toca para ir directamente'))}</small></span><em>›</em>`;cls(V,'porte',true);accorde();cale()}
+/* sans sa voix, la carte se pose juste au-dessus des deux boutons */
+function cale(){const b=$('.zh-k'),f=()=>{if(!V.classList.contains('porte'))return;if(!V.classList.contains('rpe')){b.style.bottom='';return}const c=$('.zh-c').getBoundingClientRect(),z=V.querySelector('.zh').getBoundingClientRect();b.style.bottom=c.height?Math.round(z.bottom-c.top+6)+'px':''};f();[60,400,1200].forEach(t=>setTimeout(f,t))}
 /* elle demande une page générale alors que la personne a dit précisément quoi : on affine */
 const PREC={qg:[['documents',/\b(document|ticket|recu|receipt|recibo|documento)/],['echeances',/\b(facture|loyer|echeance|a payer|bill|rent|factura|alquiler|vencimiento)/],['depenses',/\b(depens|categorie|gast|spen[dt]|argent|dinero|money|budget|categor)/]],
  dream:[['rituel',/\b(rituel|ritual|routine du soir)/],['sons',/\b(sons?|bruit|musique|sounds?|music|sonidos?|lluvia|pluie|rain)\b/],['noter_nuit',/\b(not\w+|log|anotar|enregistr\w+|j ai dormi|dormi|slept|dormido)\b/]],
@@ -326,9 +331,9 @@ window.ushZhAct=a=>{if(!on)return'';const t=a.type;if(t==='ouvrir'||t==='aller'|
   if(/^(recettes?|manger|plat|repas)$/.test(K)&&ci){const n=va('recette',ci);if(n)return ok(n);return'cette recette n’est pas dans l’app, rien n’a été ouvert. Dis-le en une phrase et donne-la toi-même, étape par étape, avec le dessin etapes.'}
   if(/^(exercices?|exos?|bouger|muscle)$/.test(K)&&ci){const n=va('exercice',ci);if(n)return ok(n)}
   if(/^(seance|commencer_seance|demarrer_seance)$/.test(K)){va('seance');return'ok : sa séance démarre.'}
-  if(ACC[K]&&ACC[K][1].length||/^(journal_intime|eau|point)$/.test(K)){const n=va(K,ci);if(n)return ok(T(...ACC[K][3]))}
-  if(ci){const l=window.ushEchoLink(String(a.ecran||''),'',true);if(l){const m=nz(ci).replace(/[^a-z0-9 ]/g,' ').split(' ').filter(w=>w.length>2).map(w=>'(?=.*'+w.replace(/s$/,'')+')').join('');if(m)guide([m]);return ok(ci)}}}
- if(C&&(t==='ouvrir'||t==='aller')){const l=window.ushEchoLink(String(a.ecran||''),'',true);return l?'ok : projeté chez toi, la personne n’a pas quitté ton écran ('+l+'). Pas de bouton à toucher : commente ce qu’elle voit.':'écran inconnu : '+a.ecran}
+  if(ACC[K]&&ACC[K][1].length||/^(journal_intime|eau|point)$/.test(K)){const n=va(K,ci);if(n==='#')return PREMT;if(n)return ok(T(...ACC[K][3]))}
+  if(ci&&!(window.ushPrem&&window.ushPrem(e))){const l=window.ushEchoLink(String(a.ecran||''),'',true);if(l){const m=nz(ci).replace(/[^a-z0-9 ]/g,' ').split(' ').filter(w=>w.length>2).map(w=>'(?=.*'+w.replace(/s$/,'')+')').join('');if(m)guide([m]);return ok(ci)}}}
+ if(C&&(t==='ouvrir'||t==='aller')){const pr=window.ushPrem&&window.ushPrem(e),l=window.ushEchoLink(String(a.ecran||''),'',true);if(pr)return PREMT;return l?'ok : projeté chez toi, la personne n’a pas quitté ton écran ('+l+'). Pas de bouton à toucher : commente ce qu’elle voit.':'écran inconnu : '+a.ecran}
  return''};
 /* repas ou séance cochés par la voix : la carte se coche sous ses yeux */
 window.ushZhFait=acts=>{try{if(!on||!ici()||!ebo()||V.classList.contains('point')){if(V&&V.classList.contains('point')){peintPoint();if(V.classList.contains('feuil'))peintFeuille()}return}const A=(acts||[]).filter(a=>a&&(a.type==='meal'||a.type==='session'));if(!A.length)return;const L=liste();jour(T('C’est coché.','Ticked.','Marcado.'));const F=L.filter(c=>A.some(a=>a.type==='meal'?c.k==='repas'&&c.mi===+a.mi:c.k==='sport'));CARTES=F.map(c=>Object.assign(c,{fait:true})).concat(CARTES).slice(0,3);peint();accorde()}catch(_){}};
